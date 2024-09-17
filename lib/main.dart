@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/presentation/screens/LoginScreen.dart';
+import 'routes/app_routes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,7 +17,8 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const LoginScreen(),
+      initialRoute: AppRoutes.splash, // Mulai dengan SplashScreen
+      routes: AppRoutes.routes,
     );
   }
 }
