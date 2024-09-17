@@ -1,21 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/screen/LoginScreen.dart';
-import 'package:shuttle_car/widget/AllReadyAccountCheck.dart';
-import 'package:shuttle_car/widget/button/ButtonStyle01.dart';
-import 'package:shuttle_car/widget/textField/InputTextStyle01.dart';
-import 'package:shuttle_car/widget/textField/InputTextStyle02.dart';
+import 'package:shuttle_car/presentation/screens/HomeScreen.dart';
+import 'package:shuttle_car/presentation/screens/RegisterScreen.dart';
+import 'package:shuttle_car/presentation/widgets/AllReadyAccountCheck.dart';
+import 'package:shuttle_car/presentation/widgets/button/ButtonStyle01.dart';
+import 'package:shuttle_car/presentation/widgets/textField/InputTextStyle01.dart';
+import 'package:shuttle_car/presentation/widgets/textField/InputTextStyle02.dart';
 
-class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key});
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
 
   @override
-  State<RegisterScreen> createState() => _RegisterScreenState();
+  State<LoginScreen> createState() => _LoginScreenState();
 }
 
 bool isObscure = true;
 
-class _RegisterScreenState extends State<RegisterScreen> {
+class _LoginScreenState extends State<LoginScreen> {
   TextEditingController passwordControll = TextEditingController();
+
   @override
   void initState() {
     super.initState();
@@ -34,7 +36,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               children: [
                 const SizedBox(height: 40.0),
                 const Text(
-                  'Register',
+                  'Masuk',
                   style: TextStyle(
                     fontSize: 32.0,
                     fontWeight: FontWeight.bold,
@@ -49,10 +51,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                 ),
                 const SizedBox(height: 130.0),
-
-                const InputTextStyle1(
-                    hintText: 'Nama', icons: Icons.person_2_outlined),
-                const SizedBox(height: 20.0),
                 const InputTextStyle1(
                     hintText: 'Email', icons: Icons.email_outlined),
                 const SizedBox(height: 20.0),
@@ -89,20 +87,28 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                 ),
                 // const SizedBox(height: 10.0),
-                ButtonStyle01(onPress: () {}),
+                ButtonStyle01(
+                  onPress: () {
+                    // Navigasi ke HomeScreen
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const HomeScreen(),
+                      ),
+                    );
+                  },
+                ),
                 // const SizedBox(height: 05.0),
-                AllReadyAccountChek(
-                    login: false,
-                    press: () {
-                      Navigator.pushAndRemoveUntil(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const LoginScreen(),
-                        ),
-                        (Route<dynamic> route) =>
-                            false, // This removes all previous routes
-                      );
-                    })
+                AllReadyAccountChek(press: () {
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const RegisterScreen(),
+                    ),
+                    (Route<dynamic> route) =>
+                        false, // This removes all previous routes
+                  );
+                })
               ],
             ),
           ),

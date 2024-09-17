@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/screen/LoginScreen.dart';
+import 'package:shuttle_car/presentation/screens/LoginScreen.dart';
 
 void main() {
   runApp(const MyApp());
