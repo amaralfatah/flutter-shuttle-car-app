@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/presentation/screens/LoginScreen.dart';
-import 'package:shuttle_car/presentation/screens/MainScreen.dart';
-import 'package:shuttle_car/presentation/screens/RegisterScreen.dart';
-import 'package:shuttle_car/presentation/screens/SplashScreen.dart';
+import 'package:shuttle_car/presentation/screens/login_screen.dart';
+import 'package:shuttle_car/presentation/screens/main_screen.dart';
+import 'package:shuttle_car/presentation/screens/register_screen.dart';
+import 'package:shuttle_car/presentation/screens/splash_screen.dart';
 class AppRoutes {
   static const splash = '/splash';
   static const login = '/login';

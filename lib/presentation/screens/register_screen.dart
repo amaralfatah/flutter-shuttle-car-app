@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/presentation/widgets/AllReadyAccountCheck.dart';
-import 'package:shuttle_car/presentation/widgets/button/ButtonStyle01.dart';
-import 'package:shuttle_car/presentation/widgets/textField/InputTextStyle01.dart';
-import 'package:shuttle_car/presentation/widgets/textField/InputTextStyle02.dart';
+import 'package:shuttle_car/presentation/widgets/all_ready_account_check.dart';
+import 'package:shuttle_car/presentation/widgets/button/button_style.01.dart';
+import 'package:shuttle_car/presentation/widgets/textField/input_text_style_01.dart';
+import 'package:shuttle_car/presentation/widgets/textField/input_text_style_02.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
 
 class RegisterScreen extends StatefulWidget {
