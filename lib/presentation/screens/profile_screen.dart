@@ -12,7 +12,7 @@ class ProfileScreen extends StatelessWidget {
         backgroundColor: Colors.blue,
       ),
       body: Container(
-        color: white,
+        color: AppColors.white,
         child: const Center(
           child: Text('Profile Screen'),
         ),

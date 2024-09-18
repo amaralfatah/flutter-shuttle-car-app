@@ -1,33 +1,38 @@
 import 'package:flutter/material.dart';
 
-// Primary and Secondary Colors
-const Color primaryColor = Color(0xFF127EE2);
-const Color secondaryColor = Color(0xFF8E8E93);
+class AppColors {
+  
+  static const Color primaryColor = Color(0xFF127EE2); 
+  static const Color secondaryColor =
+      Color(0xFF8E8E93); 
 
-// Green Shades
-const Color lightGreen = Color(0xFF33691E);
-const Color brightGreen = Color(0xFF0C9869);
-const Color green = Color(0xFF0C8308); // Standar hijau
-const Color primaryGreen = Color(0xFF093D04); // Hijau untuk elemen penting
+  
+  static const Color lightGreen = Color(0xFF33691E); 
+  static const Color brightGreen = Color(0xFF0C9869); 
+  static const Color green = Color(0xFF0C8308); 
+  static const Color primaryGreen =
+      Color(0xFF093D04); 
 
-// Blue Shades
-const Color blue = Color(0xFF052E5E); // Biru gelap
-const Color blueNav = Color(0xFF0558B8); // Biru untuk navigasi
-const Color accentBlue = Color(0xFFB8D2F0); // Biru aksen
-const Color bluePrimary = Color(0xFF388EF0); // Biru utama
-const Color blueText = Color(0xFF04429E); // Biru untuk teks
+  
+  static const Color blue = Color(0xFF052E5E); 
+  static const Color blueNav = Color(0xFF0558B8); 
+  static const Color accentBlue = Color(0xFFB8D2F0); 
+  static const Color blueText = Color(0xFF04429E); 
 
-// Red Shades
-const Color red = Color(0xFFB71C1C); // Merah untuk error atau status penting
+  
+  static const Color red =
+      Color(0xFFB71C1C); 
 
-// Silver/Gray Shades
-const Color silver = Color(0xFFD7D7D6); // Warna silver netral
-const Color silverPrimary = Color(0xFF2C2C2C); // Silver lebih gelap untuk teks
+  
+  static const Color silver = Color(0xFFD7D7D6); 
+  static const Color silverPrimary =
+      Color(0xFF2C2C2C); 
 
-// Background Colors
-const Color white = Color(0xFFF9F8FD); // Putih untuk background
-const Color kBackgroundColor =
-    Color(0xFFE2DCF8); // Latar belakang abu-abu terang
+  
+  static const Color white = Color(0xFFF9F8FD); 
+  static const Color kBackgroundColor =
+      Color(0xFFE2DCF8); 
 
-// Padding
-const double kDefaultPadding = 20.0;
+  
+  static const double kDefaultPadding = 20.0; 
+}

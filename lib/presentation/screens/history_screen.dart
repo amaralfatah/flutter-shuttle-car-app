@@ -12,7 +12,7 @@ class HistoryScreen extends StatelessWidget {
         backgroundColor: Colors.green,
       ),
       body: Container(
-        color: white,
+        color: AppColors.white,
         child: const Center(
           child: Text('History Screen'),
         ),

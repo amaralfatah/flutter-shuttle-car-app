@@ -36,7 +36,7 @@ class MainScreen extends StatelessWidget {
             buttonBackgroundColor:
                 Colors.white, // Color of the button in the middle if used
             backgroundColor:
-                white, // Background color of the CurvedNavigationBar
+                AppColors.white, // Background color of the CurvedNavigationBar
             onTap: (index) {
               // Dispatch the event for changing the tab
               BlocProvider.of<MainBloc>(context).add(ChangeTabEvent(index));

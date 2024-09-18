@@ -12,7 +12,7 @@ class HomeScreen extends StatelessWidget {
         backgroundColor: Colors.red,
       ),
       body: Container(
-        color: white,
+        color: AppColors.white,
         child: const Center(
           child: Text('Home Screen'),
         ),
