@@ -11,10 +11,10 @@ class AppRoutes {
 
   static Map<String, WidgetBuilder> get routes {
     return {
-      splash: (context) => SplashScreen(),
-      login: (context) => LoginScreen(),
-      register: (context) => RegisterScreen(),
-      main: (context) => MainScreen(),
+      splash: (context) => const SplashScreen(),
+      login: (context) => const LoginScreen(),
+      register: (context) => const RegisterScreen(),
+      main: (context) => const MainScreen(),
     };
   }
 }

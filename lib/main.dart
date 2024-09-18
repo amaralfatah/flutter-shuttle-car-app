@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:shuttle_car/presentation/blocs/main_bloc.dart';
 import 'routes/app_routes.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,15 +12,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Shuttle Car',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        useMaterial3: true,
+    return BlocProvider(
+      create: (context) => MainBloc(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Shuttle Car',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          useMaterial3: true,
+        ),
+        initialRoute: AppRoutes.splash, // Mulai dengan SplashScreen
+        routes: AppRoutes.routes,
       ),
-      initialRoute: AppRoutes.splash, // Mulai dengan SplashScreen
-      routes: AppRoutes.routes,
     );
   }
 }
