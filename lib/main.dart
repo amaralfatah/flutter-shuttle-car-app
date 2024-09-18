@@ -19,6 +19,7 @@ class MyApp extends StatelessWidget {
         title: 'Shuttle Car',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          fontFamily: 'Poppins',
           useMaterial3: true,
         ),
         initialRoute: AppRoutes.splash, // Mulai dengan SplashScreen
