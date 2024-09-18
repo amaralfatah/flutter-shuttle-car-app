@@ -24,8 +24,8 @@ class HeaderHomeWidget extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.darkPrimaryColor,
-            AppColors.primaryColor,
+            AppColors.darkPrimary,
+            AppColors.primary,
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -57,9 +57,8 @@ class HeaderHomeWidget extends StatelessWidget {
               ),
               Text(
                 name, 
-                style: AppTextStyles.heading1.copyWith(
+                style: AppTextStyles.name.copyWith(
                   color: AppColors.white,
-                  fontSize: 16,
                 ),
               ),
             ],

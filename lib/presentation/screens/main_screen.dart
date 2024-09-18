@@ -25,10 +25,25 @@ class MainScreen extends StatelessWidget {
           body: _bodyItems[
               state.tabIndex], // Make sure tabIndex exists in MainState
           bottomNavigationBar: CurvedNavigationBar(
-            items: const [
-              Icon(Icons.home),
-              Icon(Icons.history),
-              Icon(Icons.person),
+            items: [
+              Icon(
+                Icons.home,
+                color: state.tabIndex == 0
+                    ? AppColors.primary // Active color
+                    : AppColors.secondary, // Inactive color
+              ),
+              Icon(
+                Icons.history,
+                color: state.tabIndex == 1
+                    ? AppColors.primary // Active color
+                    : AppColors.secondary, // Inactive color
+              ),
+              Icon(
+                Icons.person,
+                color: state.tabIndex == 2
+                    ? AppColors.primary // Active color
+                    : AppColors.secondary, // Inactive color
+              ),
             ],
             animationDuration: const Duration(milliseconds: 300),
             index: state.tabIndex,
