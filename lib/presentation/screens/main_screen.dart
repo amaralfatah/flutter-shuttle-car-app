@@ -12,7 +12,7 @@ class MainScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Widget> _bodyItems = [
+    final List<Widget> bodyItems = [
       const HomeScreen(),
       const HistoryScreen(),
       const ProfileScreen(),
@@ -21,41 +21,47 @@ class MainScreen extends StatelessWidget {
     return BlocBuilder<MainBloc, MainState>(
       builder: (context, state) {
         return Scaffold(
-          backgroundColor: Colors.white,
-          body: _bodyItems[
-              state.tabIndex], // Make sure tabIndex exists in MainState
-          bottomNavigationBar: CurvedNavigationBar(
-            items: [
-              Icon(
-                Icons.home,
-                color: state.tabIndex == 0
-                    ? AppColors.primary // Active color
-                    : AppColors.secondary, // Inactive color
-              ),
-              Icon(
-                Icons.history,
-                color: state.tabIndex == 1
-                    ? AppColors.primary // Active color
-                    : AppColors.secondary, // Inactive color
-              ),
-              Icon(
-                Icons.person,
-                color: state.tabIndex == 2
-                    ? AppColors.primary // Active color
-                    : AppColors.secondary, // Inactive color
+          extendBody: true,
+          body: Stack(
+            children: [
+              bodyItems[state.tabIndex],
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: CurvedNavigationBar(
+                  items: [
+                    Icon(
+                      Icons.home,
+                      color: state.tabIndex == 0
+                          ? AppColors.primary
+                          : AppColors.secondary,
+                    ),
+                    Icon(
+                      Icons.history,
+                      color: state.tabIndex == 1
+                          ? AppColors.primary
+                          : AppColors.secondary,
+                    ),
+                    Icon(
+                      Icons.person,
+                      color: state.tabIndex == 2
+                          ? AppColors.primary
+                          : AppColors.secondary,
+                    ),
+                  ],
+                  animationDuration: const Duration(milliseconds: 300),
+                  index: state.tabIndex,
+                  color: Colors.white,
+                  buttonBackgroundColor: Colors.white,
+                  backgroundColor: Colors.transparent,
+                  onTap: (index) {
+                    BlocProvider.of<MainBloc>(context)
+                        .add(ChangeTabEvent(index));
+                  },
+                ),
               ),
             ],
-            animationDuration: const Duration(milliseconds: 300),
-            index: state.tabIndex,
-            color: Colors.white, // Background color of the bar
-            buttonBackgroundColor:
-                Colors.white, // Color of the button in the middle if used
-            backgroundColor:
-                AppColors.white, // Background color of the CurvedNavigationBar
-            onTap: (index) {
-              // Dispatch the event for changing the tab
-              BlocProvider.of<MainBloc>(context).add(ChangeTabEvent(index));
-            },
           ),
         );
       },
