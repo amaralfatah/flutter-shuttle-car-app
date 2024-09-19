@@ -3,6 +3,7 @@ import 'package:shuttle_car/core/config/colors.dart';
 import 'package:shuttle_car/core/config/text_styles.dart';
 import 'package:shuttle_car/presentation/widgets/header/header_home_widget.dart';
 import 'package:shuttle_car/presentation/widgets/card/schedule_card_widget.dart';
+import 'package:shuttle_car/routes/app_routes.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -39,23 +40,28 @@ class HomeScreen extends StatelessWidget {
                       Row(
                         children: [
                           Expanded(
-                            child: Container(
-                              height: 60,
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [
-                                    AppColors.darkPrimary,
-                                    AppColors.primary,
-                                  ],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
+                            child: GestureDetector(
+                              onTap: () {
+                                Navigator.pushNamed(context, AppRoutes.ticket);
+                              },
+                              child: Container(
+                                height: 60,
+                                decoration: BoxDecoration(
+                                  gradient: const LinearGradient(
+                                    colors: [
+                                      AppColors.darkPrimary,
+                                      AppColors.primary,
+                                    ],
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                  ),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: const Center(
-                                child: Text(
-                                  'Tiket',
-                                  style: AppTextStyles.button,
+                                child: const Center(
+                                  child: Text(
+                                    'Tiket',
+                                    style: AppTextStyles.button,
+                                  ),
                                 ),
                               ),
                             ),
@@ -103,7 +109,7 @@ class HomeScreen extends StatelessWidget {
                                       ),
                                       const Spacer(),
                                       Text(
-                                        '29',
+                                        '29', // Change this value
                                         style: AppTextStyles.section.copyWith(
                                           fontSize: 20,
                                         ),
