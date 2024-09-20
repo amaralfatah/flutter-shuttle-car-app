@@ -30,11 +30,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   style:
                       TextStyle(fontSize: 32.0, fontWeight: FontWeight.bold)),
               const SizedBox(height: 8.0),
-              const Text('Please login to continue using our app',
-                  style: TextStyle(fontSize: 16.0)),
+              const Text(
+                'Please login to continue using our app',
+                style: TextStyle(fontSize: 16.0),
+              ),
               const SizedBox(height: 130.0),
               const InputTextStyle1(
-                  hintText: 'Email', icons: Icons.email_outlined),
+                hintText: 'Email',
+                icons: Icons.email_outlined,
+              ),
               const SizedBox(height: 20.0),
               InputTextStyle2(
                 hintText: 'Password',
@@ -53,7 +57,10 @@ class _LoginScreenState extends State<LoginScreen> {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushReplacementNamed(
+                        context, AppRoutes.forgotPassword);
+                  },
                   child: const Text('Lupa password?',
                       style: TextStyle(color: Colors.blue)),
                 ),
