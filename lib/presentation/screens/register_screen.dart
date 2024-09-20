@@ -61,7 +61,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       style: TextStyle(color: Colors.blue)),
                 ),
               ),
-              ButtonStyle01(onPress: () {}),
+              ButtonStyle01(
+                onPress: () {},
+                text: 'register',
+              ),
               AllReadyAccountChek(
                   login: false,
                   press: () {

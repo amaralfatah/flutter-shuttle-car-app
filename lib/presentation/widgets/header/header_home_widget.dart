@@ -3,13 +3,13 @@ import 'package:shuttle_car/core/config/colors.dart';
 import 'package:shuttle_car/core/config/text_styles.dart';
 
 class HeaderHomeWidget extends StatelessWidget {
-  final String name; 
-  final String avatarPath; 
+  final String name;
+  final String avatarPath;
 
   const HeaderHomeWidget({
     super.key,
-    required this.name, 
-    required this.avatarPath, 
+    required this.name,
+    required this.avatarPath,
   });
 
   @override
@@ -39,7 +39,7 @@ class HeaderHomeWidget extends StatelessWidget {
         children: [
           ClipOval(
             child: Image.asset(
-              avatarPath, 
+              avatarPath,
               height: 42,
               width: 42,
               fit: BoxFit.cover,
@@ -56,7 +56,7 @@ class HeaderHomeWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                name, 
+                name,
                 style: AppTextStyles.name.copyWith(
                   color: AppColors.white,
                 ),

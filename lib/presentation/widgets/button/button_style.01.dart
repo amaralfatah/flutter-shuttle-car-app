@@ -4,9 +4,11 @@ class ButtonStyle01 extends StatelessWidget {
   const ButtonStyle01({
     super.key,
     required this.onPress,
+    required this.text,
   });
 
   final VoidCallback onPress;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
@@ -23,9 +25,9 @@ class ButtonStyle01 extends StatelessWidget {
               borderRadius: BorderRadius.circular(8.0),
             ),
           ),
-          child: const Text(
-            'Masuk ke Akun Saya',
-            style: TextStyle(
+          child: Text(
+            text,
+            style: const TextStyle(
               fontSize: 18.0,
               color: Colors.white,
             ),

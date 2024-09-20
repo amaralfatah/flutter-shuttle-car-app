@@ -58,9 +58,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: TextStyle(color: Colors.blue)),
                 ),
               ),
-              ButtonStyle01(onPress: () {
-                Navigator.pushReplacementNamed(context, AppRoutes.main);
-              }),
+              ButtonStyle01(
+                onPress: () {
+                  Navigator.pushReplacementNamed(context, AppRoutes.main);
+                },
+                text: 'login',
+              ),
               AllReadyAccountChek(press: () {
                 Navigator.pushReplacementNamed(context, AppRoutes.register);
               })
