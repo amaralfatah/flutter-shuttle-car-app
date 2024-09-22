@@ -21,7 +21,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             Navigator.pushReplacementNamed(context, AppRoutes.login);
           },
         ),
-        // title: const Text('Lupa Kata Sandi'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 15.0),
@@ -32,7 +31,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             const Text(
               'Lupa Kata Sandi',
               style: TextStyle(
-                fontSize: 30.0,
+                fontSize: 28.0,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -50,7 +49,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             PrimaryButton(
               onPress: () {
                 Navigator.pushReplacementNamed(
-                    context, AppRoutes.verifikasiOtp);
+                  context,
+                  AppRoutes.verifikasiOtp,
+                );
               },
               text: 'Verifikasi Email',
             ),

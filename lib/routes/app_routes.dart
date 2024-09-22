@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shuttle_car/presentation/screens/change_password_screen.dart';
 import 'package:shuttle_car/presentation/screens/forgot_password_screen.dart';
 import 'package:shuttle_car/presentation/screens/login_screen.dart';
 import 'package:shuttle_car/presentation/screens/main_screen.dart';
@@ -15,6 +16,7 @@ class AppRoutes {
   static const ticket = '/ticket';
   static const forgotPassword = '/forgotPassword';
   static const verifikasiOtp = '/verifikasiOtp';
+  static const changePassword = '/changePassword';
 
   static Map<String, WidgetBuilder> get routes {
     return {
@@ -25,6 +27,7 @@ class AppRoutes {
       ticket: (context) => const TicketScreen(),
       forgotPassword: (context) => const ForgotPasswordScreen(),
       verifikasiOtp: (context) => const VerifikasiOtpScreen(),
+      changePassword: (context) => const ChangePasswordScreen(),
     };
   }
 }
