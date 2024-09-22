@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/presentation/widgets/button/button_style.01.dart';
-import 'package:shuttle_car/presentation/widgets/textField/input_text_style_01.dart';
+import 'package:shuttle_car/presentation/widgets/button/primary_button.dart';
+import 'package:shuttle_car/presentation/widgets/textField/custom_text_field.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
@@ -14,45 +14,46 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            Navigator.pushReplacementNamed(context, AppRoutes.login);
+          },
+        ),
+        // title: const Text('Lupa Kata Sandi'),
+      ),
       body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 15.0),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(
-              height: 50,
-            ),
-            Container(
-              margin: const EdgeInsets.only(left: 15),
-              child: const Text(
-                'Lupa Password',
-                style: TextStyle(
-                  fontSize: 30.0,
-                  fontWeight: FontWeight.bold,
-                ),
+            const SizedBox(height: 20),
+            const Text(
+              'Lupa Kata Sandi',
+              style: TextStyle(
+                fontSize: 30.0,
+                fontWeight: FontWeight.w600,
               ),
             ),
-            Container(
-              margin: const EdgeInsets.only(
-                top: 15,
-                left: 15,
-                right: 15,
-              ),
-              child: const InputTextStyle1(
-                hintText: 'Email',
-                icons: Icons.email_outlined,
-              ),
+            const SizedBox(height: 2.0),
+            const Text(
+              'Masukan email anda untuk melakukan mengatur ulang kata sandi',
+              style: TextStyle(fontSize: 14.0),
             ),
-            Container(
-              margin: const EdgeInsets.only(left: 50, right: 50),
-              child: ButtonStyle01(
-                onPress: () {
-                  Navigator.pushReplacementNamed(
-                      context, AppRoutes.verifikasiOtp);
-                },
-                text: 'verifikasi email',
-              ),
-            )
+            const SizedBox(height: 15),
+            const CustomTextField(
+              hintText: 'Email',
+              icon: Icons.email_outlined,
+            ),
+            const SizedBox(height: 20),
+            PrimaryButton(
+              onPress: () {
+                Navigator.pushReplacementNamed(
+                    context, AppRoutes.verifikasiOtp);
+              },
+              text: 'Verifikasi Email',
+            ),
           ],
         ),
       ),

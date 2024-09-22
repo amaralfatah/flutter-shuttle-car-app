@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:shuttle_car/core/config/colors.dart';
 import 'package:shuttle_car/presentation/widgets/all_ready_account_check.dart';
-import 'package:shuttle_car/presentation/widgets/button/button_style.01.dart';
-import 'package:shuttle_car/presentation/widgets/textField/input_text_style_01.dart';
-import 'package:shuttle_car/presentation/widgets/textField/input_text_style_02.dart';
+import 'package:shuttle_car/presentation/widgets/button/primary_button.dart';
+import 'package:shuttle_car/presentation/widgets/textField/custom_text_field.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -20,61 +20,57 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 40.0),
-              const Text('Masuk',
-                  style:
-                      TextStyle(fontSize: 32.0, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 8.0),
-              const Text(
-                'Please login to continue using our app',
-                style: TextStyle(fontSize: 16.0),
-              ),
-              const SizedBox(height: 130.0),
-              const InputTextStyle1(
-                hintText: 'Email',
-                icons: Icons.email_outlined,
-              ),
-              const SizedBox(height: 20.0),
-              InputTextStyle2(
-                hintText: 'Password',
-                validator: (value) =>
-                    value == null || value.isEmpty ? 'Masukkan Password' : null,
-                iconButton: IconButton(
-                  onPressed: () => setState(() => isObscure = !isObscure),
-                  icon:
-                      Icon(isObscure ? Icons.visibility : Icons.visibility_off),
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 40.0),
+                const Text('Masuk',
+                    style:
+                        TextStyle(fontSize: 32.0, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 2.0),
+                const Text(
+                  'Silakan daftar untuk melanjutkan menggunakan aplikasi kami',
+                  style: TextStyle(fontSize: 14.0),
                 ),
-                isObsecure: isObscure,
-                passwordController: passwordController,
-                icons: Icons.lock_outline,
-              ),
-              const SizedBox(height: 10.0),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {
-                    Navigator.pushReplacementNamed(
-                        context, AppRoutes.forgotPassword);
+                const SizedBox(height: 70.0),
+                const CustomTextField(
+                  hintText: 'Email',
+                  icon: Icons.email_outlined,
+                ),
+                const CustomTextField(
+                  hintText: 'Kata Sandi',
+                  icon: Icons.lock,
+                  isPassword: true,
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () {
+                      Navigator.pushReplacementNamed(
+                          context, AppRoutes.forgotPassword);
+                    },
+                    child: const Text('Lupa Kata Sandi?',
+                        style: TextStyle(color: AppColors.primary)),
+                  ),
+                ),
+                PrimaryButton(
+                  onPress: () {
+                    Navigator.pushReplacementNamed(context, AppRoutes.main);
                   },
-                  child: const Text('Lupa password?',
-                      style: TextStyle(color: Colors.blue)),
+                  text: 'Masuk',
                 ),
-              ),
-              ButtonStyle01(
-                onPress: () {
-                  Navigator.pushReplacementNamed(context, AppRoutes.main);
-                },
-                text: 'login',
-              ),
-              AllReadyAccountChek(press: () {
-                Navigator.pushReplacementNamed(context, AppRoutes.register);
-              })
-            ],
+                const SizedBox(height: 20),
+                AccountCheck(
+                  isLogin: true,
+                  onPress: () {
+                    Navigator.pushReplacementNamed(context, AppRoutes.register);
+                  },
+                )
+              ],
+            ),
           ),
         ),
       ),

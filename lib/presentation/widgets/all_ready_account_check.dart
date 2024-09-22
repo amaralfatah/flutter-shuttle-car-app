@@ -1,29 +1,35 @@
 import 'package:flutter/material.dart';
 
-class AllReadyAccountChek extends StatelessWidget {
-  const AllReadyAccountChek({Key? key, this.login = true, required this.press})
-      : super(key: key);
+class AccountCheck extends StatelessWidget {
+  const AccountCheck({
+    Key? key,
+    this.isLogin = true,
+    required this.onPress,
+  }) : super(key: key);
 
-  final bool login;
-  final VoidCallback press;
+  final bool isLogin;
+  final VoidCallback onPress;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      children: <Widget>[
+      children: [
         Text(
-          login ? " Belum punya akun ? " : "Sudah punya akun ?",
+          isLogin ? "Belum punya akun?" : "Sudah punya akun?",
           style: const TextStyle(color: Colors.black),
         ),
+        const SizedBox(width: 5.0),
         GestureDetector(
-          onTap: press,
+          onTap: onPress,
           child: Text(
-            login ? "Daftar disini" : "Masuk disini",
+            isLogin ? "Daftar" : "Masuk",
             style: const TextStyle(
-                color: Colors.blue, fontWeight: FontWeight.bold),
+              color: Colors.blue,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        )
+        ),
       ],
     );
   }
