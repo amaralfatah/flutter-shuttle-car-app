@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/presentation/widgets/button/primary_button.dart';
-import 'package:shuttle_car/presentation/widgets/textField/password_input_style.dart';
+import 'package:shuttle_car/core/components/primary_button.dart';
 
-import '../../routes/app_routes.dart';
+import '../../../core/components/custom_text_field.dart';
+import '../../../routes/app_routes.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
   const ChangePasswordScreen({super.key});
@@ -29,9 +29,21 @@ class ChangePasswordScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 14.0),
               ),
               const SizedBox(height: 20.0),
-              const PasswordInputField(hintText: 'Kata Sandi Lama'),
-              const PasswordInputField(hintText: 'Kata Sandi Baru'),
-              const PasswordInputField(hintText: 'Konfirmasi Kata Sandi Baru'),
+              const CustomTextField(
+                hintText: 'Kata Sandi Lama',
+                icon: Icons.lock_outline,
+                isPassword: true,
+              ),
+              const CustomTextField(
+                hintText: 'Kata Sandi Baru',
+                icon: Icons.lock_outline,
+                isPassword: true,
+              ),
+              const CustomTextField(
+                hintText: 'Konfirmasi Kata Sandi Baru',
+                icon: Icons.lock_outline,
+                isPassword: true,
+              ),
               const SizedBox(height: 20.0),
               PrimaryButton(
                 text: 'Ubah Password',

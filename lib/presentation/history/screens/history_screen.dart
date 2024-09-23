@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shuttle_car/core/config/colors.dart';
 import 'package:shuttle_car/core/config/text_styles.dart';
-import 'package:shuttle_car/presentation/widgets/card/transaction_card_widget.dart';
+
+import '../widgets/transaction_card_widget.dart';
 
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
@@ -16,11 +17,10 @@ class HistoryScreen extends StatelessWidget {
         ),
         backgroundColor: AppColors.primary,
       ),
-      body: const Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          children: [
-            // Success Card
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: ListView(
+          children: const [
             TransactionCard(
               status: 'Batal',
               bookingCode: 'SG9760T',
@@ -29,8 +29,7 @@ class HistoryScreen extends StatelessWidget {
               routeEnd: 'Surabaya',
               totalPrice: 'Rp 80.000',
             ),
-            SizedBox(height: 18),
-            // Failed Card
+            const SizedBox(height: 18),
             TransactionCard(
               status: 'Lunas',
               bookingCode: 'LJ1877H',
@@ -39,6 +38,7 @@ class HistoryScreen extends StatelessWidget {
               routeEnd: 'Surabaya',
               totalPrice: 'Rp 75.000',
             ),
+            const SizedBox(height: 18),
           ],
         ),
       ),

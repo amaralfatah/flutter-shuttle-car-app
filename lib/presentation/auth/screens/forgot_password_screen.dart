@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/presentation/widgets/button/primary_button.dart';
-import 'package:shuttle_car/presentation/widgets/textField/custom_text_field.dart';
+import 'package:shuttle_car/core/components/primary_button.dart';
+import 'package:shuttle_car/core/components/custom_text_field.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {

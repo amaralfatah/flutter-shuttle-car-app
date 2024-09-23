@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/presentation/screens/change_password_screen.dart';
-import 'package:shuttle_car/presentation/screens/forgot_password_screen.dart';
-import 'package:shuttle_car/presentation/screens/login_screen.dart';
-import 'package:shuttle_car/presentation/screens/main_screen.dart';
-import 'package:shuttle_car/presentation/screens/register_screen.dart';
-import 'package:shuttle_car/presentation/screens/splash_screen.dart';
-import 'package:shuttle_car/presentation/screens/ticket_screen.dart';
-import 'package:shuttle_car/presentation/screens/verifikasi_otp_screen.dart';
+import 'package:shuttle_car/presentation/auth/screens/change_password_screen.dart';
+import 'package:shuttle_car/presentation/auth/screens/forgot_password_screen.dart';
+import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
+import 'package:shuttle_car/presentation/home/screens/main_screen.dart';
+import 'package:shuttle_car/presentation/auth/screens/register_screen.dart';
+import 'package:shuttle_car/presentation/onboarding/screens/splash_screen.dart';
+import 'package:shuttle_car/presentation/home/screens/ticket_screen.dart';
+import 'package:shuttle_car/presentation/auth/screens/verifikasi_otp_screen.dart';
 
 class AppRoutes {
   static const splash = '/splash';

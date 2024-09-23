@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
-import 'package:shuttle_car/presentation/widgets/button/primary_button.dart';
+import 'package:shuttle_car/core/components/primary_button.dart';
 
-import '../../routes/app_routes.dart';
+import '../../../routes/app_routes.dart';
 
 class VerifikasiOtpScreen extends StatefulWidget {
   const VerifikasiOtpScreen({super.key});
