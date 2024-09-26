@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/core/config/colors.dart';
-import 'package:shuttle_car/core/config/text_styles.dart';
+import 'package:shuttle_car/core/constants/colors.dart';
+import 'package:shuttle_car/core/constants/text_styles.dart';
 import 'package:shuttle_car/presentation/home/widgets/header_home_widget.dart';
 import 'package:shuttle_car/presentation/home/widgets/schedule_card_widget.dart';
 import 'package:shuttle_car/routes/app_routes.dart';

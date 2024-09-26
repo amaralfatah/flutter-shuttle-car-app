@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shuttle_car/presentation/auth/widgets/all_ready_account_check.dart';
 import 'package:shuttle_car/core/components/primary_button.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
-import '../../../core/config/colors.dart';
+import '../../../core/constants/colors.dart';
 import '../../../core/components/custom_text_field.dart';
 
 class RegisterScreen extends StatefulWidget {

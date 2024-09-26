@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/core/config/colors.dart';
+import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/presentation/auth/widgets/all_ready_account_check.dart';
 import 'package:shuttle_car/core/components/primary_button.dart';
 import 'package:shuttle_car/core/components/custom_text_field.dart';

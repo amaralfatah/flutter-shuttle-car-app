@@ -1,7 +1,7 @@
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shuttle_car/core/config/colors.dart';
+import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/presentation/home/blocs/main_bloc.dart';
 import 'package:shuttle_car/presentation/history/screens/history_screen.dart';
 import 'package:shuttle_car/presentation/home/screens/home_screen.dart';

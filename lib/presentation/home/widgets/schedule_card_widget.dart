@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/core/config/colors.dart';
-import 'package:shuttle_car/core/config/text_styles.dart';
+import 'package:shuttle_car/core/constants/colors.dart';
+import 'package:shuttle_car/core/constants/text_styles.dart';
 
 class ScheduleCardWidget extends StatelessWidget {
   final String startLocation;

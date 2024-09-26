@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/core/config/colors.dart';
+import 'package:shuttle_car/core/constants/colors.dart';
 
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
