@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shuttle_car/presentation/auth/bloc/register/register_bloc.dart';
 import 'package:shuttle_car/presentation/home/blocs/main_bloc.dart';
 import 'routes/app_routes.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -12,8 +13,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => MainBloc(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => MainBloc(),
+        ),
+        BlocProvider(
+          create: (context) => RegisterBloc(),
+        ),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Shuttle Car',

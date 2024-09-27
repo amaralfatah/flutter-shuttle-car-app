@@ -11,6 +11,16 @@ class ForgotPasswordScreen extends StatefulWidget {
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
+  // TextEditingController for email input
+  TextEditingController emailController = TextEditingController();
+
+  @override
+  void dispose() {
+    // Dispose of the controller when the screen is no longer in use
+    emailController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,17 +51,28 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               style: TextStyle(fontSize: 14.0),
             ),
             const SizedBox(height: 15),
-            const CustomTextField(
+
+            // CustomTextField for Email with controller
+            CustomTextField(
+              controller: emailController, // Passing the email controller
               hintText: 'Email',
               icon: Icons.email_outlined,
             ),
             const SizedBox(height: 20),
+
             PrimaryButton(
               onPress: () {
+                // Access the email value
+                String email = emailController.text;
+
+                // For now, navigate to OTP verification screen
                 Navigator.pushReplacementNamed(
                   context,
                   AppRoutes.verifikasiOtp,
                 );
+
+                // You can also trigger email verification logic here
+                // Example: sendPasswordResetEmail(email);
               },
               text: 'Verifikasi Email',
             ),

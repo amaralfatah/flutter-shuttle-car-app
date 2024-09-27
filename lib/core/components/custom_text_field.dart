@@ -6,11 +6,13 @@ class CustomTextField extends StatefulWidget {
     required this.hintText,
     required this.icon,
     this.isPassword = false,
+    required this.controller, // Added controller as a required parameter
   });
 
   final String hintText;
   final IconData icon;
   final bool isPassword;
+  final TextEditingController controller; // Added controller
 
   @override
   _CustomTextFieldState createState() => _CustomTextFieldState();
@@ -32,6 +34,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10.0),
       child: TextField(
+        controller: widget.controller, // Use the provided controller
         obscureText: _obscureText, // Toggles based on password visibility
         decoration: InputDecoration(
           prefixIcon: Icon(widget.icon), // Left-side icon

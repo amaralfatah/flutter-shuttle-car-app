@@ -14,7 +14,18 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   bool isObscure = true;
+
+  // TextEditingControllers for email and password fields
+  TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    // Dispose of the controllers when the widget is disposed
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -46,12 +57,19 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 50.0),
-                const CustomTextField(
+
+                // CustomTextField for Email with controller
+                CustomTextField(
+                  controller: emailController, // Passing the email controller
                   hintText: 'Email',
                   icon: Icons.email_outlined,
                 ),
                 const SizedBox(height: 20.0),
-                const CustomTextField(
+
+                // CustomTextField for Password with controller
+                CustomTextField(
+                  controller:
+                      passwordController, // Passing the password controller
                   hintText: 'Kata Sandi',
                   icon: Icons.lock_outline,
                   isPassword: true,
@@ -73,9 +91,18 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 30.0),
+
                 PrimaryButton(
                   onPress: () {
+                    // Access email and password values
+                    String email = emailController.text;
+                    String password = passwordController.text;
+
+                    // For now, navigate to main route
                     Navigator.pushReplacementNamed(context, AppRoutes.main);
+
+                    // Perform the login operation with email and password
+                    // Example: authenticateUser(email, password);
                   },
                   text: 'Masuk',
                 ),
