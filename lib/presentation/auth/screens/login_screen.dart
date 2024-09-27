@@ -15,13 +15,11 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   bool isObscure = true;
 
-  // TextEditingControllers for email and password fields
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
   @override
   void dispose() {
-    // Dispose of the controllers when the widget is disposed
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
@@ -32,21 +30,20 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       body: Stack(
         children: [
-          // Two semi-circles on top of the page
           Positioned(
-            top: -150, // Adjust this value to control the position
+            top: -150,
             left: -50,
             child: Container(
               width: 250,
               height: 250,
-              decoration: BoxDecoration(
-                color: Color.fromRGBO(0, 128, 255, 0.4), // Transparent blue
+              decoration: const BoxDecoration(
+                color: Color.fromRGBO(0, 128, 255, 0.4),
                 shape: BoxShape.circle,
               ),
             ),
           ),
           Positioned(
-            top: -50, // Adjust this value to control the position
+            top: -50,
             left: -160,
             child: Container(
               width: 250,
@@ -57,8 +54,6 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
-
-          // Main content with login form
           Center(
             child: SingleChildScrollView(
               padding:
@@ -85,19 +80,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 50.0),
-
-                  // CustomTextField for Email with controller
                   CustomTextField(
-                    controller: emailController, // Passing the email controller
+                    controller: emailController,
                     hintText: 'Email',
                     icon: Icons.email_outlined,
                   ),
                   const SizedBox(height: 20.0),
-
-                  // CustomTextField for Password with controller
                   CustomTextField(
-                    controller:
-                        passwordController, // Passing the password controller
+                    controller: passwordController,
                     hintText: 'Kata Sandi',
                     icon: Icons.lock_outline,
                     isPassword: true,
@@ -109,7 +99,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Navigator.pushReplacementNamed(
                             context, AppRoutes.forgotPassword);
                       },
-                      child: Text(
+                      child: const Text(
                         'Lupa Kata Sandi?',
                         style: TextStyle(
                           color: AppColors.primary,
@@ -119,18 +109,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 30.0),
-
                   PrimaryButton(
                     onPress: () {
-                      // Access email and password values
-                      String email = emailController.text;
-                      String password = passwordController.text;
-
-                      // For now, navigate to main route
                       Navigator.pushReplacementNamed(context, AppRoutes.main);
-
-                      // Perform the login operation with email and password
-                      // Example: authenticateUser(email, password);
                     },
                     text: 'Masuk',
                   ),
@@ -145,7 +126,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
                   ),
-                  const SizedBox(height: 20.0),
                 ],
               ),
             ),
