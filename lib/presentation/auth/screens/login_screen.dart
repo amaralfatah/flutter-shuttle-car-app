@@ -113,45 +113,40 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 30.0),
+
                   // BLOC login
                   BlocConsumer<LogInBloc, LogInState>(
                     builder: (context, state) {
                       return state.maybeWhen(
                         loading: () =>
                             const Center(child: CircularProgressIndicator()),
-                        error: (message) => Center(
-                            child: Text(
-                          message,
-                          style: const TextStyle(color: Colors.red),
-                        )),
                         orElse: () {
-                          return PrimaryButton(
-                            onPress: () {
-                              final email = emailController.text.trim();
-                              final password = passwordController.text.trim();
+                          return Column(
+                            children: [
+                              PrimaryButton(
+                                onPress: () {
+                                  final email = emailController.text.trim();
+                                  final password =
+                                      passwordController.text.trim();
 
-                              if (email.isEmpty || password.isEmpty) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                      content: Text(
-                                          "Email dan password tidak boleh kosong")),
-                                );
-                                return;
-                              }
-                              // ignore: avoid_print
-                              print('Email: $email');
-                              // ignore: avoid_print
-                              print('Password: $password');
+                                  if (email.isEmpty || password.isEmpty) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(
+                                          content: Text(
+                                              "Email dan password tidak boleh kosong")),
+                                    );
+                                    return;
+                                  }
 
-                              final requestData = LogInRequestModel(
-                                  email: email, password: password);
-
-                              // Kirim event ke Bloc
-                              context
-                                  .read<LogInBloc>()
-                                  .add(LogInEvent.login(requestData));
-                            },
-                            text: 'Login',
+                                  final requestData = LogInRequestModel(
+                                      email: email, password: password);
+                                  context
+                                      .read<LogInBloc>()
+                                      .add(LogInEvent.login(requestData));
+                                },
+                                text: 'Login',
+                              ),
+                            ],
                           );
                         },
                       );
@@ -159,10 +154,24 @@ class _LoginScreenState extends State<LoginScreen> {
                     listener: (context, state) {
                       state.maybeWhen(
                         success: (response) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text("Berhasil"),
-                                backgroundColor: Colors.green),
+                          showDialog(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return AlertDialog(
+                                title: const Text("Login Gagal"),
+                                content: Text(
+                                    response.message), // Pesan error dari bloc
+                                actions: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.of(context)
+                                          .pop(); // Menutup dialog
+                                    },
+                                    child: const Text("Tutup"),
+                                  ),
+                                ],
+                              );
+                            },
                           );
                           Future.delayed(const Duration(seconds: 2), () {
                             Navigator.pushReplacementNamed(
@@ -170,10 +179,24 @@ class _LoginScreenState extends State<LoginScreen> {
                           });
                         },
                         error: (message) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                                content: Text(message),
-                                backgroundColor: Colors.red),
+                          // show dialog
+                          showDialog(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return AlertDialog(
+                                title: const Text("Login Gagal"),
+                                content: Text(message), // Pesan error dari bloc
+                                actions: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.of(context)
+                                          .pop(); // Menutup dialog
+                                    },
+                                    child: const Text("Tutup"),
+                                  ),
+                                ],
+                              );
+                            },
                           );
                         },
                         orElse: () {},
@@ -181,12 +204,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                   ),
 
-                  // PrimaryButton(
-                  //   onPress: () {
-                  //     Navigator.pushReplacementNamed(context, AppRoutes.main);
-                  //   },
-                  //   text: 'Masuk',
-                  // ),
                   const SizedBox(height: 25.0),
                   Align(
                     alignment: Alignment.center,

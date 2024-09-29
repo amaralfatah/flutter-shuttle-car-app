@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:http/http.dart' as http;
 import 'package:dartz/dartz.dart';
 import 'package:shuttle_car/data/models/requests/login_request_model.dart';
@@ -52,11 +54,21 @@ class AuthRemoteDatastore {
       print('Request Payload: ${logInRequestModel.toJson()}');
 
       if (response.statusCode == 200) {
+        print('Response Body: ${jsonDecode(response.body)}');
+        final responseData = jsonDecode(response.body);
+        String token = responseData['token'];
+        String role = responseData['role'];
+
         return Right(LogInResponseModel.fromJson(response.body));
       } else {
         print('Response Status: ${response.statusCode}');
         print('Response Body: ${response.body}');
-        return Left('Failed to logIn: ${response.reasonPhrase}');
+
+        final responseData = jsonDecode(response.body);
+        String errorMessage = responseData['message'] ?? 'Login gagal';
+
+        // Mengembalikan error dalam format yang lebih informatif
+        return Left('Message: $errorMessage');
       }
     } catch (e) {
       return Left('An error occurred: $e');
