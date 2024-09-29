@@ -21,7 +21,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
   int selectedGender = 1; // Default to male
-  final role = 3;
+  final role = 2;
   bool isObscure = true;
   final _formKey = GlobalKey<FormState>();
 
@@ -47,7 +47,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: Container(
               width: 250,
               height: 250,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: Color.fromRGBO(0, 128, 255, 0.4), // Transparent blue
                 shape: BoxShape.circle,
               ),
@@ -59,7 +59,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: Container(
               width: 250,
               height: 250,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: Color.fromRGBO(0, 128, 255, 0.2), // Transparent blue
                 shape: BoxShape.circle,
               ),
@@ -133,8 +133,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         value: selectedGender,
                         items: const [
                           DropdownMenuItem(value: 1, child: Text("Laki-laki")),
-                          DropdownMenuItem(value: 2, child: Text("Perempuan")),
-                          DropdownMenuItem(value: 3, child: Text("Lainnya")),
+                          DropdownMenuItem(value: 2, child: Text("Perempuan"))
                         ],
                         onChanged: (value) {
                           setState(() {

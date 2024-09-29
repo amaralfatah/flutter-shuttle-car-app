@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
+import 'package:shuttle_car/data/models/requests/login_request_model.dart';
+import 'package:shuttle_car/presentation/auth/bloc/login/login_bloc.dart';
 import 'package:shuttle_car/presentation/auth/widgets/all_ready_account_check.dart';
 import 'package:shuttle_car/core/components/primary_button.dart';
 import 'package:shuttle_car/core/components/custom_text_field.dart';
@@ -15,8 +18,8 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   bool isObscure = true;
 
-  TextEditingController emailController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   @override
   void dispose() {
@@ -48,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Container(
               width: 250,
               height: 250,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: Color.fromRGBO(0, 128, 255, 0.2),
                 shape: BoxShape.circle,
               ),
@@ -62,7 +65,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 60.0),
-                  Text(
+                  const Text(
                     'Masuk',
                     style: TextStyle(
                       fontSize: 34.0,
@@ -92,6 +95,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     icon: Icons.lock_outline,
                     isPassword: true,
                   ),
+
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
@@ -109,12 +113,80 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 30.0),
-                  PrimaryButton(
-                    onPress: () {
-                      Navigator.pushReplacementNamed(context, AppRoutes.main);
+                  // BLOC login
+                  BlocConsumer<LogInBloc, LogInState>(
+                    builder: (context, state) {
+                      return state.maybeWhen(
+                        loading: () =>
+                            const Center(child: CircularProgressIndicator()),
+                        error: (message) => Center(
+                            child: Text(
+                          message,
+                          style: const TextStyle(color: Colors.red),
+                        )),
+                        orElse: () {
+                          return PrimaryButton(
+                            onPress: () {
+                              final email = emailController.text.trim();
+                              final password = passwordController.text.trim();
+
+                              if (email.isEmpty || password.isEmpty) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                      content: Text(
+                                          "Email dan password tidak boleh kosong")),
+                                );
+                                return;
+                              }
+                              // ignore: avoid_print
+                              print('Email: $email');
+                              // ignore: avoid_print
+                              print('Password: $password');
+
+                              final requestData = LogInRequestModel(
+                                  email: email, password: password);
+
+                              // Kirim event ke Bloc
+                              context
+                                  .read<LogInBloc>()
+                                  .add(LogInEvent.login(requestData));
+                            },
+                            text: 'Login',
+                          );
+                        },
+                      );
                     },
-                    text: 'Masuk',
+                    listener: (context, state) {
+                      state.maybeWhen(
+                        success: (response) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                                content: Text("Berhasil"),
+                                backgroundColor: Colors.green),
+                          );
+                          Future.delayed(const Duration(seconds: 2), () {
+                            Navigator.pushReplacementNamed(
+                                context, AppRoutes.main);
+                          });
+                        },
+                        error: (message) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                                content: Text(message),
+                                backgroundColor: Colors.red),
+                          );
+                        },
+                        orElse: () {},
+                      );
+                    },
                   ),
+
+                  // PrimaryButton(
+                  //   onPress: () {
+                  //     Navigator.pushReplacementNamed(context, AppRoutes.main);
+                  //   },
+                  //   text: 'Masuk',
+                  // ),
                   const SizedBox(height: 25.0),
                   Align(
                     alignment: Alignment.center,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shuttle_car/presentation/auth/bloc/login/login_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/register/register_bloc.dart';
 import 'package:shuttle_car/presentation/home/blocs/main_bloc.dart';
 import 'routes/app_routes.dart';
@@ -20,6 +21,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => RegisterBloc(),
+        ),
+        BlocProvider(
+          create: (context) => LogInBloc(),
         ),
       ],
       child: MaterialApp(

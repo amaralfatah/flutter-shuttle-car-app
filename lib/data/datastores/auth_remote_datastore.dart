@@ -1,10 +1,13 @@
 import 'package:http/http.dart' as http;
 import 'package:dartz/dartz.dart';
+import 'package:shuttle_car/data/models/requests/login_request_model.dart';
+import 'package:shuttle_car/data/models/responses/login_response_model.dart';
 import '../../core/constants/variables.dart';
 import '../models/requests/register_request_model.dart';
 import '../models/responses/register_response_model.dart';
 
 class AuthRemoteDatastore {
+  // register
   Future<Either<String, RegisterResponseModel>> register(
       RegisterRequestModel registerRequestModel) async {
     try {
@@ -31,6 +34,32 @@ class AuthRemoteDatastore {
       }
     } catch (e) {
       return Left('An error occurred: $e'); // Handle exceptions
+    }
+  }
+
+  // login
+  Future<Either<String, LogInResponseModel>> loginDataStore(
+      LogInRequestModel logInRequestModel) async {
+    try {
+      final response = await http.post(
+        Uri.parse('${Variables.baseUrl}/api/login'),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+        },
+        body: logInRequestModel.toJson(), // Ensure this is formatted correctly
+      );
+
+      print('Request Payload: ${logInRequestModel.toJson()}');
+
+      if (response.statusCode == 200) {
+        return Right(LogInResponseModel.fromJson(response.body));
+      } else {
+        print('Response Status: ${response.statusCode}');
+        print('Response Body: ${response.body}');
+        return Left('Failed to logIn: ${response.reasonPhrase}');
+      }
+    } catch (e) {
+      return Left('An error occurred: $e');
     }
   }
 }

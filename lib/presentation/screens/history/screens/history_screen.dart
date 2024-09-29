@@ -29,7 +29,7 @@ class HistoryScreen extends StatelessWidget {
               routeEnd: 'Surabaya',
               totalPrice: 'Rp 80.000',
             ),
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
             TransactionCard(
               status: 'Lunas',
               bookingCode: 'LJ1877H',
@@ -38,7 +38,7 @@ class HistoryScreen extends StatelessWidget {
               routeEnd: 'Surabaya',
               totalPrice: 'Rp 75.000',
             ),
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
           ],
         ),
       ),
