@@ -7,6 +7,7 @@ import 'package:shuttle_car/presentation/auth/widgets/all_ready_account_check.da
 import 'package:shuttle_car/core/components/primary_button.dart';
 import 'package:shuttle_car/core/components/custom_text_field.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
+import 'package:shuttle_car/services/utils.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -154,22 +155,17 @@ class _LoginScreenState extends State<LoginScreen> {
                     listener: (context, state) {
                       state.maybeWhen(
                         success: (response) {
+                          // set token
+                          String? token = response.token!;
+                          prefSetToken(token);
+                          print("ini adalah token anda$token");
                           showDialog(
                             context: context,
                             builder: (BuildContext context) {
                               return AlertDialog(
-                                title: const Text("Login Gagal"),
+                                title: const Text("Berhasil"),
                                 content: Text(
                                     response.message), // Pesan error dari bloc
-                                actions: [
-                                  TextButton(
-                                    onPressed: () {
-                                      Navigator.of(context)
-                                          .pop(); // Menutup dialog
-                                    },
-                                    child: const Text("Tutup"),
-                                  ),
-                                ],
                               );
                             },
                           );
@@ -198,6 +194,11 @@ class _LoginScreenState extends State<LoginScreen> {
                               );
                             },
                           );
+                          Future.delayed(Duration(seconds: 3), () {
+                            if (Navigator.of(context).canPop()) {
+                              Navigator.of(context).pop();
+                            }
+                          });
                         },
                         orElse: () {},
                       );

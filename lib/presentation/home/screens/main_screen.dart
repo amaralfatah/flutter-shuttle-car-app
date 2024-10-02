@@ -5,7 +5,7 @@ import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/presentation/home/blocs/main_bloc.dart';
 import 'package:shuttle_car/presentation/history/screens/history_screen.dart';
 import 'package:shuttle_car/presentation/home/screens/home_screen.dart';
-import 'package:shuttle_car/presentation/profile/screens/profile_screen.dart';
+import 'package:shuttle_car/presentation/profiles/screens/profile_screen.dart';
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});

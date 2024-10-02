@@ -653,10 +653,10 @@ class __$$SuccessImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? logInResponseModel = freezed,
+    Object? logInResponseModel = null,
   }) {
     return _then(_$SuccessImpl(
-      freezed == logInResponseModel
+      null == logInResponseModel
           ? _value.logInResponseModel
           : logInResponseModel // ignore: cast_nullable_to_non_nullable
               as LogInResponseModel,
@@ -682,13 +682,12 @@ class _$SuccessImpl implements _Success {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$SuccessImpl &&
-            const DeepCollectionEquality()
-                .equals(other.logInResponseModel, logInResponseModel));
+            (identical(other.logInResponseModel, logInResponseModel) ||
+                other.logInResponseModel == logInResponseModel));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(logInResponseModel));
+  int get hashCode => Object.hash(runtimeType, logInResponseModel);
 
   /// Create a copy of LogInState
   /// with the given fields replaced by the non-null parameter values.
