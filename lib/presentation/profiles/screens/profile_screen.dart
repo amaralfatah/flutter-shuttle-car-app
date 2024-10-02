@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shuttle_car/core/components/custom_menu_item.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/core/constants/variables.dart';
 import 'package:shuttle_car/data/models/responses/profile_reponse_model.dart';
+import 'package:shuttle_car/presentation/profiles/logout/logout_bloc.dart';
 import 'package:shuttle_car/presentation/profiles/profile/profile_bloc.dart';
 import 'package:shuttle_car/presentation/profiles/widgets/header_style01.dart';
+import 'package:shuttle_car/routes/app_routes.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -73,8 +76,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     radius: 31.5,
                                     backgroundImage: profile.photo != null
                                         ? NetworkImage(
-                                            '${Variables.baseUrl}/api${profile.photo}',
-                                          )
+                                            '${Variables.baseUrl}${profile.photo}')
                                         : const AssetImage(
                                                 'assets/images/profile.jpeg')
                                             as ImageProvider,
@@ -147,13 +149,118 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 CustomMenuItem(
                   onPress: () {},
-                  text: 'Ganti Kata Sandi',
+                  text: 'info apl',
                   icon: Icons.info,
                 ),
-                CustomMenuItem(
-                  onPress: () {},
-                  text: 'Keluar',
-                  icon: Icons.logout,
+                BlocConsumer<LogoutBloc, LogOutState>(
+                  builder: (context, state) {
+                    return state.maybeWhen(
+                      loading: () =>
+                          const Center(child: CircularProgressIndicator()),
+                      orElse: () {
+                        return Column(
+                          children: [
+                            CustomMenuItem(
+                              onPress: () async {
+                                // Memicu logout
+                                final prefs =
+                                    await SharedPreferences.getInstance();
+                                final String? token = prefs.getString('Token');
+
+                                if (token == null) {
+                                  showDialog(
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return AlertDialog(
+                                        title: const Text("Error"),
+                                        content: const Text(
+                                            'Token not found, please log in again.'),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () {
+                                              Navigator.of(context).pop();
+                                            },
+                                            child: const Text("Tutup"),
+                                          ),
+                                        ],
+                                      );
+                                    },
+                                  );
+                                } else {
+                                  // Jika token ada, memicu logout
+                                  context
+                                      .read<LogoutBloc>()
+                                      .add(LogOutEvent.logout(token));
+                                }
+                              },
+                              text: 'Keluar',
+                              icon: Icons.logout,
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                  listener: (context, state) {
+                    state.maybeWhen(
+                      success: (response) {
+                        // Menghapus token dari SharedPreferences
+                        SharedPreferences.getInstance().then((prefs) {
+                          prefs.remove('Token');
+                        });
+
+                        // Menampilkan dialog sukses
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return AlertDialog(
+                              title: const Text("Berhasil"),
+                              content: Text(
+                                  response.message), // Pesan sukses dari bloc
+                              actions: [
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.of(context).pop();
+                                  },
+                                  child: const Text("Tutup"),
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                        Future.delayed(const Duration(seconds: 2), () {
+                          Navigator.pushReplacementNamed(
+                              context, AppRoutes.login);
+                        });
+                      },
+                      error: (message) {
+                        // Menampilkan dialog error
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return AlertDialog(
+                              title: const Text("Error"),
+                              content: Text(message), // Pesan error dari bloc
+                              actions: [
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.of(context).pop();
+                                  },
+                                  child: const Text("Tutup"),
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                        Future.delayed(const Duration(seconds: 3), () {
+                          if (Navigator.of(context).canPop()) {
+                            Navigator.of(context).pop();
+                          }
+                        });
+                      },
+                      orElse: () {},
+                    );
+                  },
                 ),
               ],
             ),

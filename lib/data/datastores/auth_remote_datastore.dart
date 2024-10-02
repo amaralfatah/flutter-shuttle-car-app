@@ -5,6 +5,7 @@ import 'package:dartz/dartz.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shuttle_car/data/models/requests/login_request_model.dart';
 import 'package:shuttle_car/data/models/responses/login_response_model.dart';
+import 'package:shuttle_car/data/models/responses/logout_response_model.dart';
 import 'package:shuttle_car/data/models/responses/profile_reponse_model.dart';
 import '../../core/constants/variables.dart';
 import '../models/requests/register_request_model.dart';
@@ -16,7 +17,7 @@ class AuthRemoteDatastore {
       RegisterRequestModel registerRequestModel) async {
     try {
       final response = await http.post(
-        Uri.parse('${Variables.baseUrl}/api/register'),
+        Uri.parse('${Variables.baseUrl}/register'),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
         },
@@ -46,7 +47,7 @@ class AuthRemoteDatastore {
       LogInRequestModel logInRequestModel) async {
     try {
       final response = await http.post(
-        Uri.parse('${Variables.baseUrl}/api/login'),
+        Uri.parse('${Variables.baseUrl}/login'),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
         },
@@ -84,14 +85,14 @@ class AuthRemoteDatastore {
       }
 
       final response = await http.get(
-        Uri.parse('${Variables.baseUrl}/api/users/profile'),
+        Uri.parse('${Variables.baseUrl}/users/profile'),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
           'Authorization': 'Bearer $token',
         },
       );
 
-      print('Request URL: ${Variables.baseUrl}/api/users/profile');
+      print('Request URL: ${Variables.baseUrl}/users/profile');
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonResponse = jsonDecode(response.body);
@@ -107,6 +108,36 @@ class AuthRemoteDatastore {
         String errorMessage =
             responseData['message'] ?? 'Failed to retrieve profile data';
 
+        return Left('Message: $errorMessage');
+      }
+    } catch (e) {
+      return Left('An error occurred: $e');
+    }
+  }
+
+  // logout
+  Future<Either<String, LogoutResponseModel>> logOutDataStore(
+      String token) async {
+    try {
+      final response = await http.post(
+        Uri.parse('${Variables.baseUrl}/users/logout'),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> jsonResponse = jsonDecode(response.body);
+        return Right(LogoutResponseModel.fromJson(jsonResponse));
+      } else {
+        print('Response Status: ${response.statusCode}');
+        print('Response Body: ${response.body}');
+
+        final responseData = jsonDecode(response.body);
+        String errorMessage = responseData['message'] ?? 'logOut gagal';
+
+        // Mengembalikan error dalam format yang lebih informatif
         return Left('Message: $errorMessage');
       }
     } catch (e) {

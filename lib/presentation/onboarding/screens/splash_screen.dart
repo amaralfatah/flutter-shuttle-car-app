@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -10,19 +11,11 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  String? token = '';
   @override
   void initState() {
     super.initState();
-    _navigateToNextScreen();
-  }
-
-  void _navigateToNextScreen() {
-    Timer(
-      const Duration(seconds: 2),
-      () {
-        Navigator.pushReplacementNamed(context, AppRoutes.login);
-      },
-    );
+    chekToken();
   }
 
   @override
@@ -30,5 +23,31 @@ class _SplashScreenState extends State<SplashScreen> {
     return const Scaffold(
       body: Center(child: Text('Splash Screen')),
     );
+  }
+
+  Future<void> chekToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    var prefToken = prefs.getString('Token');
+    token = prefToken;
+    if (token == null) {
+      Timer(
+        const Duration(seconds: 2),
+        () => Timer(
+          const Duration(seconds: 2),
+          () {
+            Navigator.pushReplacementNamed(context, AppRoutes.login);
+          },
+        ),
+      );
+    } else {
+      Timer(
+          const Duration(seconds: 2),
+          () => Timer(
+                const Duration(seconds: 2),
+                () {
+                  Navigator.pushReplacementNamed(context, AppRoutes.main);
+                },
+              ));
+    }
   }
 }

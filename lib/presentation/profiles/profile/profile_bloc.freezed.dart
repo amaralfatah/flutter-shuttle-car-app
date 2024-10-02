@@ -19,38 +19,38 @@ mixin _$ProfileEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function() fetch,
+    required TResult Function() fetchProfile,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function()? fetch,
+    TResult? Function()? fetchProfile,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function()? fetch,
+    TResult Function()? fetchProfile,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Started value) started,
-    required TResult Function(_FetchProfile value) fetch,
+    required TResult Function(_FetchProfile value) fetchProfile,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Started value)? started,
-    TResult? Function(_FetchProfile value)? fetch,
+    TResult? Function(_FetchProfile value)? fetchProfile,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Started value)? started,
-    TResult Function(_FetchProfile value)? fetch,
+    TResult Function(_FetchProfile value)? fetchProfile,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -119,7 +119,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function() fetch,
+    required TResult Function() fetchProfile,
   }) {
     return started();
   }
@@ -128,7 +128,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function()? fetch,
+    TResult? Function()? fetchProfile,
   }) {
     return started?.call();
   }
@@ -137,7 +137,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function()? fetch,
+    TResult Function()? fetchProfile,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -150,7 +150,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Started value) started,
-    required TResult Function(_FetchProfile value) fetch,
+    required TResult Function(_FetchProfile value) fetchProfile,
   }) {
     return started(this);
   }
@@ -159,7 +159,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Started value)? started,
-    TResult? Function(_FetchProfile value)? fetch,
+    TResult? Function(_FetchProfile value)? fetchProfile,
   }) {
     return started?.call(this);
   }
@@ -168,7 +168,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Started value)? started,
-    TResult Function(_FetchProfile value)? fetch,
+    TResult Function(_FetchProfile value)? fetchProfile,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -208,7 +208,7 @@ class _$FetchProfileImpl implements _FetchProfile {
 
   @override
   String toString() {
-    return 'ProfileEvent.fetch()';
+    return 'ProfileEvent.fetchProfile()';
   }
 
   @override
@@ -224,29 +224,29 @@ class _$FetchProfileImpl implements _FetchProfile {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function() fetch,
+    required TResult Function() fetchProfile,
   }) {
-    return fetch();
+    return fetchProfile();
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function()? fetch,
+    TResult? Function()? fetchProfile,
   }) {
-    return fetch?.call();
+    return fetchProfile?.call();
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function()? fetch,
+    TResult Function()? fetchProfile,
     required TResult orElse(),
   }) {
-    if (fetch != null) {
-      return fetch();
+    if (fetchProfile != null) {
+      return fetchProfile();
     }
     return orElse();
   }
@@ -255,29 +255,29 @@ class _$FetchProfileImpl implements _FetchProfile {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Started value) started,
-    required TResult Function(_FetchProfile value) fetch,
+    required TResult Function(_FetchProfile value) fetchProfile,
   }) {
-    return fetch(this);
+    return fetchProfile(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Started value)? started,
-    TResult? Function(_FetchProfile value)? fetch,
+    TResult? Function(_FetchProfile value)? fetchProfile,
   }) {
-    return fetch?.call(this);
+    return fetchProfile?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Started value)? started,
-    TResult Function(_FetchProfile value)? fetch,
+    TResult Function(_FetchProfile value)? fetchProfile,
     required TResult orElse(),
   }) {
-    if (fetch != null) {
-      return fetch(this);
+    if (fetchProfile != null) {
+      return fetchProfile(this);
     }
     return orElse();
   }
@@ -621,10 +621,10 @@ class __$$SuccessImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? profileResponseModel = freezed,
+    Object? profileResponseModel = null,
   }) {
     return _then(_$SuccessImpl(
-      freezed == profileResponseModel
+      null == profileResponseModel
           ? _value.profileResponseModel
           : profileResponseModel // ignore: cast_nullable_to_non_nullable
               as ProfileResponseModel,
@@ -650,13 +650,12 @@ class _$SuccessImpl implements _Success {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$SuccessImpl &&
-            const DeepCollectionEquality()
-                .equals(other.profileResponseModel, profileResponseModel));
+            (identical(other.profileResponseModel, profileResponseModel) ||
+                other.profileResponseModel == profileResponseModel));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, const DeepCollectionEquality().hash(profileResponseModel));
+  int get hashCode => Object.hash(runtimeType, profileResponseModel);
 
   /// Create a copy of ProfileState
   /// with the given fields replaced by the non-null parameter values.
