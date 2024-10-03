@@ -45,7 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
           () => Timer(
                 const Duration(seconds: 2),
                 () {
-                  Navigator.pushReplacementNamed(context, AppRoutes.main);
+                  Navigator.pushReplacementNamed(context, AppRoutes.login);
                 },
               ));
     }

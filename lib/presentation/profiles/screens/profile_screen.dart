@@ -5,8 +5,8 @@ import 'package:shuttle_car/core/components/custom_menu_item.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/core/constants/variables.dart';
 import 'package:shuttle_car/data/models/responses/profile_reponse_model.dart';
-import 'package:shuttle_car/presentation/profiles/logout/logout_bloc.dart';
-import 'package:shuttle_car/presentation/profiles/profile/profile_bloc.dart';
+import 'package:shuttle_car/presentation/auth/bloc/logout/logout_bloc.dart';
+import 'package:shuttle_car/presentation/auth/bloc/profile/profile_bloc.dart';
 import 'package:shuttle_car/presentation/profiles/widgets/header_style01.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
 
@@ -166,6 +166,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 final prefs =
                                     await SharedPreferences.getInstance();
                                 final String? token = prefs.getString('Token');
+                                // final int? loginTime =
+                                //     prefs.getInt('LoginTime');
 
                                 if (token == null) {
                                   showDialog(
@@ -188,6 +190,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   );
                                 } else {
                                   // Jika token ada, memicu logout
+
                                   context
                                       .read<LogoutBloc>()
                                       .add(LogOutEvent.logout(token));

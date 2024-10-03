@@ -1,8 +1,8 @@
 // logout_bloc.dart
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import '../../../../data/models/responses/logout_response_model.dart'; // Import LogoutResponseModel
-import '../../../../data/datastores/auth_remote_datastore.dart';
+import '../../../../../data/models/responses/logout_response_model.dart'; // Import LogoutResponseModel
+import '../../../../../data/datastores/auth_remote_datastore.dart';
 
 part 'logout_bloc.freezed.dart';
 part 'logout_event.dart';

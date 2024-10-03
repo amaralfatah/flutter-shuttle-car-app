@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shuttle_car/presentation/auth/bloc/login/login_bloc.dart';
-import 'package:shuttle_car/presentation/profiles/logout/logout_bloc.dart';
-import 'package:shuttle_car/presentation/profiles/profile/profile_bloc.dart';
+import 'package:shuttle_car/presentation/auth/bloc/logout/logout_bloc.dart';
+import 'package:shuttle_car/presentation/auth/bloc/profile/profile_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/register/register_bloc.dart';
 import 'package:shuttle_car/presentation/home/blocs/main_bloc.dart';
 import 'routes/app_routes.dart';
