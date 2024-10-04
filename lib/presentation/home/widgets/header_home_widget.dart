@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/core/constants/text_styles.dart';
 
+import '../../../core/constants/variables.dart';
+
 class HeaderHomeWidget extends StatelessWidget {
   final String name;
-  final String avatarPath;
+  final String? avatarPath;
 
   const HeaderHomeWidget({
     super.key,
@@ -37,13 +39,12 @@ class HeaderHomeWidget extends StatelessWidget {
       ),
       child: Row(
         children: [
-          ClipOval(
-            child: Image.asset(
-              avatarPath,
-              height: 42,
-              width: 42,
-              fit: BoxFit.cover,
-            ),
+          CircleAvatar(
+            radius: 26.5,
+            backgroundImage: avatarPath != null
+                ? NetworkImage('${Variables.baseUrl}${avatarPath!}')
+                : const AssetImage('assets/images/profile.jpeg')
+                    as ImageProvider,
           ),
           const SizedBox(width: 10),
           Column(

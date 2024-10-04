@@ -1,26 +1,52 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/core/constants/text_styles.dart';
 import 'package:shuttle_car/presentation/home/widgets/header_home_widget.dart';
 import 'package:shuttle_car/presentation/home/widgets/schedule_card_widget.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
 
-class HomeScreen extends StatelessWidget {
+import '../../auth/bloc/profile/profile_bloc.dart';
+import '../../auth/bloc/trips/trips_bloc.dart';
+
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Trigger the fetch profile event when the screen is loaded
+    context.read<ProfileBloc>().add(const ProfileEvent.fetchProfile());
+    context.read<TripsBloc>().add(const TripsEvent.fetchTrips());
+  }
 
   @override
   Widget build(BuildContext context) {
     final bottomPadding = MediaQuery.of(context).viewPadding.bottom + 80;
-
     return Scaffold(
       backgroundColor: AppColors.softGrey,
       body: SingleChildScrollView(
         padding: EdgeInsets.only(bottom: bottomPadding),
         child: Column(
           children: [
-            const HeaderHomeWidget(
-              name: 'Amar Al Fatah',
-              avatarPath: 'assets/images/logo.jpeg',
+            BlocBuilder<ProfileBloc, ProfileState>(
+              builder: (context, state) {
+                return state.when(
+                  initial: () => const Center(child: Text('No Profile')),
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
+                  success: (profileResponseModel) => HeaderHomeWidget(
+                    name: profileResponseModel.name,
+                    avatarPath: profileResponseModel.photo,
+                  ),
+                  error: (message) => Center(child: Text(message)),
+                );
+              },
             ),
             const SizedBox(height: 24),
             Padding(
@@ -127,23 +153,53 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 24),
-                  const ScheduleCardWidget(
-                    startLocation: 'Jember',
-                    endLocation: 'Surabaya',
-                    timeStart: '12:00 AM',
-                    timeEnd: '12:00 PM',
-                    icon: Icons.bus_alert_outlined,
+                  // const SizedBox(height: 24),
+                  BlocBuilder<TripsBloc, TripsState>(
+                    builder: (context, state) {
+                      return state.when(
+                        initial: () =>
+                            const Center(child: Text('Initial State')),
+                        loading: () =>
+                            const Center(child: CircularProgressIndicator()),
+                        success: (tripsResponseModel) {
+                          // Ambil daftar response dari tripsResponseModel
+                          final trips = tripsResponseModel.response;
+
+                          return ListView.builder(
+                            itemCount:
+                                trips.length, // Gunakan jumlah data perjalanan
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              final trip = trips[
+                                  index]; // Ambil data perjalanan per index
+
+                              return Column(
+                                children: [
+                                  ScheduleCardWidget(
+                                    startLocation:
+                                        trip.originName, // Ambil originName
+                                    endLocation:
+                                        trip.destName, // Ambil destName
+                                    timeStart:
+                                        '12:00 AM', // Ganti dengan data yang sesuai
+                                    timeEnd:
+                                        '12:00 PM', // Ganti dengan data yang sesuai
+                                    icon: Icons.bus_alert_outlined,
+                                  ),
+                                  const SizedBox(
+                                      height:
+                                          16), // Menambahkan jarak 16 piksel
+                                ],
+                              );
+                            },
+                          );
+                        },
+                        error: (message) => Center(child: Text(message)),
+                      );
+                    },
                   ),
-                  const SizedBox(height: 24),
-                  const ScheduleCardWidget(
-                    startLocation: 'Jember',
-                    endLocation: 'Surabaya',
-                    timeStart: '12:00 AM',
-                    timeEnd: '12:00 PM',
-                    icon: Icons.car_crash_outlined,
-                  ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 20),
                   const Text(
                     'Info Terbaru',
                     style: AppTextStyles.section,

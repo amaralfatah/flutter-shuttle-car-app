@@ -20,6 +20,3 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
     });
   }
 }
-
-
-// flutter pub run build_runner build --delete-conflicting-outputs 
