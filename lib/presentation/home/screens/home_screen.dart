@@ -162,34 +162,25 @@ class _HomeScreenState extends State<HomeScreen> {
                         loading: () =>
                             const Center(child: CircularProgressIndicator()),
                         success: (tripsResponseModel) {
-                          // Ambil daftar response dari tripsResponseModel
                           final trips = tripsResponseModel.response;
 
                           return ListView.builder(
-                            itemCount:
-                                trips.length, // Gunakan jumlah data perjalanan
+                            itemCount: trips.length,
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemBuilder: (context, index) {
-                              final trip = trips[
-                                  index]; // Ambil data perjalanan per index
+                              final trip = trips[index];
 
                               return Column(
                                 children: [
                                   ScheduleCardWidget(
-                                    startLocation:
-                                        trip.originName, // Ambil originName
-                                    endLocation:
-                                        trip.destName, // Ambil destName
-                                    timeStart:
-                                        '12:00 AM', // Ganti dengan data yang sesuai
-                                    timeEnd:
-                                        '12:00 PM', // Ganti dengan data yang sesuai
+                                    startLocation: trip.originName,
+                                    endLocation: trip.destName,
+                                    timeStart: '12:00 AM',
+                                    timeEnd: '12:00 PM',
                                     icon: Icons.bus_alert_outlined,
                                   ),
-                                  const SizedBox(
-                                      height:
-                                          16), // Menambahkan jarak 16 piksel
+                                  const SizedBox(height: 16),
                                 ],
                               );
                             },
