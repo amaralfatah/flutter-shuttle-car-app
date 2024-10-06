@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -7,8 +9,52 @@ import 'package:shuttle_car/presentation/history/screens/history_screen.dart';
 import 'package:shuttle_car/presentation/home/screens/home_screen.dart';
 import 'package:shuttle_car/presentation/profiles/screens/profile_screen.dart';
 
-class MainScreen extends StatelessWidget {
+import '../../../data/datastores/auth_local_datastore.dart';
+import '../../../routes/app_routes.dart';
+
+class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
+
+  @override
+  State<MainScreen> createState() => _MainScreenState();
+}
+
+class _MainScreenState extends State<MainScreen> {
+
+  late Timer _logoutTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    _startAutoLogoutTimer();
+  }
+
+  // Fungsi untuk memulai timer pengecekan logout otomatis
+  void _startAutoLogoutTimer() {
+    _logoutTimer =
+        Timer.periodic(const Duration(minutes: 5), (Timer timer) async {
+      bool shouldLogout = await AuthLocalDatastore().hasTimePassed();
+      if (shouldLogout) {
+        _performLogout();
+        timer.cancel(); // Hentikan timer setelah logout
+      }
+    });
+  }
+
+  // Fungsi untuk melakukan logout
+  void _performLogout() async {
+    await AuthLocalDatastore().removeAuthData();
+    if (mounted) {
+      Navigator.pushReplacementNamed(context, AppRoutes.login);
+    }
+  }
+
+  @override
+  void dispose() {
+    _logoutTimer.cancel();
+    super.dispose();
+  }
+
 
   @override
   Widget build(BuildContext context) {

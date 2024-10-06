@@ -1,7 +1,6 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:shuttle_car/routes/app_routes.dart';
+import 'dart:async';
+import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -11,43 +10,48 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  String? token = '';
   @override
   void initState() {
     super.initState();
-    chekToken();
+    navigate();
+  }
+
+  void navigate() {
+    Timer(const Duration(seconds: 2), () {
+      if (mounted) {
+        // Memeriksa apakah widget masih terpasang
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const LoginScreen()),
+        );
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      body: Center(child: Text('Splash Screen')),
-    );
-  }
-
-  Future<void> chekToken() async {
-    final prefs = await SharedPreferences.getInstance();
-    var prefToken = prefs.getString('Token');
-    token = prefToken;
-    if (token == null) {
-      Timer(
-        const Duration(seconds: 2),
-        () => Timer(
-          const Duration(seconds: 2),
-          () {
-            Navigator.pushReplacementNamed(context, AppRoutes.login);
-          },
+      backgroundColor: Colors.white,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'Shuttle Car',
+              style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.blue),
+            ),
+            // Jika ingin menambahkan gambar logo, aktifkan kode berikut
+            // Image.asset(
+            //   'assets/images/logo.jpeg',
+            //   width: 200,
+            //   height: 200,
+            // ),
+          ],
         ),
-      );
-    } else {
-      Timer(
-          const Duration(seconds: 2),
-          () => Timer(
-                const Duration(seconds: 2),
-                () {
-                  Navigator.pushReplacementNamed(context, AppRoutes.login);
-                },
-              ));
-    }
+      ),
+    );
   }
 }

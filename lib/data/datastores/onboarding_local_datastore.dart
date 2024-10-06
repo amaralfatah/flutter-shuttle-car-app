@@ -1,20 +1,15 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class OnboardingLocalDatastore {
-
-  Future<void> saveOnboardingStatus(bool isOnboardingCompleted) async {
-    // Save onboarding status to local storage
+  Future<void> saveOnboadingPassed() async {
     final pref = await SharedPreferences.getInstance();
-    await pref.setBool('isOnboardingCompleted', isOnboardingCompleted);
+    await pref.setBool('is_first_time', true);
   }
 
-  Future<bool> getOnboardingStatus() async {
-    // Get onboarding status from local storage
+  Future<bool> getIsFirstTime() async {
     final pref = await SharedPreferences.getInstance();
-    final isOnboardingCompleted = pref.getBool('isOnboardingCompleted');
-    if (isOnboardingCompleted == null) {
-      throw Exception("No onboarding status found");
-    }
-    return isOnboardingCompleted;
+    final isFirstTime = pref.getBool('is_first_time');
+await pref.setBool('is_first_time', false);
+    return isFirstTime ?? false;
   }
 }
