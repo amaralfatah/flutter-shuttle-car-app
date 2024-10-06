@@ -1,10 +1,15 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:shuttle_car/data/models/responses/login_response_model.dart';
 
 class AuthLocalDatastore {
-  Future<void> saveAuthData(LogInResponseModel authResponseModel) async {
+  // Future<void> saveAuthData(LogInResponseModel authResponseModel) async {
+  //   final pref = await SharedPreferences.getInstance();
+  //   await pref.setString('auth_data', authResponseModel.toJson());
+  //   await pref.setInt('LoginTime', DateTime.now().millisecondsSinceEpoch);
+  // }
+
+  Future<void> setToken(String token) async {
     final pref = await SharedPreferences.getInstance();
-    await pref.setString('auth_data', authResponseModel.toJson());
+    await pref.setString('Token', token);
     await pref.setInt('LoginTime', DateTime.now().millisecondsSinceEpoch);
   }
 
@@ -13,12 +18,12 @@ class AuthLocalDatastore {
     await pref.remove('auth_data');
   }
 
-  Future<LogInResponseModel> getAuthData() async {
+  Future<String> getToken() async {
     final pref = await SharedPreferences.getInstance();
-    final authData = pref.getString('auth_data');
-    if (authData == null) {
+    final token = pref.getString('Token');
+    if (token == null) {
       throw Exception("No authentication data found");
     }
-    return LogInResponseModel.fromJson(authData);
+    return token;
   }
 }
