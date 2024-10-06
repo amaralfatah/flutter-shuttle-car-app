@@ -23,19 +23,22 @@ class ProfileResponseModel {
     this.otp,
   });
 
-  factory ProfileResponseModel.fromJson(Map<String, dynamic> json) =>
-      ProfileResponseModel(
-        nik: json["nik"] as String?,
-        officeId: json["office_id"] as int,
-        name: json["name"] as String,
-        email: json["email"] as String,
-        phone: json["phone"] as String,
-        gender: json["gender"] as String,
-        photo: json["photo"] as String?,
-        birthDate: json["birth_date"] as String?,
-        role: json["role"] as String,
-        otp: json["otp"] as int?,
-      );
+  factory ProfileResponseModel.fromJson(Map<String, dynamic> json) {
+    return ProfileResponseModel(
+      nik: json["nik"] as String?, // Ensure this can be null
+      officeId:
+          json["office_id"] as int? ?? 0, // Provide a default value if null
+      name: json["name"] as String? ?? '', // Provide a default value if null
+      email: json["email"] as String? ?? '', // Provide a default value if null
+      phone: json["phone"] as String? ?? '', // Provide a default value if null
+      gender:
+          json["gender"] as String? ?? '', // Provide a default value if null
+      photo: json["photo"] as String?, // Ensure this can be null
+      birthDate: json["birth_date"] as String?, // Ensure this can be null
+      role: json["role"] as String? ?? '', // Provide a default value if null
+      otp: json["otp"] as int?, // Ensure this can be null
+    );
+  }
 
   Map<String, dynamic> toJson() => {
         "nik": nik,
