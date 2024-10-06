@@ -1,15 +1,17 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class OnboardingLocalDatastore {
-  Future<void> saveOnboadingPassed() async {
+  static const String _onboardingKey = 'hasSeenOnboarding';
+
+  // Menyimpan status bahwa onboarding sudah ditampilkan
+  Future<void> setOnboardingSeen() async {
     final pref = await SharedPreferences.getInstance();
-    await pref.setBool('is_first_time', true);
+    await pref.setBool(_onboardingKey, true);
   }
 
-  Future<bool> getIsFirstTime() async {
+  // Mengecek apakah onboarding sudah ditampilkan sebelumnya
+  Future<bool> hasSeenOnboarding() async {
     final pref = await SharedPreferences.getInstance();
-    final isFirstTime = pref.getBool('is_first_time');
-await pref.setBool('is_first_time', false);
-    return isFirstTime ?? false;
+    return pref.getBool(_onboardingKey) ?? false;
   }
 }

@@ -30,7 +30,7 @@ class AuthLocalDatastore {
       DateTime loginDateTime = DateTime.fromMillisecondsSinceEpoch(loginTime);
       DateTime now = DateTime.now();
       return now.difference(loginDateTime).inMinutes >=
-          59; // 59 menit
+          1; // 59 menit
     }
     return false;
   }

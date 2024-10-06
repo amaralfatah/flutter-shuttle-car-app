@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:shuttle_car/core/constants/colors.dart';
 import 'dart:async';
+import 'package:shuttle_car/data/datastores/onboarding_local_datastore.dart'; // Import untuk menyimpan status onboarding
 import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -16,10 +18,13 @@ class _SplashScreenState extends State<SplashScreen> {
     navigate();
   }
 
-  void navigate() {
-    Timer(const Duration(seconds: 2), () {
+  void navigate() async {
+    // Simpan bahwa splash screen sudah ditampilkan
+    await OnboardingLocalDatastore().setOnboardingSeen();
+
+    // Tunggu selama 2 detik sebelum berpindah ke layar berikutnya
+    Timer(const Duration(seconds: 3), () {
       if (mounted) {
-        // Memeriksa apakah widget masih terpasang
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => const LoginScreen()),
@@ -30,18 +35,18 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      backgroundColor: Colors.white,
+    return Scaffold(
+      backgroundColor: AppColors.primary,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              'Shuttle Car',
+              'ShuttleCar',
               style: TextStyle(
-                  fontSize: 24,
+                  fontSize: 36,
                   fontWeight: FontWeight.bold,
-                  color: Colors.blue),
+                  color: Colors.white),
             ),
             // Jika ingin menambahkan gambar logo, aktifkan kode berikut
             // Image.asset(
