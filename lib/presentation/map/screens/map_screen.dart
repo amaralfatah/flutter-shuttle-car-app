@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
 
+// ignore: unused_import
 import '../../../core/constants/variables.dart';
 
 class MapScreen extends StatefulWidget {
@@ -27,7 +28,7 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
     // WidgetsBinding.instance
-        // .addPostFrameCallback((_) async => await initializeMap());
+    // .addPostFrameCallback((_) async => await initializeMap());
   }
 
   // Future<void> initializeMap() async {
@@ -41,6 +42,7 @@ class _MapScreenState extends State<MapScreen> {
         body: currentPosition == null
             ? const Center(child: CircularProgressIndicator())
             : GoogleMap(
+                mapType: MapType.normal,
                 initialCameraPosition: const CameraPosition(
                   target: googlePlex,
                   zoom: 13,
@@ -122,7 +124,6 @@ class _MapScreenState extends State<MapScreen> {
   //     return [];
   //   }
 
-    
   // }
 
   Future<void> generatePolyLineFromPoints(

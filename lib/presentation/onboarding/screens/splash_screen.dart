@@ -3,6 +3,7 @@ import 'package:shuttle_car/core/constants/colors.dart';
 import 'dart:async';
 import 'package:shuttle_car/data/datastores/onboarding_local_datastore.dart'; // Import untuk menyimpan status onboarding
 import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
+import 'package:shuttle_car/presentation/map/screens/map_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -27,7 +28,7 @@ class _SplashScreenState extends State<SplashScreen> {
       if (mounted) {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (context) => const LoginScreen()),
+          MaterialPageRoute(builder: (context) => const MapScreen()),
         );
       }
     });

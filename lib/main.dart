@@ -9,6 +9,7 @@ import 'package:shuttle_car/presentation/auth/bloc/trips/trips_bloc.dart';
 import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
 import 'package:shuttle_car/presentation/home/blocs/main_bloc.dart';
 import 'package:shuttle_car/presentation/home/screens/main_screen.dart';
+import 'package:shuttle_car/presentation/map/screens/map_screen.dart';
 import 'package:shuttle_car/presentation/onboarding/screens/splash_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -79,7 +80,8 @@ class MyApp extends StatelessWidget {
                 }
 
                 if (authSnapshot.hasError) {
-                  return const LoginScreen();
+                  // return const LoginScreen();
+                  return const MapScreen();
                 }
 
                 return const SplashScreen();

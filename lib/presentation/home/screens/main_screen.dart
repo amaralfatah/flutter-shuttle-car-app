@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/presentation/home/blocs/main_bloc.dart';
+// ignore: unused_import
 import 'package:shuttle_car/presentation/history/screens/history_screen.dart';
 import 'package:shuttle_car/presentation/home/screens/home_screen.dart';
 import 'package:shuttle_car/presentation/map/screens/map_screen.dart';
@@ -21,7 +22,6 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-
   late Timer _logoutTimer;
 
   @override
@@ -55,7 +55,6 @@ class _MainScreenState extends State<MainScreen> {
     _logoutTimer.cancel();
     super.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
