@@ -1,10 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-// import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
-
+import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 // ignore: unused_import
 import '../../../core/constants/variables.dart';
 
@@ -18,8 +17,8 @@ class MapScreen extends StatefulWidget {
 class _MapScreenState extends State<MapScreen> {
   final locationController = Location();
 
-  static const googlePlex = LatLng(37.4223, -122.0848);
-  static const mountainView = LatLng(37.3861, -122.0839);
+  static const googlePlex = LatLng(-7.915336282395875, 113.82258263510542);
+  static const mountainView = LatLng(-8.172809203095797, 113.70125647739454);
 
   LatLng? currentPosition;
   Map<PolylineId, Polyline> polylines = {};
@@ -27,15 +26,16 @@ class _MapScreenState extends State<MapScreen> {
   @override
   void initState() {
     super.initState();
-    // WidgetsBinding.instance
-    // .addPostFrameCallback((_) async => await initializeMap());
+    fetchLocationUpdates();
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) async => await initializeMap());
   }
 
-  // Future<void> initializeMap() async {
-  //   await fetchLocationUpdates();
-  //   final coordinates = await fetchPolylinePoints();
-  //   generatePolyLineFromPoints(coordinates);
-  // }
+  Future<void> initializeMap() async {
+    await fetchLocationUpdates();
+    final coordinates = await fetchPolylinePoints();
+    generatePolyLineFromPoints(coordinates);
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -62,7 +62,7 @@ class _MapScreenState extends State<MapScreen> {
                     markerId: MarkerId('destinationLocation'),
                     icon: BitmapDescriptor.defaultMarker,
                     position: mountainView,
-                  )
+                  ),
                 },
                 polylines: Set<Polyline>.of(polylines.values),
               ),
@@ -100,31 +100,29 @@ class _MapScreenState extends State<MapScreen> {
     });
   }
 
-  // Future<List<LatLng>> fetchPolylinePoints() async {
-  //   final polylinePoints = PolylinePoints();
+  Future<List<LatLng>> fetchPolylinePoints() async {
+    final polylinePoints = PolylinePoints();
 
-  //   final result = await polylinePoints.getRouteBetweenCoordinates(
-  //     googleApiKey: Variables.googleMapsApiKey,
-  //     request: PolylineRequest(
-  //       origin: PointLatLng(googlePlex.latitude, googlePlex.longitude),
-  //       destination: PointLatLng(mountainView.latitude, mountainView.longitude),
-  //       mode: TravelMode.driving,
-  //       wayPoints: [PolylineWayPoint(location: "Sabo, Yaba Lagos Nigeria")],
-  //     ),
-  //   );
+    final result = await polylinePoints.getRouteBetweenCoordinates(
+      googleApiKey: "AIzaSyDLFoYe8qMBjMoLyjx7ZKEF8JQsZp6E8cY",
+      request: PolylineRequest(
+        origin: PointLatLng(googlePlex.latitude, googlePlex.longitude),
+        destination: PointLatLng(mountainView.latitude, mountainView.longitude),
+        mode: TravelMode.driving,
+      ),
+    );
 
-  //   print(result.points);
+    print(result.points);
 
-  //   if (result.points.isNotEmpty) {
-  //     return result.points
-  //         .map((point) => LatLng(point.latitude, point.longitude))
-  //         .toList();
-  //   } else {
-  //     debugPrint(result.errorMessage);
-  //     return [];
-  //   }
-
-  // }
+    if (result.points.isNotEmpty) {
+      return result.points
+          .map((point) => LatLng(point.latitude, point.longitude))
+          .toList();
+    } else {
+      debugPrint(result.errorMessage);
+      return [];
+    }
+  }
 
   Future<void> generatePolyLineFromPoints(
       List<LatLng> polylineCoordinates) async {
