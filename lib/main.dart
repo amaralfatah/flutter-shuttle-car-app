@@ -11,9 +11,8 @@ import 'package:shuttle_car/presentation/home/blocs/main_bloc.dart';
 import 'package:shuttle_car/presentation/home/screens/main_screen.dart';
 import 'package:shuttle_car/presentation/onboarding/screens/splash_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-import 'routes/app_routes.dart'; // Import SharedPreferences
+import 'routes/app_routes.dart';
 
 void main() {
   runApp(const MyApp());

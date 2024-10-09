@@ -7,6 +7,7 @@ import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/presentation/home/blocs/main_bloc.dart';
 import 'package:shuttle_car/presentation/history/screens/history_screen.dart';
 import 'package:shuttle_car/presentation/home/screens/home_screen.dart';
+import 'package:shuttle_car/presentation/map/screens/map_screen.dart';
 import 'package:shuttle_car/presentation/profiles/screens/profile_screen.dart';
 
 import '../../../data/datastores/auth_local_datastore.dart';
@@ -60,7 +61,8 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     final List<Widget> bodyItems = [
       const HomeScreen(),
-      const HistoryScreen(),
+      // const HistoryScreen(),
+      const MapScreen(),
       const ProfileScreen(),
     ];
 
