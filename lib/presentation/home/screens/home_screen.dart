@@ -175,27 +175,27 @@ class _HomeScreenState extends State<HomeScreen> {
                               return GestureDetector(
                                 onTap: () {
                                   // // Navigasi ke MapScreen dengan membawa seluruh objek trip
-                                  // Navigator.pushNamed(
-                                  //   context,
-                                  //   AppRoutes.map,
-                                  //   arguments: trip, // Kirim data trip
-                                  // );
-
-                                  Navigator.push(
+                                  Navigator.pushNamed(
                                     context,
-                                    MaterialPageRoute(
-                                      builder: (context) => MapScreen(
-                                        originLat: trips[index].originLat,
-                                        originLong: trips[index].originLong,
-                                        destLat: trips[index].destLat,
-                                        destLong: trips[index].destLong,
-                                        vehiclesLat:
-                                            trips[index].originLat, //sementara
-                                        vehiclesLong:
-                                            trips[index].originLat, //sementara
-                                      ),
-                                    ),
+                                    AppRoutes.map,
+                                    arguments: trip, // Kirim data trip
                                   );
+
+                                  // Navigator.push(
+                                  //   context,
+                                  //   MaterialPageRoute(
+                                  //     builder: (context) => MapScreen(
+                                  //       originLat: trips[index].originLat,
+                                  //       originLong: trips[index].originLong,
+                                  //       destLat: trips[index].destLat,
+                                  //       destLong: trips[index].destLong,
+                                  //       vehiclesLat:
+                                  //           trips[index].originLat, //sementara
+                                  //       vehiclesLong:
+                                  //           trips[index].originLat, //sementara
+                                  //     ),
+                                  //   ),
+                                  // );
                                 },
                                 child: Column(
                                   children: [
