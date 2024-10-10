@@ -54,41 +54,41 @@ class MyApp extends StatelessWidget {
           useMaterial3: true,
         ),
         routes: AppRoutes.routes,
-        // home: const SplashScreen(),
-        home: FutureBuilder<bool>(
-          future: OnboardingLocalDatastore().hasSeenOnboarding(),
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return const SplashScreen(); // Sementara menunggu, tampilkan splash screen
-            }
+        home: const LoginScreen(),
+        // home: FutureBuilder<bool>(
+        //   future: OnboardingLocalDatastore().hasSeenOnboarding(),
+        //   builder: (context, snapshot) {
+        //     if (snapshot.connectionState == ConnectionState.waiting) {
+        //       return const SplashScreen(); // Sementara menunggu, tampilkan splash screen
+        //     }
 
-            if (snapshot.hasData && snapshot.data == false) {
-              // Jika onboarding belum pernah ditampilkan, tampilkan splash screen
-              return const SplashScreen();
-            }
+        //     if (snapshot.hasData && snapshot.data == false) {
+        //       // Jika onboarding belum pernah ditampilkan, tampilkan splash screen
+        //       return const SplashScreen();
+        //     }
 
-            // Cek token untuk login atau main screen
-            return FutureBuilder<String>(
-              future: AuthLocalDatastore().getToken(),
-              builder: (context, authSnapshot) {
-                if (authSnapshot.connectionState == ConnectionState.waiting) {
-                  return const SplashScreen();
-                }
+        //     // Cek token untuk login atau main screen
+        //     return FutureBuilder<String>(
+        //       future: AuthLocalDatastore().getToken(),
+        //       builder: (context, authSnapshot) {
+        //         if (authSnapshot.connectionState == ConnectionState.waiting) {
+        //           return const SplashScreen();
+        //         }
 
-                if (authSnapshot.hasData && authSnapshot.data != null) {
-                  return const MainScreen();
-                }
+        //         if (authSnapshot.hasData && authSnapshot.data != null) {
+        //           return const MainScreen();
+        //         }
 
-                if (authSnapshot.hasError) {
-                  // return const LoginScreen();
-                  return const MapScreen();
-                }
+        //         if (authSnapshot.hasError) {
+        //           // return const LoginScreen();
+        //           return const MapScreen();
+        //         }
 
-                return const SplashScreen();
-              },
-            );
-          },
-        ),
+        //         return const SplashScreen();
+        //       },
+        //     );
+        //   },
+        // ),
       ),
     );
   }

@@ -1,11 +1,7 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
-import 'package:flutter_polyline_points/flutter_polyline_points.dart';
-// ignore: unused_import
-import '../../../core/constants/variables.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -21,20 +17,14 @@ class _MapScreenState extends State<MapScreen> {
   static const mountainView = LatLng(-8.172809203095797, 113.70125647739454);
 
   LatLng? currentPosition;
-  Map<PolylineId, Polyline> polylines = {};
+
+  Set<Polyline> _polylines = {};
 
   @override
   void initState() {
     super.initState();
     fetchLocationUpdates();
-    WidgetsBinding.instance
-        .addPostFrameCallback((_) async => await initializeMap());
-  }
-
-  Future<void> initializeMap() async {
-    await fetchLocationUpdates();
-    final coordinates = await fetchPolylinePoints();
-    generatePolyLineFromPoints(coordinates);
+    _setPolylines();
   }
 
   @override
@@ -64,7 +54,7 @@ class _MapScreenState extends State<MapScreen> {
                     position: mountainView,
                   ),
                 },
-                polylines: Set<Polyline>.of(polylines.values),
+                polylines: _polylines,
               ),
       );
 
@@ -73,10 +63,8 @@ class _MapScreenState extends State<MapScreen> {
     PermissionStatus permissionGranted;
 
     serviceEnabled = await locationController.serviceEnabled();
-    if (serviceEnabled) {
+    if (!serviceEnabled) {
       serviceEnabled = await locationController.requestService();
-    } else {
-      return;
     }
 
     permissionGranted = await locationController.hasPermission();
@@ -100,41 +88,22 @@ class _MapScreenState extends State<MapScreen> {
     });
   }
 
-  Future<List<LatLng>> fetchPolylinePoints() async {
-    final polylinePoints = PolylinePoints();
+  void _setPolylines() {
+    List<LatLng> polylineCoordinates = [
+      googlePlex,
+      const LatLng(-8.0, 113.75),
+      mountainView,
+    ];
 
-    final result = await polylinePoints.getRouteBetweenCoordinates(
-      googleApiKey: "AIzaSyDLFoYe8qMBjMoLyjx7ZKEF8JQsZp6E8cY",
-      request: PolylineRequest(
-        origin: PointLatLng(googlePlex.latitude, googlePlex.longitude),
-        destination: PointLatLng(mountainView.latitude, mountainView.longitude),
-        mode: TravelMode.driving,
-      ),
-    );
-
-    print(result.points);
-
-    if (result.points.isNotEmpty) {
-      return result.points
-          .map((point) => LatLng(point.latitude, point.longitude))
-          .toList();
-    } else {
-      debugPrint(result.errorMessage);
-      return [];
-    }
-  }
-
-  Future<void> generatePolyLineFromPoints(
-      List<LatLng> polylineCoordinates) async {
-    const id = PolylineId('polyline');
-
-    final polyline = Polyline(
-      polylineId: id,
-      color: Colors.blueAccent,
-      points: polylineCoordinates,
-      width: 5,
-    );
-
-    setState(() => polylines[id] = polyline);
+    setState(() {
+      _polylines.add(
+        Polyline(
+          polylineId: const PolylineId('route'),
+          points: polylineCoordinates,
+          color: Colors.blue,
+          width: 5,
+        ),
+      );
+    });
   }
 }

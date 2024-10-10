@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:shuttle_car/presentation/auth/screens/change_password_screen.dart';
 import 'package:shuttle_car/presentation/auth/screens/forgot_password_screen.dart';
 import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
+import 'package:shuttle_car/presentation/home/screens/home_screen.dart';
 import 'package:shuttle_car/presentation/home/screens/main_screen.dart';
 import 'package:shuttle_car/presentation/auth/screens/register_screen.dart';
 import 'package:shuttle_car/presentation/onboarding/screens/splash_screen.dart';
 import 'package:shuttle_car/presentation/home/screens/ticket_screen.dart';
 import 'package:shuttle_car/presentation/auth/screens/verifikasi_otp_screen.dart';
+
+import '../presentation/map/screens/map_screen.dart';
 
 class AppRoutes {
   static const splash = '/splash';
@@ -17,6 +20,8 @@ class AppRoutes {
   static const forgotPassword = '/forgotPassword';
   static const verifikasiOtp = '/verifikasiOtp';
   static const changePassword = '/changePassword';
+  static const map = '/mapScreen';
+  static const home = '/home';
 
   static Map<String, WidgetBuilder> get routes {
     return {
@@ -28,6 +33,8 @@ class AppRoutes {
       forgotPassword: (context) => const ForgotPasswordScreen(),
       verifikasiOtp: (context) => const VerifikasiOtpScreen(),
       changePassword: (context) => const ChangePasswordScreen(),
+      map: (context) => const MapScreen(),
+      home: (context) => const HomeScreen(),
     };
   }
 }
