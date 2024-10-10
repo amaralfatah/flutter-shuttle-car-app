@@ -40,7 +40,6 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
 
-    // Menggunakan nilai dari parameter constructor
     googlePlex =
         LatLng(double.parse(widget.originLat), double.parse(widget.originLong));
     mountainView =
