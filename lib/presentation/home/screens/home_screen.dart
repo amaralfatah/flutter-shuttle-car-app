@@ -4,6 +4,7 @@ import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/core/constants/text_styles.dart';
 import 'package:shuttle_car/presentation/home/widgets/header_home_widget.dart';
 import 'package:shuttle_car/presentation/home/widgets/schedule_card_widget.dart';
+import 'package:shuttle_car/presentation/map/screens/map_screen.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
 
 import '../../auth/bloc/profile/profile_bloc.dart';
@@ -155,50 +156,69 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   // const SizedBox(height: 24),
                   BlocBuilder<TripsBloc, TripsState>(
-  builder: (context, state) {
-    return state.when(
-      initial: () => const Center(child: Text('Initial State')),
-      loading: () => const Center(child: CircularProgressIndicator()),
-      success: (tripsResponseModel) {
-        final trips = tripsResponseModel.response;
+                    builder: (context, state) {
+                      return state.when(
+                        initial: () =>
+                            const Center(child: Text('Initial State')),
+                        loading: () =>
+                            const Center(child: CircularProgressIndicator()),
+                        success: (tripsResponseModel) {
+                          final trips = tripsResponseModel.response;
 
-        return ListView.builder(
-          itemCount: trips.length,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemBuilder: (context, index) {
-            final trip = trips[index];
+                          return ListView.builder(
+                            itemCount: trips.length,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              final trip = trips[index];
 
-            return GestureDetector(
-              onTap: () {
-                // Navigasi ke MapScreen dengan membawa seluruh objek trip
-                Navigator.pushNamed(
-                  context,
-                  AppRoutes.map,
-                  arguments: trip,  // Kirim data trip
-                );
-              },
-              child: Column(
-                children: [
-                  ScheduleCardWidget(
-                    startLocation: trip.originName,
-                    endLocation: trip.destName,
-                    timeStart: '12:00 AM', // Sesuaikan waktu sesuai data Anda
-                    timeEnd: '12:00 PM',   // Sesuaikan waktu sesuai data Anda
-                    icon: Icons.bus_alert_outlined,
+                              return GestureDetector(
+                                onTap: () {
+                                  // // Navigasi ke MapScreen dengan membawa seluruh objek trip
+                                  // Navigator.pushNamed(
+                                  //   context,
+                                  //   AppRoutes.map,
+                                  //   arguments: trip, // Kirim data trip
+                                  // );
+
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => MapScreen(
+                                        originLat: trips[index].originLat,
+                                        originLong: trips[index].originLong,
+                                        destLat: trips[index].destLat,
+                                        destLong: trips[index].destLong,
+                                        vehiclesLat:
+                                            trips[index].originLat, //sementara
+                                        vehiclesLong:
+                                            trips[index].originLat, //sementara
+                                      ),
+                                    ),
+                                  );
+                                },
+                                child: Column(
+                                  children: [
+                                    ScheduleCardWidget(
+                                      startLocation: trip.originName,
+                                      endLocation: trip.destName,
+                                      timeStart:
+                                          '12:00 AM', // Sesuaikan waktu sesuai data Anda
+                                      timeEnd:
+                                          '12:00 PM', // Sesuaikan waktu sesuai data Anda
+                                      icon: Icons.bus_alert_outlined,
+                                    ),
+                                    const SizedBox(height: 16),
+                                  ],
+                                ),
+                              );
+                            },
+                          );
+                        },
+                        error: (message) => Center(child: Text(message)),
+                      );
+                    },
                   ),
-                  const SizedBox(height: 16),
-                ],
-              ),
-            );
-          },
-        );
-      },
-      error: (message) => Center(child: Text(message)),
-    );
-  },
-),
-
 
                   const SizedBox(height: 20),
                   const Text(

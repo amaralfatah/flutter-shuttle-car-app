@@ -33,7 +33,14 @@ class AppRoutes {
       forgotPassword: (context) => const ForgotPasswordScreen(),
       verifikasiOtp: (context) => const VerifikasiOtpScreen(),
       changePassword: (context) => const ChangePasswordScreen(),
-      map: (context) => const MapScreen(),
+      map: (context) => const MapScreen(
+            originLat: '',
+            originLong: '',
+            destLat: '',
+            destLong: '',
+            vehiclesLat: '',
+            vehiclesLong: '',
+          ),
       home: (context) => const HomeScreen(),
     };
   }

@@ -55,6 +55,7 @@ class MyApp extends StatelessWidget {
         ),
         routes: AppRoutes.routes,
         home: const LoginScreen(),
+        // home: const MapScreen(),
         // home: FutureBuilder<bool>(
         //   future: OnboardingLocalDatastore().hasSeenOnboarding(),
         //   builder: (context, snapshot) {

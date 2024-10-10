@@ -4,7 +4,22 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
 
 class MapScreen extends StatefulWidget {
-  const MapScreen({super.key});
+  const MapScreen({
+    super.key,
+    required this.originLat,
+    required this.originLong,
+    required this.destLat,
+    required this.destLong,
+    required this.vehiclesLat,
+    required this.vehiclesLong,
+  });
+
+  final String originLat;
+  final String originLong;
+  final String destLat;
+  final String destLong;
+  final String vehiclesLat;
+  final String vehiclesLong;
 
   @override
   State<MapScreen> createState() => _MapScreenState();
@@ -13,18 +28,30 @@ class MapScreen extends StatefulWidget {
 class _MapScreenState extends State<MapScreen> {
   final locationController = Location();
 
-  static const googlePlex = LatLng(-7.915336282395875, 113.82258263510542);
-  static const mountainView = LatLng(-8.172809203095797, 113.70125647739454);
-
+  late LatLng googlePlex;
+  late LatLng mountainView;
+  late LatLng vehiclesLocation;
   LatLng? currentPosition;
 
   Set<Polyline> _polylines = {};
+  BitmapDescriptor? carIcon;
 
   @override
   void initState() {
     super.initState();
+
+    // Menggunakan nilai dari parameter constructor
+    googlePlex =
+        LatLng(double.parse(widget.originLat), double.parse(widget.originLong));
+    mountainView =
+        LatLng(double.parse(widget.destLat), double.parse(widget.destLong));
+
+    vehiclesLocation =
+        LatLng(double.parse(widget.destLat), double.parse(widget.destLong));
+
     fetchLocationUpdates();
     _setPolylines();
+    _setCarIcon();
   }
 
   @override
@@ -33,7 +60,7 @@ class _MapScreenState extends State<MapScreen> {
             ? const Center(child: CircularProgressIndicator())
             : GoogleMap(
                 mapType: MapType.normal,
-                initialCameraPosition: const CameraPosition(
+                initialCameraPosition: CameraPosition(
                   target: googlePlex,
                   zoom: 13,
                 ),
@@ -43,15 +70,20 @@ class _MapScreenState extends State<MapScreen> {
                     icon: BitmapDescriptor.defaultMarker,
                     position: currentPosition!,
                   ),
-                  const Marker(
-                    markerId: MarkerId('sourceLocation'),
+                  Marker(
+                    markerId: const MarkerId('sourceLocation'),
                     icon: BitmapDescriptor.defaultMarker,
                     position: googlePlex,
                   ),
-                  const Marker(
-                    markerId: MarkerId('destinationLocation'),
+                  Marker(
+                    markerId: const MarkerId('destinationLocation'),
                     icon: BitmapDescriptor.defaultMarker,
                     position: mountainView,
+                  ),
+                  Marker(
+                    markerId: const MarkerId('vehiclesLocation'),
+                    icon: BitmapDescriptor.defaultMarker,
+                    position: vehiclesLocation,
                   ),
                 },
                 polylines: _polylines,
@@ -91,7 +123,6 @@ class _MapScreenState extends State<MapScreen> {
   void _setPolylines() {
     List<LatLng> polylineCoordinates = [
       googlePlex,
-      const LatLng(-8.0, 113.75),
       mountainView,
     ];
 
@@ -105,5 +136,15 @@ class _MapScreenState extends State<MapScreen> {
         ),
       );
     });
+  }
+
+  Future<void> _setCarIcon() async {
+    // Memuat ikon mobil
+    carIcon = await BitmapDescriptor.fromAssetImage(
+      const ImageConfiguration(
+          size: Size(3, 30)), // Atur ukuran sesuai kebutuhan
+      'assets/images/icon_cars.png',
+    );
+    setState(() {}); // Memperbarui tampilan setelah ikon dimuat
   }
 }

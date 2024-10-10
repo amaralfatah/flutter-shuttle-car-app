@@ -60,8 +60,8 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     final List<Widget> bodyItems = [
       const HomeScreen(),
-      // const HistoryScreen(),
-      const MapScreen(),
+      const HistoryScreen(),
+      // const MapScreen(),
       const ProfileScreen(),
     ];
 
