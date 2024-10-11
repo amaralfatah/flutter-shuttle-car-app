@@ -1,11 +1,10 @@
-import 'dart:async';
+import 'dart:convert';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:open_route_service/open_route_service.dart';
-import 'package:shuttle_car/core/constants/variables.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:http/http.dart' as http;
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -16,9 +15,9 @@ class MapScreen extends StatefulWidget {
 
 class _MapScreenState extends State<MapScreen> {
   late LatLng myPoint;
-  bool isLoading = false;
-  final LatLng startLocation = LatLng(-7.915336282395875, 113.82258263510542);
-  final LatLng endLocation = LatLng(-8.172809203095797, 113.70125647739454);
+  final LatLng startLocation = LatLng(-8.172809203095797, 113.70125647739454);
+  final LatLng midLocation = LatLng(-7.9989545841730605, 113.24945852877704);
+  final LatLng endLocation = LatLng(-7.37374959, 112.78311713);
   List<LatLng> points = [];
   List<Marker> markers = [];
   final MapController mapController = MapController();
@@ -28,75 +27,65 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
     myPoint = startLocation; // Set initial point to startLocation
-    getCoordinates(startLocation,
-        endLocation); // Fetch route coordinates on initialization
+    markers =
+        _setMarkers(); // Set markers for the start, mid, and end locations
     _determinePosition(); // Get the current location
+    getRoute(); // Get the route from start to mid and then to end
   }
 
-  Future<void> getCoordinates(LatLng lat1, LatLng lat2) async {
-    setState(() {
-      isLoading = true;
-    });
+  List<Marker> _setMarkers() {
+    return [
+      Marker(
+        point: startLocation,
+        width: 80,
+        height: 80,
+        child: const Icon(Icons.location_on, color: Colors.red, size: 45),
+      ),
+      Marker(
+        point: midLocation,
+        width: 80,
+        height: 80,
+        child: const Icon(Icons.location_on, color: Colors.yellow, size: 45),
+      ),
+      Marker(
+        point: endLocation,
+        width: 80,
+        height: 80,
+        child: const Icon(Icons.location_on, color: Colors.green, size: 45),
+      ),
+    ];
+  }
 
-    final OpenRouteService client = OpenRouteService(
-      apiKey: Variables.openRouteServiceApiKey,
-    );
+  Future<void> getRoute() async {
+    // Get route from start to mid
+    await _fetchRoute(startLocation, midLocation);
 
-    try {
-      final List<ORSCoordinate> routeCoordinates =
-          await client.directionsRouteCoordsGet(
-        startCoordinate:
-            ORSCoordinate(latitude: lat1.latitude, longitude: lat1.longitude),
-        endCoordinate:
-            ORSCoordinate(latitude: lat2.latitude, longitude: lat2.longitude),
-      );
+    // Get route from mid to end
+    await _fetchRoute(midLocation, endLocation);
+  }
 
-      final List<LatLng> routePoints = routeCoordinates
-          .map(
-              (coordinate) => LatLng(coordinate.latitude, coordinate.longitude))
-          .toList();
+  Future<void> _fetchRoute(LatLng start, LatLng end) async {
+    final String url =
+        'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?geometries=geojson';
+
+    final response = await http.get(Uri.parse(url));
+
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+      final List<dynamic> coordinates =
+          data['routes'][0]['geometry']['coordinates'];
 
       setState(() {
-        points = routePoints;
-
-        // Set markers for start and end locations
-        markers = [
-          Marker(
-            point: startLocation,
-            width: 80,
-            height: 80,
-            child: const Icon(Icons.location_on, color: Colors.red, size: 45),
-          ),
-          Marker(
-            point: endLocation,
-            width: 80,
-            height: 80,
-            child: const Icon(Icons.location_on, color: Colors.green, size: 45),
-          ),
-        ];
+        // Add the route points to the existing points
+        points.addAll(
+            coordinates.map((coord) => LatLng(coord[1], coord[0])).toList());
 
         // Move the camera to the center of the route
-        LatLngBounds bounds = LatLngBounds.fromPoints(routePoints);
+        LatLngBounds bounds = LatLngBounds.fromPoints(points);
         mapController.move(bounds.center, zoomLevel);
       });
-    } catch (e) {
-      print('Error fetching route: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Gagal mengambil rute. Silakan coba lagi.'),
-          action: SnackBarAction(
-            label: 'Coba Lagi',
-            onPressed: () {
-              // getCoordinates(
-              //     startLocation, endLocation); // Mengulang permintaan
-            },
-          ),
-        ),
-      );
-    } finally {
-      setState(() {
-        isLoading = false;
-      });
+    } else {
+      throw Exception('Failed to load route');
     }
   }
 
@@ -134,55 +123,6 @@ class _MapScreenState extends State<MapScreen> {
     });
   }
 
-  void _handleTap(LatLng latLng) {
-    setState(() {
-      if (markers.length < 2) {
-        markers.add(
-          Marker(
-            point: latLng,
-            width: 80,
-            height: 80,
-            child: Draggable(
-              feedback: const Icon(
-                Icons.location_on,
-                color: Colors.black,
-                size: 45,
-              ),
-              child: const Icon(
-                Icons.location_on,
-                color: Colors.black,
-                size: 45,
-              ),
-              childWhenDragging: Container(), // Optional
-            ),
-          ),
-        );
-      }
-
-      if (markers.length == 1) {
-        mapController.move(latLng, zoomLevel);
-      }
-
-      if (markers.length == 2) {
-        LatLngBounds bounds = LatLngBounds.fromPoints(
-            markers.map((marker) => marker.point).toList());
-
-        // Calculate the center and move the map
-        final center = bounds.center;
-        mapController.move(center, zoomLevel); // Use the tracked zoom level
-
-        getCoordinates(markers[0].point, markers[1].point);
-      }
-    });
-  }
-
-  void _clearMarkers() {
-    setState(() {
-      markers.clear();
-      points.clear();
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -191,9 +131,11 @@ class _MapScreenState extends State<MapScreen> {
           FlutterMap(
             mapController: mapController,
             options: MapOptions(
+              initialCenter: myPoint,
               initialZoom: zoomLevel,
-              initialCenter: myPoint, // Use 'center' to set initial view
-              onTap: (tapPosition, latLng) => _handleTap(latLng),
+              onTap: (tapPosition, latLng) {
+                // Optional: handle map tap
+              },
             ),
             children: [
               TileLayer(
@@ -212,63 +154,11 @@ class _MapScreenState extends State<MapScreen> {
               ),
             ],
           ),
-          // if (isLoading) _buildLoadingIndicator(),
-          // _buildTopButton(),
         ],
       ),
       floatingActionButton: _buildZoomButtons(),
     );
   }
-
-  // Widget _buildLoadingIndicator() {
-  //   return Container(
-  //     color: Colors.black.withOpacity(0.5),
-  //     child: BackdropFilter(
-  //       filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-  //       child: const Center(
-  //         child: CircularProgressIndicator(
-  //           color: Colors.white,
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
-
-  // Widget _buildTopButton() {
-  //   final width = MediaQuery.of(context).size.width;
-  //   final height = MediaQuery.of(context).size.height;
-
-  //   return Positioned(
-  //     top: MediaQuery.of(context).padding.top + 20.0,
-  //     left: width / 2 -
-  //         (width * 0.25), // Setengah dari lebar untuk penentuan posisi
-  //     child: Align(
-  //       child: TextButton(
-  //         onPressed: () {
-  //           if (markers.isEmpty) {
-  //             print('Marcar pontos no mapa');
-  //           } else {
-  //             _clearMarkers();
-  //           }
-  //         },
-  //         child: Container(
-  //           width: width * 0.5, // 50% dari lebar layar
-  //           height: height * 0.07, // 7% dari tinggi layar
-  //           decoration: BoxDecoration(
-  //             color: Colors.black,
-  //             borderRadius: BorderRadius.circular(10),
-  //           ),
-  //           child: Center(
-  //             child: Text(
-  //               markers.isEmpty ? "Tandai rute di peta" : "Bersihkan rute",
-  //               style: const TextStyle(color: Colors.white, fontSize: 18),
-  //             ),
-  //           ),
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
 
   Widget _buildZoomButtons() {
     return Column(
@@ -281,8 +171,7 @@ class _MapScreenState extends State<MapScreen> {
             setState(() {
               if (zoomLevel < 20) {
                 zoomLevel++;
-                // Update the map position after changing zoom level
-                mapController.move(mapController.camera.center, zoomLevel);
+                mapController.move(myPoint, zoomLevel);
               }
             });
           },
@@ -298,8 +187,7 @@ class _MapScreenState extends State<MapScreen> {
             setState(() {
               if (zoomLevel > 1) {
                 zoomLevel--;
-                // Update the map position after changing zoom level
-                mapController.move(mapController.camera.center, zoomLevel);
+                mapController.move(myPoint, zoomLevel);
               }
             });
           },
