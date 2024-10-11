@@ -87,8 +87,8 @@ class _MapScreenState extends State<MapScreen> {
           action: SnackBarAction(
             label: 'Coba Lagi',
             onPressed: () {
-              getCoordinates(
-                  startLocation, endLocation); // Mengulang permintaan
+              // getCoordinates(
+              //     startLocation, endLocation); // Mengulang permintaan
             },
           ),
         ),
@@ -212,63 +212,63 @@ class _MapScreenState extends State<MapScreen> {
               ),
             ],
           ),
-          if (isLoading) _buildLoadingIndicator(),
-          _buildTopButton(),
+          // if (isLoading) _buildLoadingIndicator(),
+          // _buildTopButton(),
         ],
       ),
       floatingActionButton: _buildZoomButtons(),
     );
   }
 
-  Widget _buildLoadingIndicator() {
-    return Container(
-      color: Colors.black.withOpacity(0.5),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: const Center(
-          child: CircularProgressIndicator(
-            color: Colors.white,
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget _buildLoadingIndicator() {
+  //   return Container(
+  //     color: Colors.black.withOpacity(0.5),
+  //     child: BackdropFilter(
+  //       filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
+  //       child: const Center(
+  //         child: CircularProgressIndicator(
+  //           color: Colors.white,
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
-  Widget _buildTopButton() {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+  // Widget _buildTopButton() {
+  //   final width = MediaQuery.of(context).size.width;
+  //   final height = MediaQuery.of(context).size.height;
 
-    return Positioned(
-      top: MediaQuery.of(context).padding.top + 20.0,
-      left: width / 2 -
-          (width * 0.25), // Setengah dari lebar untuk penentuan posisi
-      child: Align(
-        child: TextButton(
-          onPressed: () {
-            if (markers.isEmpty) {
-              print('Marcar pontos no mapa');
-            } else {
-              _clearMarkers();
-            }
-          },
-          child: Container(
-            width: width * 0.5, // 50% dari lebar layar
-            height: height * 0.07, // 7% dari tinggi layar
-            decoration: BoxDecoration(
-              color: Colors.black,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Center(
-              child: Text(
-                markers.isEmpty ? "Tandai rute di peta" : "Bersihkan rute",
-                style: const TextStyle(color: Colors.white, fontSize: 18),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  //   return Positioned(
+  //     top: MediaQuery.of(context).padding.top + 20.0,
+  //     left: width / 2 -
+  //         (width * 0.25), // Setengah dari lebar untuk penentuan posisi
+  //     child: Align(
+  //       child: TextButton(
+  //         onPressed: () {
+  //           if (markers.isEmpty) {
+  //             print('Marcar pontos no mapa');
+  //           } else {
+  //             _clearMarkers();
+  //           }
+  //         },
+  //         child: Container(
+  //           width: width * 0.5, // 50% dari lebar layar
+  //           height: height * 0.07, // 7% dari tinggi layar
+  //           decoration: BoxDecoration(
+  //             color: Colors.black,
+  //             borderRadius: BorderRadius.circular(10),
+  //           ),
+  //           child: Center(
+  //             child: Text(
+  //               markers.isEmpty ? "Tandai rute di peta" : "Bersihkan rute",
+  //               style: const TextStyle(color: Colors.white, fontSize: 18),
+  //             ),
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _buildZoomButtons() {
     return Column(
