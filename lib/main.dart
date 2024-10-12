@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shuttle_car/data/datastores/auth_local_datastore.dart';
 import 'package:shuttle_car/data/datastores/onboarding_local_datastore.dart'; // Datastore untuk onboarding
+import 'package:shuttle_car/data/models/responses/trips_resonse.model.dart';
 import 'package:shuttle_car/presentation/auth/bloc/login/login_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/logout/logout_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/profile/profile_bloc.dart';
@@ -9,6 +10,7 @@ import 'package:shuttle_car/presentation/auth/bloc/trips/trips_bloc.dart';
 import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
 import 'package:shuttle_car/presentation/home/blocs/main_bloc.dart';
 import 'package:shuttle_car/presentation/home/screens/main_screen.dart';
+import 'package:shuttle_car/presentation/map/bloc/vehicles/vehicles_bloc.dart';
 import 'package:shuttle_car/presentation/map/screens/map_screen.dart';
 import 'package:shuttle_car/presentation/onboarding/screens/splash_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,6 +44,9 @@ class MyApp extends StatelessWidget {
           create: (context) => TripsBloc(),
         ),
         BlocProvider(
+          create: (context) => VehiclesBloc(),
+        ),
+        BlocProvider(
           create: (context) => LogoutBloc(),
         ),
       ],
@@ -54,8 +59,8 @@ class MyApp extends StatelessWidget {
           useMaterial3: true,
         ),
         routes: AppRoutes.routes,
-        // home: const LoginScreen(),
-        home: const MapScreen(),
+        home: const LoginScreen(),
+        // home: const MapScreen(),
         // home: FutureBuilder<bool>(
         //   future: OnboardingLocalDatastore().hasSeenOnboarding(),
         //   builder: (context, snapshot) {

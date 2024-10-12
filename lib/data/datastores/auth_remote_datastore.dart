@@ -9,8 +9,10 @@ import 'package:shuttle_car/data/models/responses/logout_response_model.dart';
 import 'package:shuttle_car/data/models/responses/profile_reponse_model.dart';
 import '../../core/constants/variables.dart';
 import '../models/requests/register_request_model.dart';
+import '../models/requests/update_vehicles_request_model.dart';
 import '../models/responses/register_response_model.dart';
 import '../models/responses/trips_resonse.model.dart';
+import '../models/responses/vehicles_response_model.dart';
 
 class AuthRemoteDatastore {
   // register
@@ -152,6 +154,47 @@ class AuthRemoteDatastore {
             responseData['message'] ?? 'Failed to retrieve trips data';
 
         return Left('Message: $errorMessage');
+      }
+    } catch (e) {
+      return Left('An error occurred: $e');
+    }
+  }
+
+// Update Vehicles
+  Future<Either<String, VehiclesResponseModel>> updateVehiclesDataStore(
+      UpdateVehiclesRequestModel updateVehiclesRequestModel,
+      String vehicleUuId) async {
+    try {
+      // get token from shared preferences
+      final prefs = await SharedPreferences.getInstance();
+      final String? token = prefs.getString('Token');
+
+      if (token == null) {
+        return const Left('Token not found, please log in again.');
+      }
+
+      final response = await http.put(
+        Uri.parse('${Variables.baseUrl}/vehicles/update/$vehicleUuId'),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'Authorization': 'Bearer $token',
+        },
+        body:
+            jsonEncode(updateVehiclesRequestModel.toJson()), // Convert to JSON
+      );
+
+      // Print the request payload for debugging
+      print(
+          'Request Payload: ${jsonEncode(updateVehiclesRequestModel.toJson())}');
+
+      if (response.statusCode == 200) {
+        // Parse the response body to the correct model
+        return Right(VehiclesResponseModel.fromJson(jsonDecode(response.body)));
+      } else {
+        // Log the server response
+        print('Response Status: ${response.statusCode}');
+        print('Response Body: ${response.body}');
+        return Left('Failed to update vehicle: ${response.reasonPhrase}');
       }
     } catch (e) {
       return Left('An error occurred: $e');

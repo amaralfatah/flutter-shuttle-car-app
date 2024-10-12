@@ -141,6 +141,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                                   final requestData = LogInRequestModel(
                                       email: email, password: password);
+
                                   context
                                       .read<LogInBloc>()
                                       .add(LogInEvent.login(requestData));
@@ -156,11 +157,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       state.maybeWhen(
                         success: (response) {
                           String token = response.token!;
-                          AuthLocalDatastore()
-                              .setToken(token); 
+                          AuthLocalDatastore().setToken(token);
 
                           print("ini adalah token anda$token");
-                          
+
                           showDialog(
                             context: context,
                             builder: (BuildContext context) {

@@ -4,7 +4,8 @@ class Variables {
   // static const String baseUrl = 'http://127.0.0.1:7070/api'; //chrome linux
   static const String googleMapsApiKey =
       "AIzaSyDLFoYe8qMBjMoLyjx7ZKEF8JQsZp6E8cY";
-  static const String openRouteServiceApiKey = "5b3ce3597851110001cf6248fa81f9f4dafa4f80b2f3a87410370280";
+  static const String openRouteServiceApiKey =
+      "5b3ce3597851110001cf6248fa81f9f4dafa4f80b2f3a87410370280";
 }
 
 // const String googleMapsApiKey = "AIzaSyDLFoYe8qMBjMoLyjx7ZKEF8JQsZp6E8cY";
