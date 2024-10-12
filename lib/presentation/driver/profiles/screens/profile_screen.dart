@@ -10,6 +10,8 @@ import 'package:shuttle_car/presentation/auth/bloc/profile/profile_bloc.dart';
 import 'package:shuttle_car/presentation/driver/profiles/widgets/header_style01.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
 
+import '../../../auth/screens/login_screen.dart';
+
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
@@ -207,23 +209,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   listener: (context, state) {
                     state.maybeWhen(
                       success: (response) {
-                        // Menghapus token dari SharedPreferences
                         SharedPreferences.getInstance().then((prefs) {
                           prefs.remove('Token');
+                          prefs.remove('Role');
+                          prefs.remove('LoginTime');
                         });
 
-                        // Menampilkan dialog sukses
+                        // Tampilkan dialog sukses dan navigasikan langsung ke LoginScreen
                         showDialog(
                           context: context,
                           builder: (BuildContext context) {
                             return AlertDialog(
                               title: const Text("Berhasil"),
-                              content: Text(
-                                  response.message), // Pesan sukses dari bloc
+                              content: Text(response.message),
                               actions: [
                                 TextButton(
                                   onPressed: () {
                                     Navigator.of(context).pop();
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const LoginScreen(),
+                                      ),
+                                    );
                                   },
                                   child: const Text("Tutup"),
                                 ),
@@ -231,19 +240,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             );
                           },
                         );
-                        Future.delayed(const Duration(seconds: 2), () {
-                          Navigator.pushReplacementNamed(
-                              context, AppRoutes.login);
-                        });
                       },
                       error: (message) {
-                        // Menampilkan dialog error
                         showDialog(
                           context: context,
                           builder: (BuildContext context) {
                             return AlertDialog(
                               title: const Text("Error"),
-                              content: Text(message), // Pesan error dari bloc
+                              content: Text(message),
                               actions: [
                                 TextButton(
                                   onPressed: () {
@@ -255,11 +259,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             );
                           },
                         );
-                        Future.delayed(const Duration(seconds: 3), () {
-                          if (Navigator.of(context).canPop()) {
-                            Navigator.of(context).pop();
-                          }
-                        });
                       },
                       orElse: () {},
                     );

@@ -10,6 +10,8 @@ import 'package:shuttle_car/presentation/auth/bloc/profile/profile_bloc.dart';
 import 'package:shuttle_car/presentation/user/profiles/widgets/header_style01.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
 
+import '../../../auth/screens/login_screen.dart';
+
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
@@ -210,6 +212,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         // Menghapus token dari SharedPreferences
                         SharedPreferences.getInstance().then((prefs) {
                           prefs.remove('Token');
+                          prefs.remove('Role');
+                          prefs.remove('LoginTime');
                         });
 
                         // Menampilkan dialog sukses
@@ -224,6 +228,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 TextButton(
                                   onPressed: () {
                                     Navigator.of(context).pop();
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const LoginScreen(),
+                                      ),
+                                    );
                                   },
                                   child: const Text("Tutup"),
                                 ),

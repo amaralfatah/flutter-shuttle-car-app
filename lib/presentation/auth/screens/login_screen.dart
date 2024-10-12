@@ -167,13 +167,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       state.maybeWhen(
                         success: (response) {
                           String token = response.token!;
-                          AuthLocalDatastore().setToken(token);
+                          String role = response.role!; // Tambahkan peran
 
-                          print("ini adalah token anda$token");
-                          print("ini adalah role pengguna: ${response.role}");
+                          AuthLocalDatastore().setTokenAndRole(
+                              token, role); // Simpan token dan peran
 
-                          if (response.role == 'user') {
-                            print("Navigasi ke User Main Screen");
+                          if (role == 'user') {
                             Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
@@ -181,8 +180,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     const userMain.MainScreen(),
                               ),
                             );
-                          } else if (response.role == 'driver') {
-                            print("Navigasi ke Driver Main Screen");
+                          } else if (role == 'driver') {
                             Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(
@@ -193,18 +191,16 @@ class _LoginScreenState extends State<LoginScreen> {
                           }
                         },
                         error: (message) {
-                          // show dialog
                           showDialog(
                             context: context,
                             builder: (BuildContext context) {
                               return AlertDialog(
                                 title: const Text("Login Gagal"),
-                                content: Text(message), // Pesan error dari bloc
+                                content: Text(message),
                                 actions: [
                                   TextButton(
                                     onPressed: () {
-                                      Navigator.of(context)
-                                          .pop(); // Menutup dialog
+                                      Navigator.of(context).pop();
                                     },
                                     child: const Text("Tutup"),
                                   ),
@@ -212,11 +208,6 @@ class _LoginScreenState extends State<LoginScreen> {
                               );
                             },
                           );
-                          Future.delayed(Duration(seconds: 3), () {
-                            if (Navigator.of(context).canPop()) {
-                              Navigator.of(context).pop();
-                            }
-                          });
                         },
                         orElse: () {},
                       );

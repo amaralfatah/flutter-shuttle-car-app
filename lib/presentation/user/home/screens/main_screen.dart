@@ -26,7 +26,7 @@ class _MainScreenState extends State<MainScreen> {
   @override
   void initState() {
     super.initState();
-    _startAutoLogoutTimer();
+    // _startAutoLogoutTimer();
   }
 
   // Fungsi untuk memulai timer pengecekan logout otomatis
