@@ -62,7 +62,7 @@ class _MapScreenState extends State<MapScreen> {
     );
 
     markers = _setMarkers();
-    _determinePosition();
+    // _determinePosition();
     getRoute();
   }
 
@@ -120,47 +120,47 @@ class _MapScreenState extends State<MapScreen> {
     }
   }
 
-  Future<void> _determinePosition() async {
-    LocationPermission permission;
+  // Future<void> _determinePosition() async {
+  //   LocationPermission permission;
 
-    // chek permission geolocator
-    permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      // access geo locator
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        return Future.error('Lokasi not responding');
-      }
-    }
+  //   // chek permission geolocator
+  //   permission = await Geolocator.checkPermission();
+  //   if (permission == LocationPermission.denied) {
+  //     // access geo locator
+  //     permission = await Geolocator.requestPermission();
+  //     if (permission == LocationPermission.denied) {
+  //       return Future.error('Lokasi not responding');
+  //     }
+  //   }
 
-    // Mulai timer untuk mengupdate lokasi setiap 15 detik
-    _timer = Timer.periodic(const Duration(seconds: 15), (Timer timer) async {
-      // Mendapatkan posisi saat ini lagi
-      Position newPosition = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high);
+  //   // Mulai timer untuk mengupdate lokasi setiap 15 detik
+  //   _timer = Timer.periodic(const Duration(seconds: 15), (Timer timer) async {
+  //     // Mendapatkan posisi saat ini lagi
+  //     Position newPosition = await Geolocator.getCurrentPosition(
+  //         desiredAccuracy: LocationAccuracy.high);
 
-      setState(() {
-        myPoint = LatLng(newPosition.latitude, newPosition.longitude);
-        mapController.move(myPoint, zoomLevel); // Pindah kamera ke lokasi baru
-      });
+  //     setState(() {
+  //       myPoint = LatLng(newPosition.latitude, newPosition.longitude);
+  //       mapController.move(myPoint, zoomLevel); // Pindah kamera ke lokasi baru
+  //     });
 
-      // Kirim update ke API
-      final updateData = UpdateVehiclesRequestModel.create(
-        name: 'hiace bondososo 01',
-        type: 'hiace bondowoso 01',
-        plate: 'P 3031 AG',
-        capacity: 15,
-        latitude: myPoint.latitude.toString(),
-        longitude: myPoint.longitude.toString(),
-        status: 1,
-      );
+  //     // Kirim update ke API
+  //     final updateData = UpdateVehiclesRequestModel.create(
+  //       name: 'hiace bondososo 01',
+  //       type: 'hiace bondowoso 01',
+  //       plate: 'P 3031 AG',
+  //       capacity: 15,
+  //       latitude: myPoint.latitude.toString(),
+  //       longitude: myPoint.longitude.toString(),
+  //       status: 1,
+  //     );
 
-      // update api
-      // ignore: use_build_context_synchronously
-      context.read<VehiclesBloc>().add(VehiclesEvent.updateVehicles(
-          data: updateData, vehicleUuId: widget.UuidVehicle));
-    });
-  }
+  //     // update api
+  //     // ignore: use_build_context_synchronously
+  //     context.read<VehiclesBloc>().add(VehiclesEvent.updateVehicles(
+  //         data: updateData, vehicleUuId: widget.UuidVehicle));
+  //   });
+  // }
 
   @override
   void dispose() {

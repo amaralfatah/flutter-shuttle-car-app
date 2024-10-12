@@ -174,33 +174,33 @@ class _HomeScreenState extends State<HomeScreen> {
 
                               return GestureDetector(
                                 onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => MapScreen(
-                                        originLat: trips[index].originLat,
-                                        originLong: trips[index].originLong,
-                                        destLat: trips[index].destLat,
-                                        destLong: trips[index].destLong,
-                                        vehiclesLat: trips[index]
-                                            .destinationRider[0]
-                                            .vehicles
-                                            .latitude,
-                                        vehiclesLong: trips[index]
-                                            .destinationRider[0]
-                                            .vehicles
-                                            .longitude,
-                                        UuidVehicle: trips[index]
-                                                .destinationRider
-                                                .isNotEmpty
-                                            ? trips[index]
-                                                .destinationRider[0]
-                                                .vehicles
-                                                .uuid // Mengambil uuid kendaraan
-                                            : '',
-                                      ),
-                                    ),
-                                  );
+                                  // Navigator.push(
+                                  //     context,
+                                  //     MaterialPageRoute(
+                                  //       builder: (context) => MapScreen(
+                                  //         originLat: trips[index].originLat,
+                                  //         originLong: trips[index].originLong,
+                                  //         destLat: trips[index].destLat,
+                                  //         destLong: trips[index].destLong,
+                                  //         vehiclesLat: trips[index]
+                                  //             .destinationRider[0]
+                                  //             .vehiclesRider
+                                  //             .,
+                                  //         vehiclesLong: trips[index]
+                                  //             .destinationRider[0]
+                                  //             .vehicles
+                                  //             .longitude,
+                                  //         UuidVehicle: trips[index]
+                                  //                 .destinationRider
+                                  //                 .isNotEmpty
+                                  //             ? trips[index]
+                                  //                 .destinationRider[0]
+                                  //                 .vehicles
+                                  //                 .uuid // Mengambil uuid kendaraan
+                                  //             : '',
+                                  //       ),
+                                  //     ),
+                                  //     );
                                 },
                                 child: Column(
                                   children: [

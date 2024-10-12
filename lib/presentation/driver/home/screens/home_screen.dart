@@ -184,10 +184,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                         destLong: trips[index].destLong,
                                         vehiclesLat: trips[index]
                                             .destinationRider[0]
+                                            .vehiclesRider
                                             .vehicles
                                             .latitude,
                                         vehiclesLong: trips[index]
                                             .destinationRider[0]
+                                            .vehiclesRider
                                             .vehicles
                                             .longitude,
                                         UuidVehicle: trips[index]
@@ -195,6 +197,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                 .isNotEmpty
                                             ? trips[index]
                                                 .destinationRider[0]
+                                                .vehiclesRider
                                                 .vehicles
                                                 .uuid // Mengambil uuid kendaraan
                                             : '',
