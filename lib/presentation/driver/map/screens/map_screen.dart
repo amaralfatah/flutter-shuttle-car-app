@@ -211,6 +211,7 @@ class _MapScreenState extends State<MapScreen> {
       children: [
         const SizedBox(height: 10),
         FloatingActionButton(
+          heroTag: 'zoomIn', // Set heroTag yang unik
           backgroundColor: Colors.black,
           onPressed: () {
             setState(() {
@@ -227,6 +228,7 @@ class _MapScreenState extends State<MapScreen> {
         ),
         const SizedBox(height: 10),
         FloatingActionButton(
+          heroTag: 'zoomOut', // Set heroTag yang unik
           backgroundColor: Colors.black,
           onPressed: () {
             setState(() {
