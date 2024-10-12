@@ -7,7 +7,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 
-import '../../../data/models/requests/update_vehicles_request_model.dart';
+import '../../../../data/models/requests/update_vehicles_request_model.dart';
 import '../bloc/vehicles/vehicles_bloc.dart';
 
 class MapScreen extends StatefulWidget {

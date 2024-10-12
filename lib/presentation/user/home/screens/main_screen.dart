@@ -4,15 +4,14 @@ import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
-import 'package:shuttle_car/presentation/home/blocs/main_bloc.dart';
 // ignore: unused_import
-import 'package:shuttle_car/presentation/history/screens/history_screen.dart';
-import 'package:shuttle_car/presentation/home/screens/home_screen.dart';
-import 'package:shuttle_car/presentation/map/screens/map_screen.dart';
-import 'package:shuttle_car/presentation/profiles/screens/profile_screen.dart';
+import 'package:shuttle_car/presentation/user/history/screens/history_screen.dart';
+import 'package:shuttle_car/presentation/driver/home/blocs/main_bloc.dart';
+import 'package:shuttle_car/presentation/user/home/screens/home_screen.dart';
+import 'package:shuttle_car/presentation/user/profiles/screens/profile_screen.dart';
 
-import '../../../data/datastores/auth_local_datastore.dart';
-import '../../../routes/app_routes.dart';
+import '../../../../data/datastores/auth_local_datastore.dart';
+import '../../../../routes/app_routes.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});

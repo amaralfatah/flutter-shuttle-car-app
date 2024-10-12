@@ -1,18 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:shuttle_car/data/datastores/auth_local_datastore.dart';
-import 'package:shuttle_car/data/datastores/onboarding_local_datastore.dart'; // Datastore untuk onboarding
-import 'package:shuttle_car/data/models/responses/trips_resonse.model.dart';
 import 'package:shuttle_car/presentation/auth/bloc/login/login_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/logout/logout_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/profile/profile_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/register/register_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/trips/trips_bloc.dart';
 import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
-import 'package:shuttle_car/presentation/home/blocs/main_bloc.dart';
-import 'package:shuttle_car/presentation/home/screens/main_screen.dart';
-import 'package:shuttle_car/presentation/map/bloc/vehicles/vehicles_bloc.dart';
-import 'package:shuttle_car/presentation/map/screens/map_screen.dart';
-import 'package:shuttle_car/presentation/onboarding/screens/splash_screen.dart';
+import 'package:shuttle_car/presentation/driver/home/blocs/main_bloc.dart';
+import 'package:shuttle_car/presentation/driver/map/bloc/vehicles/vehicles_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'routes/app_routes.dart';

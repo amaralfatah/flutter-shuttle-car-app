@@ -2,8 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:shuttle_car/data/datastores/auth_remote_datastore.dart';
 
-import '../../../../data/models/requests/update_vehicles_request_model.dart';
-import '../../../../data/models/responses/vehicles_response_model.dart';
+import '../../../../../data/models/requests/update_vehicles_request_model.dart';
+import '../../../../../data/models/responses/vehicles_response_model.dart';
 
 part 'vehicles_bloc.freezed.dart';
 part 'vehicles_event.dart';

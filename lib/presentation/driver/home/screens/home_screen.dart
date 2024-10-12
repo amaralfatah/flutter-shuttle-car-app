@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/core/constants/text_styles.dart';
-import 'package:shuttle_car/presentation/home/widgets/header_home_widget.dart';
-import 'package:shuttle_car/presentation/home/widgets/schedule_card_widget.dart';
-import 'package:shuttle_car/presentation/map/screens/map_screen.dart';
+import 'package:shuttle_car/presentation/driver/home/widgets/header_home_widget.dart';
+import 'package:shuttle_car/presentation/driver/home/widgets/schedule_card_widget.dart';
+import 'package:shuttle_car/presentation/driver/map/screens/map_screen.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
 
-import '../../auth/bloc/profile/profile_bloc.dart';
-import '../../auth/bloc/trips/trips_bloc.dart';
+import '../../../auth/bloc/profile/profile_bloc.dart';
+import '../../../auth/bloc/trips/trips_bloc.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -89,7 +89,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             child: const Center(
                               child: Text(
-                                'Tiket',
+                                'Jadwal',
                                 style: AppTextStyles.button,
                               ),
                             ),
@@ -207,6 +207,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ScheduleCardWidget(
                                       startLocation: trip.originName,
                                       endLocation: trip.destName,
+                                      isDriverTrip: true,
                                       timeStart:
                                           '12:00 AM', // Sesuaikan waktu sesuai data Anda
                                       timeEnd:

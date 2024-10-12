@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/core/constants/text_styles.dart';
 
-import '../../../core/constants/variables.dart';
+import '../../../../core/constants/variables.dart';
 
 class HeaderHomeWidget extends StatelessWidget {
   final String name;

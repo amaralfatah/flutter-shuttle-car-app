@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/core/constants/text_styles.dart';
 
-import '../../../history/widgets/transaction_card_widget.dart';
+import '../widgets/transaction_card_widget.dart';
 
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
@@ -29,7 +29,7 @@ class HistoryScreen extends StatelessWidget {
               routeEnd: 'Surabaya',
               totalPrice: 'Rp 80.000',
             ),
-            SizedBox(height: 18),
+            const SizedBox(height: 18),
             TransactionCard(
               status: 'Lunas',
               bookingCode: 'LJ1877H',
@@ -38,7 +38,7 @@ class HistoryScreen extends StatelessWidget {
               routeEnd: 'Surabaya',
               totalPrice: 'Rp 75.000',
             ),
-            SizedBox(height: 18),
+            const SizedBox(height: 18),
           ],
         ),
       ),

@@ -7,7 +7,14 @@ import 'package:shuttle_car/presentation/auth/bloc/login/login_bloc.dart';
 import 'package:shuttle_car/presentation/auth/widgets/all_ready_account_check.dart';
 import 'package:shuttle_car/core/components/primary_button.dart';
 import 'package:shuttle_car/core/components/custom_text_field.dart';
-import 'package:shuttle_car/routes/app_routes.dart';
+
+import 'package:shuttle_car/presentation/driver/home/screens/main_screen.dart'
+    as driverMain;
+import 'package:shuttle_car/presentation/user/home/screens/main_screen.dart'
+    as userMain;
+
+import 'package:shuttle_car/presentation/auth/screens/forgot_password_screen.dart';
+import 'package:shuttle_car/presentation/auth/screens/register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -101,8 +108,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     alignment: Alignment.centerRight,
                     child: TextButton(
                       onPressed: () {
-                        Navigator.pushReplacementNamed(
-                            context, AppRoutes.forgotPassword);
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    const ForgotPasswordScreen()));
                       },
                       child: const Text(
                         'Lupa Kata Sandi?',
@@ -160,21 +170,27 @@ class _LoginScreenState extends State<LoginScreen> {
                           AuthLocalDatastore().setToken(token);
 
                           print("ini adalah token anda$token");
+                          print("ini adalah role pengguna: ${response.role}");
 
-                          showDialog(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return AlertDialog(
-                                title: const Text("Berhasil"),
-                                content: Text(
-                                    response.message), // Pesan error dari bloc
-                              );
-                            },
-                          );
-                          Future.delayed(const Duration(seconds: 2), () {
-                            Navigator.pushReplacementNamed(
-                                context, AppRoutes.main);
-                          });
+                          if (response.role == 'user') {
+                            print("Navigasi ke User Main Screen");
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    const userMain.MainScreen(),
+                              ),
+                            );
+                          } else if (response.role == 'driver') {
+                            print("Navigasi ke Driver Main Screen");
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    const driverMain.MainScreen(),
+                              ),
+                            );
+                          }
                         },
                         error: (message) {
                           // show dialog
@@ -213,8 +229,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: AccountCheck(
                       isLogin: true,
                       onPress: () {
-                        Navigator.pushReplacementNamed(
-                            context, AppRoutes.register);
+                        Navigator.push(context, MaterialPageRoute(
+                          builder: (context) {
+                            return const RegisterScreen();
+                          },
+                        ));
                       },
                     ),
                   ),
