@@ -14,8 +14,10 @@ import '../models/requests/update_vehicles_rider_request_model.dart';
 import '../models/responses/register_response_model.dart';
 import '../models/responses/trips_response.model.dart';
 import '../models/responses/vehicles_rider_response_model.dart';
+import 'package:logger/logger.dart';
 
 class AuthRemoteDatastore {
+  final logger = Logger();
   // register
   Future<Either<String, RegisterResponseModel>> register(
       RegisterRequestModel registerRequestModel) async {
@@ -138,17 +140,17 @@ class AuthRemoteDatastore {
         },
       );
 
-      print('Request URL: ${Variables.baseUrl}/trips');
-
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonResponse = jsonDecode(response.body);
 
-        print('Response Status: ${response.statusCode}');
-        print('Response Body: ${response.body}');
+        logger.wtf('Request URL: ${Variables.baseUrl}/trips');
+        logger.wtf('Response Status: ${response.statusCode}');
+        logger.wtf('Response Body: ${response.body}');
         return Right(TripsResponseModel.fromJson(jsonResponse));
       } else {
-        print('Response Status: ${response.statusCode}');
-        print('Response Body: ${response.body}');
+        // logger.i('Request URL: ${Variables.baseUrl}/trips');
+        logger.i('Response Status: ${response.statusCode}');
+        logger.i('Response Body: ${response.body}');
 
         final responseData = jsonDecode(response.body);
         String errorMessage =

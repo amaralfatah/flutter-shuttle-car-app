@@ -5,6 +5,7 @@ import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
 import 'package:shuttle_car/presentation/driver/home/screens/home_screen.dart';
 import 'package:shuttle_car/presentation/driver/home/screens/main_screen.dart';
 import 'package:shuttle_car/presentation/auth/screens/register_screen.dart';
+import 'package:shuttle_car/presentation/driver/map/screens/map_driver_screen.dart';
 import 'package:shuttle_car/presentation/onboarding/screens/splash_screen.dart';
 import 'package:shuttle_car/presentation/driver/home/screens/ticket_screen.dart';
 import 'package:shuttle_car/presentation/auth/screens/verifikasi_otp_screen.dart';
@@ -18,7 +19,7 @@ class AppRoutes {
   static const forgotPassword = '/forgotPassword';
   static const verifikasiOtp = '/verifikasiOtp';
   static const changePassword = '/changePassword';
-  static const map = '/mapScreen';
+  static const map = '/mapScreenDriver';
   static const home = '/home';
 
   static Map<String, WidgetBuilder> get routes {
@@ -31,14 +32,9 @@ class AppRoutes {
       forgotPassword: (context) => const ForgotPasswordScreen(),
       verifikasiOtp: (context) => const VerifikasiOtpScreen(),
       changePassword: (context) => const ChangePasswordScreen(),
-      // map: (context) => const MapScreen(
-      //       originLat: '',
-      //       originLong: '',
-      //       destLat: '',
-      //       destLong: '',
-      //       vehiclesLat: '',
-      //       vehiclesLong: '',
-      //     ),
+      map: (context) => const MapScreenDrivers(
+            uuidTrips: '',
+          ),
       home: (context) => const HomeScreen(),
     };
   }

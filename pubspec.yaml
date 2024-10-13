@@ -31,6 +31,7 @@ dependencies:
   location: ^6.0.2
   open_route_service: ^1.2.6
   shared_preferences: ^2.3.2
+  logger: ^2.4.0
 
 dev_dependencies:
   flutter_lints: ^3.0.0
