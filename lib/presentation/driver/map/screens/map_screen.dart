@@ -44,6 +44,13 @@ class _MapScreenState extends State<MapScreen> {
   double zoomLevel = 10;
   Timer? _timer;
 
+  // Dummy pickup points
+  final List<LatLng> dummyPickupPoints = [
+    LatLng(-8.034190033265714, 113.77662584436138), // Pickup Point 1
+    LatLng(-8.076958568117357, 113.76096375511489), // Pickup Point 2
+    LatLng(-8.116759705419879, 113.74833863493097), // Pickup Point 3
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -67,27 +74,43 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   List<Marker> _setMarkers() {
-    return [
+    // Buat marker untuk origin, kendaraan, dan destination
+    List<Marker> markers = [
       Marker(
         point: startLocation,
         width: 80,
         height: 80,
-        child: const Icon(Icons.location_on, color: Colors.red, size: 45),
+        child: const Icon(Icons.location_on, color: Colors.green, size: 45),
       ),
       Marker(
         point: myPoint,
         width: 80,
         height: 80,
-        child: const Icon(Icons.car_rental, color: Colors.amber, size: 45),
+        child: const Icon(Icons.car_rental,
+            color: Colors.deepPurpleAccent, size: 45),
       ),
-      // Marker untuk kendaraan saat ini
       Marker(
         point: endLocation,
         width: 80,
         height: 80,
-        child: const Icon(Icons.location_on, color: Colors.blue, size: 45),
+        child: const Icon(Icons.location_on, color: Colors.red, size: 45),
       ),
     ];
+
+    // Tambahkan marker untuk setiap dummy pickup point
+    for (var point in dummyPickupPoints) {
+      markers.add(
+        Marker(
+          point: point,
+          width: 80,
+          height: 80,
+          child: const Icon(Icons.local_parking_sharp,
+              color: Colors.yellowAccent, size: 40),
+        ),
+      );
+    }
+
+    return markers;
   }
 
   Future<void> getRoute() async {
@@ -123,7 +146,7 @@ class _MapScreenState extends State<MapScreen> {
   Future<void> _determinePosition() async {
     LocationPermission permission;
 
-    // chek permission geolocator
+    // check permission geolocator
     permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       // access geo locator
@@ -144,21 +167,21 @@ class _MapScreenState extends State<MapScreen> {
         mapController.move(myPoint, zoomLevel); // Pindah kamera ke lokasi baru
       });
 
-      // Kirim update ke API
-      final updateData = UpdateVehiclesRequestModel.create(
-        name: 'hiace bondososo 01',
-        type: 'hiace bondowoso 01',
-        plate: 'P 3031 AG',
-        capacity: 15,
-        latitude: myPoint.latitude.toString(),
-        longitude: myPoint.longitude.toString(),
-        status: 1,
-      );
+      //   // Kirim update ke API
+      //   final updateData = UpdateVehiclesRequestModel.create(
+      //     name: 'hiace bondososo 01',
+      //     type: 'hiace bondowoso 01',
+      //     plate: 'P 3031 AG',
+      //     capacity: 15,
+      //     latitude: myPoint.latitude.toString(),
+      //     longitude: myPoint.longitude.toString(),
+      //     status: 1,
+      //   );
 
-      // update api
-      // ignore: use_build_context_synchronously
-      context.read<VehiclesBloc>().add(VehiclesEvent.updateVehicles(
-          data: updateData, vehicleUuId: widget.UuidVehicle));
+      //   // update api
+      //   // ignore: use_build_context_synchronously
+      //   context.read<VehiclesBloc>().add(VehiclesEvent.updateVehicles(
+      //       data: updateData, vehicleUuId: widget.UuidVehicle));
     });
   }
 
@@ -192,7 +215,7 @@ class _MapScreenState extends State<MapScreen> {
                 polylines: [
                   Polyline(
                     points: points,
-                    color: Colors.black,
+                    color: Colors.blue,
                     strokeWidth: 5,
                   ),
                 ],
