@@ -26,8 +26,8 @@ class MapScreenDrivers extends StatefulWidget {
 
 class _MapScreenDriversState extends State<MapScreenDrivers> {
   late LatLng myPoint;
-  late LatLng startLocation;
-  late LatLng endLocation;
+  LatLng? startLocation;
+  LatLng? endLocation;
   List<LatLng> points = [];
   List<Marker> markers = [];
   final MapController mapController = MapController();
@@ -42,6 +42,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
         .read<TripsByUuidBloc>()
         .add(TripsByUuIdEvent.fetchTripsByUuid(widget.uuidTrips));
     // Memulai proses menentukan posisi
+
     _determinePosition();
   }
 
@@ -123,6 +124,11 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
               );
 
               markers = _setMarkers(trips); // Set marker berdasarkan trips
+              if (startLocation != null &&
+                  endLocation != null &&
+                  points.isEmpty) {
+                _fetchRoute(startLocation!, endLocation!);
+              }
 
               return Stack(
                 children: [
@@ -165,7 +171,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
   List<Marker> _setMarkers(TripsByUuidResponseModel trips) {
     List<Marker> markers = [
       Marker(
-        point: startLocation,
+        point: startLocation!,
         width: 80,
         height: 80,
         child: const Icon(Icons.location_on, color: Colors.green, size: 45),
@@ -178,7 +184,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
             color: Colors.orange, size: 40),
       ),
       Marker(
-        point: endLocation,
+        point: endLocation!,
         width: 80,
         height: 80,
         child: const Icon(Icons.location_on, color: Colors.red, size: 45),
@@ -216,23 +222,28 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
     return markers;
   }
 
-  Future<void> _fetchRoute(LatLng start, LatLng end) async {
+  Future<void> _fetchRoute(LatLng? start, LatLng? end) async {
     final String url =
-        'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?steps=true&annotations=true&geometries=geojson&overview=full';
+        'http://router.project-osrm.org/route/v1/driving/${start?.longitude},${start?.latitude};${end?.longitude},${end?.latitude}?steps=true&annotations=true&geometries=geojson&overview=full';
 
     final response = await http.get(Uri.parse(url));
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
-      final List<dynamic> coordinates =
-          data['routes'][0]['geometry']['coordinates'];
+
+      final List<dynamic> coordinates = data['routes'].isNotEmpty
+          ? data['routes'][0]['geometry']['coordinates']
+          : [];
 
       setState(() {
+        points.clear();
         points.addAll(
             coordinates.map((coord) => LatLng(coord[1], coord[0])).toList());
 
-        LatLngBounds bounds = LatLngBounds.fromPoints(points);
-        mapController.move(bounds.center, zoomLevel);
+        if (points.isNotEmpty) {
+          LatLngBounds bounds = LatLngBounds.fromPoints(points);
+          mapController.move(bounds.center, zoomLevel);
+        }
       });
     } else {
       throw Exception('Failed to load route');
