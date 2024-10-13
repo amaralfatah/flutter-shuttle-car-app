@@ -1,25 +1,25 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 
-import '../../../../data/models/requests/update_vehicles_request_model.dart';
-import '../bloc/vehicles/vehicles_bloc.dart';
+import '../../../../data/models/responses/trips_resonse.model.dart';
 
-class MapScreen extends StatefulWidget {
+class MapScreenUser extends StatefulWidget {
   final String originLat;
   final String originLong;
   final String destLat;
   final String destLong;
   final String vehiclesLat;
   final String vehiclesLong;
-  final String UuidVehicle;
+  final String uuidVehicle;
+  final List<PickupPoint> pickupPoints;
+  final List<VehiclesRider> vehicleRider;
 
-  const MapScreen({
+  const MapScreenUser({
     Key? key,
     required this.originLat,
     required this.originLong,
@@ -27,14 +27,16 @@ class MapScreen extends StatefulWidget {
     required this.destLong,
     required this.vehiclesLat,
     required this.vehiclesLong,
-    required this.UuidVehicle,
+    required this.uuidVehicle,
+    required this.pickupPoints,
+    required this.vehicleRider,
   }) : super(key: key);
 
   @override
-  State<MapScreen> createState() => _MapScreenState();
+  State<MapScreenUser> createState() => _MapScreenUserState();
 }
 
-class _MapScreenState extends State<MapScreen> {
+class _MapScreenUserState extends State<MapScreenUser> {
   late LatLng myPoint;
   late LatLng startLocation;
   late LatLng endLocation;
@@ -44,21 +46,14 @@ class _MapScreenState extends State<MapScreen> {
   double zoomLevel = 10;
   Timer? _timer;
 
-  // Dummy pickup points
-  final List<LatLng> dummyPickupPoints = [
-    LatLng(-8.034190033265714, 113.77662584436138), // Pickup Point 1
-    LatLng(-8.076958568117357, 113.76096375511489), // Pickup Point 2
-    LatLng(-8.116759705419879, 113.74833863493097), // Pickup Point 3
-  ];
-
   @override
   void initState() {
     super.initState();
-    // Konversi String ke double
-    myPoint = LatLng(
-      double.parse(widget.vehiclesLat),
-      double.parse(widget.vehiclesLong),
-    ); // Set initial point to vehicles location
+    // // Konversi String ke double
+    // myPoint = LatLng(
+    //   double.parse(widget.vehiclesLat),
+    //   double.parse(widget.vehiclesLong),
+    // ); // Set initial point to vehicles location
     startLocation = LatLng(
       double.parse(widget.originLat),
       double.parse(widget.originLong),
@@ -82,13 +77,13 @@ class _MapScreenState extends State<MapScreen> {
         height: 80,
         child: const Icon(Icons.location_on, color: Colors.green, size: 45),
       ),
-      Marker(
-        point: myPoint,
-        width: 80,
-        height: 80,
-        child: const Icon(Icons.car_rental,
-            color: Colors.deepPurpleAccent, size: 45),
-      ),
+      // Marker(
+      //   point: myPoint,
+      //   width: 80,
+      //   height: 80,
+      //   child: const Icon(Icons.car_rental,
+      //       color: Colors.deepPurpleAccent, size: 45),
+      // ),
       Marker(
         point: endLocation,
         width: 80,
@@ -97,11 +92,26 @@ class _MapScreenState extends State<MapScreen> {
       ),
     ];
 
-    // Tambahkan marker untuk setiap dummy pickup point
-    for (var point in dummyPickupPoints) {
+    // vehicles rider on trips <destination rider>
+    for (var vehiclesRiderByTrips in widget.vehicleRider) {
       markers.add(
         Marker(
-          point: point,
+          point: LatLng(double.parse(vehiclesRiderByTrips.vehicles.latitude),
+              double.parse(vehiclesRiderByTrips.vehicles.longitude)),
+          width: 80,
+          height: 80,
+          child: const Icon(Icons.car_rental_outlined,
+              color: Colors.orange, size: 40),
+        ),
+      );
+    }
+
+    // for pickUp
+    for (var point in widget.pickupPoints) {
+      markers.add(
+        Marker(
+          point: LatLng(
+              double.parse(point.latitude), double.parse(point.longitude)),
           width: 80,
           height: 80,
           child: const Icon(Icons.local_parking_sharp,

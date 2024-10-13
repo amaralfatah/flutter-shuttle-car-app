@@ -9,10 +9,10 @@ import 'package:shuttle_car/data/models/responses/logout_response_model.dart';
 import 'package:shuttle_car/data/models/responses/profile_reponse_model.dart';
 import '../../core/constants/variables.dart';
 import '../models/requests/register_request_model.dart';
-import '../models/requests/update_vehicles_request_model.dart';
+import '../models/requests/update_vehicles_rider_request_model.dart';
 import '../models/responses/register_response_model.dart';
 import '../models/responses/trips_resonse.model.dart';
-import '../models/responses/vehicles_response_model.dart';
+import '../models/responses/vehicles_rider_response_model.dart';
 
 class AuthRemoteDatastore {
   // register
@@ -161,9 +161,10 @@ class AuthRemoteDatastore {
   }
 
 // Update Vehicles
-  Future<Either<String, VehiclesResponseModel>> updateVehiclesDataStore(
-      UpdateVehiclesRequestModel updateVehiclesRequestModel,
-      String vehicleUuId) async {
+  Future<Either<String, VehiclesRiderResponseModel>>
+      updateVehicleRiderDataStore(
+          UpdateVehiclesRiderRequestModel updateVehiclesRiderRequestModel,
+          String vehicleRiderUuId) async {
     try {
       // get token from shared preferences
       final prefs = await SharedPreferences.getInstance();
@@ -174,22 +175,24 @@ class AuthRemoteDatastore {
       }
 
       final response = await http.put(
-        Uri.parse('${Variables.baseUrl}/vehicles/update/$vehicleUuId'),
+        Uri.parse(
+            '${Variables.baseUrl}/vehiclesRider/update/$vehicleRiderUuId'),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
           'Authorization': 'Bearer $token',
         },
-        body:
-            jsonEncode(updateVehiclesRequestModel.toJson()), // Convert to JSON
+        body: jsonEncode(
+            updateVehiclesRiderRequestModel.toJson()), // Convert to JSON
       );
 
       // Print the request payload for debugging
       print(
-          'Request Payload: ${jsonEncode(updateVehiclesRequestModel.toJson())}');
+          'Request Payload: ${jsonEncode(updateVehiclesRiderRequestModel.toJson())}');
 
       if (response.statusCode == 200) {
         // Parse the response body to the correct model
-        return Right(VehiclesResponseModel.fromJson(jsonDecode(response.body)));
+        return Right(
+            VehiclesRiderResponseModel.fromJson(jsonDecode(response.body)));
       } else {
         // Log the server response
         print('Response Status: ${response.statusCode}');

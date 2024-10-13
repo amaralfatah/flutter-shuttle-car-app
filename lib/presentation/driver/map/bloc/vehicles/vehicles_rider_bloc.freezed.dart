@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'vehicles_bloc.dart';
+part of 'vehicles_rider_bloc.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -15,214 +15,131 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
-mixin _$VehiclesEvent {
+mixin _$VehiclesRiderEvent {
+  UpdateVehiclesRiderRequestModel get data =>
+      throw _privateConstructorUsedError;
+  String get vehicleRiderUuId => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() started,
     required TResult Function(
-            UpdateVehiclesRequestModel data, String vehicleUuId)
-        updateVehicles,
+            UpdateVehiclesRiderRequestModel data, String vehicleRiderUuId)
+        updateVehiclesRider,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(UpdateVehiclesRequestModel data, String vehicleUuId)?
-        updateVehicles,
+    TResult? Function(
+            UpdateVehiclesRiderRequestModel data, String vehicleRiderUuId)?
+        updateVehiclesRider,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(UpdateVehiclesRequestModel data, String vehicleUuId)?
-        updateVehicles,
+    TResult Function(
+            UpdateVehiclesRiderRequestModel data, String vehicleRiderUuId)?
+        updateVehiclesRider,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_UpdateVehicles value) updateVehicles,
+    required TResult Function(_UpdateVehiclesRider value) updateVehiclesRider,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_UpdateVehicles value)? updateVehicles,
+    TResult? Function(_UpdateVehiclesRider value)? updateVehiclesRider,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_UpdateVehicles value)? updateVehicles,
+    TResult Function(_UpdateVehiclesRider value)? updateVehiclesRider,
     required TResult orElse(),
   }) =>
+      throw _privateConstructorUsedError;
+
+  /// Create a copy of VehiclesRiderEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $VehiclesRiderEventCopyWith<VehiclesRiderEvent> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $VehiclesEventCopyWith<$Res> {
-  factory $VehiclesEventCopyWith(
-          VehiclesEvent value, $Res Function(VehiclesEvent) then) =
-      _$VehiclesEventCopyWithImpl<$Res, VehiclesEvent>;
+abstract class $VehiclesRiderEventCopyWith<$Res> {
+  factory $VehiclesRiderEventCopyWith(
+          VehiclesRiderEvent value, $Res Function(VehiclesRiderEvent) then) =
+      _$VehiclesRiderEventCopyWithImpl<$Res, VehiclesRiderEvent>;
+  @useResult
+  $Res call({UpdateVehiclesRiderRequestModel data, String vehicleRiderUuId});
 }
 
 /// @nodoc
-class _$VehiclesEventCopyWithImpl<$Res, $Val extends VehiclesEvent>
-    implements $VehiclesEventCopyWith<$Res> {
-  _$VehiclesEventCopyWithImpl(this._value, this._then);
+class _$VehiclesRiderEventCopyWithImpl<$Res, $Val extends VehiclesRiderEvent>
+    implements $VehiclesRiderEventCopyWith<$Res> {
+  _$VehiclesRiderEventCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of VehiclesEvent
-  /// with the given fields replaced by the non-null parameter values.
-}
-
-/// @nodoc
-abstract class _$$StartedImplCopyWith<$Res> {
-  factory _$$StartedImplCopyWith(
-          _$StartedImpl value, $Res Function(_$StartedImpl) then) =
-      __$$StartedImplCopyWithImpl<$Res>;
-}
-
-/// @nodoc
-class __$$StartedImplCopyWithImpl<$Res>
-    extends _$VehiclesEventCopyWithImpl<$Res, _$StartedImpl>
-    implements _$$StartedImplCopyWith<$Res> {
-  __$$StartedImplCopyWithImpl(
-      _$StartedImpl _value, $Res Function(_$StartedImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of VehiclesEvent
-  /// with the given fields replaced by the non-null parameter values.
-}
-
-/// @nodoc
-
-class _$StartedImpl implements _Started {
-  const _$StartedImpl();
-
-  @override
-  String toString() {
-    return 'VehiclesEvent.started()';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$StartedImpl);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function() started,
-    required TResult Function(
-            UpdateVehiclesRequestModel data, String vehicleUuId)
-        updateVehicles,
-  }) {
-    return started();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(UpdateVehiclesRequestModel data, String vehicleUuId)?
-        updateVehicles,
-  }) {
-    return started?.call();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(UpdateVehiclesRequestModel data, String vehicleUuId)?
-        updateVehicles,
-    required TResult orElse(),
-  }) {
-    if (started != null) {
-      return started();
-    }
-    return orElse();
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_UpdateVehicles value) updateVehicles,
-  }) {
-    return started(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_UpdateVehicles value)? updateVehicles,
-  }) {
-    return started?.call(this);
-  }
-
-  @override
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_UpdateVehicles value)? updateVehicles,
-    required TResult orElse(),
-  }) {
-    if (started != null) {
-      return started(this);
-    }
-    return orElse();
-  }
-}
-
-abstract class _Started implements VehiclesEvent {
-  const factory _Started() = _$StartedImpl;
-}
-
-/// @nodoc
-abstract class _$$UpdateVehiclesImplCopyWith<$Res> {
-  factory _$$UpdateVehiclesImplCopyWith(_$UpdateVehiclesImpl value,
-          $Res Function(_$UpdateVehiclesImpl) then) =
-      __$$UpdateVehiclesImplCopyWithImpl<$Res>;
-  @useResult
-  $Res call({UpdateVehiclesRequestModel data, String vehicleUuId});
-}
-
-/// @nodoc
-class __$$UpdateVehiclesImplCopyWithImpl<$Res>
-    extends _$VehiclesEventCopyWithImpl<$Res, _$UpdateVehiclesImpl>
-    implements _$$UpdateVehiclesImplCopyWith<$Res> {
-  __$$UpdateVehiclesImplCopyWithImpl(
-      _$UpdateVehiclesImpl _value, $Res Function(_$UpdateVehiclesImpl) _then)
-      : super(_value, _then);
-
-  /// Create a copy of VehiclesEvent
+  /// Create a copy of VehiclesRiderEvent
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? data = null,
-    Object? vehicleUuId = null,
+    Object? vehicleRiderUuId = null,
   }) {
-    return _then(_$UpdateVehiclesImpl(
+    return _then(_value.copyWith(
       data: null == data
           ? _value.data
           : data // ignore: cast_nullable_to_non_nullable
-              as UpdateVehiclesRequestModel,
-      vehicleUuId: null == vehicleUuId
-          ? _value.vehicleUuId
-          : vehicleUuId // ignore: cast_nullable_to_non_nullable
+              as UpdateVehiclesRiderRequestModel,
+      vehicleRiderUuId: null == vehicleRiderUuId
+          ? _value.vehicleRiderUuId
+          : vehicleRiderUuId // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$UpdateVehiclesRiderImplCopyWith<$Res>
+    implements $VehiclesRiderEventCopyWith<$Res> {
+  factory _$$UpdateVehiclesRiderImplCopyWith(_$UpdateVehiclesRiderImpl value,
+          $Res Function(_$UpdateVehiclesRiderImpl) then) =
+      __$$UpdateVehiclesRiderImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({UpdateVehiclesRiderRequestModel data, String vehicleRiderUuId});
+}
+
+/// @nodoc
+class __$$UpdateVehiclesRiderImplCopyWithImpl<$Res>
+    extends _$VehiclesRiderEventCopyWithImpl<$Res, _$UpdateVehiclesRiderImpl>
+    implements _$$UpdateVehiclesRiderImplCopyWith<$Res> {
+  __$$UpdateVehiclesRiderImplCopyWithImpl(_$UpdateVehiclesRiderImpl _value,
+      $Res Function(_$UpdateVehiclesRiderImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of VehiclesRiderEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? data = null,
+    Object? vehicleRiderUuId = null,
+  }) {
+    return _then(_$UpdateVehiclesRiderImpl(
+      data: null == data
+          ? _value.data
+          : data // ignore: cast_nullable_to_non_nullable
+              as UpdateVehiclesRiderRequestModel,
+      vehicleRiderUuId: null == vehicleRiderUuId
+          ? _value.vehicleRiderUuId
+          : vehicleRiderUuId // ignore: cast_nullable_to_non_nullable
               as String,
     ));
   }
@@ -230,72 +147,72 @@ class __$$UpdateVehiclesImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$UpdateVehiclesImpl implements _UpdateVehicles {
-  const _$UpdateVehiclesImpl({required this.data, required this.vehicleUuId});
+class _$UpdateVehiclesRiderImpl implements _UpdateVehiclesRider {
+  const _$UpdateVehiclesRiderImpl(
+      {required this.data, required this.vehicleRiderUuId});
 
   @override
-  final UpdateVehiclesRequestModel data;
+  final UpdateVehiclesRiderRequestModel data;
   @override
-  final String vehicleUuId;
+  final String vehicleRiderUuId;
 
   @override
   String toString() {
-    return 'VehiclesEvent.updateVehicles(data: $data, vehicleUuId: $vehicleUuId)';
+    return 'VehiclesRiderEvent.updateVehiclesRider(data: $data, vehicleRiderUuId: $vehicleRiderUuId)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$UpdateVehiclesImpl &&
+            other is _$UpdateVehiclesRiderImpl &&
             (identical(other.data, data) || other.data == data) &&
-            (identical(other.vehicleUuId, vehicleUuId) ||
-                other.vehicleUuId == vehicleUuId));
+            (identical(other.vehicleRiderUuId, vehicleRiderUuId) ||
+                other.vehicleRiderUuId == vehicleRiderUuId));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, data, vehicleUuId);
+  int get hashCode => Object.hash(runtimeType, data, vehicleRiderUuId);
 
-  /// Create a copy of VehiclesEvent
+  /// Create a copy of VehiclesRiderEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$UpdateVehiclesImplCopyWith<_$UpdateVehiclesImpl> get copyWith =>
-      __$$UpdateVehiclesImplCopyWithImpl<_$UpdateVehiclesImpl>(
+  _$$UpdateVehiclesRiderImplCopyWith<_$UpdateVehiclesRiderImpl> get copyWith =>
+      __$$UpdateVehiclesRiderImplCopyWithImpl<_$UpdateVehiclesRiderImpl>(
           this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function() started,
     required TResult Function(
-            UpdateVehiclesRequestModel data, String vehicleUuId)
-        updateVehicles,
+            UpdateVehiclesRiderRequestModel data, String vehicleRiderUuId)
+        updateVehiclesRider,
   }) {
-    return updateVehicles(data, vehicleUuId);
+    return updateVehiclesRider(data, vehicleRiderUuId);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function()? started,
-    TResult? Function(UpdateVehiclesRequestModel data, String vehicleUuId)?
-        updateVehicles,
+    TResult? Function(
+            UpdateVehiclesRiderRequestModel data, String vehicleRiderUuId)?
+        updateVehiclesRider,
   }) {
-    return updateVehicles?.call(data, vehicleUuId);
+    return updateVehiclesRider?.call(data, vehicleRiderUuId);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function()? started,
-    TResult Function(UpdateVehiclesRequestModel data, String vehicleUuId)?
-        updateVehicles,
+    TResult Function(
+            UpdateVehiclesRiderRequestModel data, String vehicleRiderUuId)?
+        updateVehiclesRider,
     required TResult orElse(),
   }) {
-    if (updateVehicles != null) {
-      return updateVehicles(data, vehicleUuId);
+    if (updateVehiclesRider != null) {
+      return updateVehiclesRider(data, vehicleRiderUuId);
     }
     return orElse();
   }
@@ -303,58 +220,57 @@ class _$UpdateVehiclesImpl implements _UpdateVehicles {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_Started value) started,
-    required TResult Function(_UpdateVehicles value) updateVehicles,
+    required TResult Function(_UpdateVehiclesRider value) updateVehiclesRider,
   }) {
-    return updateVehicles(this);
+    return updateVehiclesRider(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_Started value)? started,
-    TResult? Function(_UpdateVehicles value)? updateVehicles,
+    TResult? Function(_UpdateVehiclesRider value)? updateVehiclesRider,
   }) {
-    return updateVehicles?.call(this);
+    return updateVehiclesRider?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_Started value)? started,
-    TResult Function(_UpdateVehicles value)? updateVehicles,
+    TResult Function(_UpdateVehiclesRider value)? updateVehiclesRider,
     required TResult orElse(),
   }) {
-    if (updateVehicles != null) {
-      return updateVehicles(this);
+    if (updateVehiclesRider != null) {
+      return updateVehiclesRider(this);
     }
     return orElse();
   }
 }
 
-abstract class _UpdateVehicles implements VehiclesEvent {
-  const factory _UpdateVehicles(
-      {required final UpdateVehiclesRequestModel data,
-      required final String vehicleUuId}) = _$UpdateVehiclesImpl;
+abstract class _UpdateVehiclesRider implements VehiclesRiderEvent {
+  const factory _UpdateVehiclesRider(
+      {required final UpdateVehiclesRiderRequestModel data,
+      required final String vehicleRiderUuId}) = _$UpdateVehiclesRiderImpl;
 
-  UpdateVehiclesRequestModel get data;
-  String get vehicleUuId;
+  @override
+  UpdateVehiclesRiderRequestModel get data;
+  @override
+  String get vehicleRiderUuId;
 
-  /// Create a copy of VehiclesEvent
+  /// Create a copy of VehiclesRiderEvent
   /// with the given fields replaced by the non-null parameter values.
+  @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$UpdateVehiclesImplCopyWith<_$UpdateVehiclesImpl> get copyWith =>
+  _$$UpdateVehiclesRiderImplCopyWith<_$UpdateVehiclesRiderImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-mixin _$VehiclesState {
+mixin _$VehiclesRiderState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(VehiclesResponseModel vehiclesResponseModel)
-        success,
+    required TResult Function(VehiclesRiderResponseModel response) success,
     required TResult Function(String message) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -362,7 +278,7 @@ mixin _$VehiclesState {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(VehiclesResponseModel vehiclesResponseModel)? success,
+    TResult? Function(VehiclesRiderResponseModel response)? success,
     TResult? Function(String message)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -370,7 +286,7 @@ mixin _$VehiclesState {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(VehiclesResponseModel vehiclesResponseModel)? success,
+    TResult Function(VehiclesRiderResponseModel response)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) =>
@@ -403,23 +319,23 @@ mixin _$VehiclesState {
 }
 
 /// @nodoc
-abstract class $VehiclesStateCopyWith<$Res> {
-  factory $VehiclesStateCopyWith(
-          VehiclesState value, $Res Function(VehiclesState) then) =
-      _$VehiclesStateCopyWithImpl<$Res, VehiclesState>;
+abstract class $VehiclesRiderStateCopyWith<$Res> {
+  factory $VehiclesRiderStateCopyWith(
+          VehiclesRiderState value, $Res Function(VehiclesRiderState) then) =
+      _$VehiclesRiderStateCopyWithImpl<$Res, VehiclesRiderState>;
 }
 
 /// @nodoc
-class _$VehiclesStateCopyWithImpl<$Res, $Val extends VehiclesState>
-    implements $VehiclesStateCopyWith<$Res> {
-  _$VehiclesStateCopyWithImpl(this._value, this._then);
+class _$VehiclesRiderStateCopyWithImpl<$Res, $Val extends VehiclesRiderState>
+    implements $VehiclesRiderStateCopyWith<$Res> {
+  _$VehiclesRiderStateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of VehiclesState
+  /// Create a copy of VehiclesRiderState
   /// with the given fields replaced by the non-null parameter values.
 }
 
@@ -432,13 +348,13 @@ abstract class _$$InitialImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$InitialImplCopyWithImpl<$Res>
-    extends _$VehiclesStateCopyWithImpl<$Res, _$InitialImpl>
+    extends _$VehiclesRiderStateCopyWithImpl<$Res, _$InitialImpl>
     implements _$$InitialImplCopyWith<$Res> {
   __$$InitialImplCopyWithImpl(
       _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of VehiclesState
+  /// Create a copy of VehiclesRiderState
   /// with the given fields replaced by the non-null parameter values.
 }
 
@@ -449,7 +365,7 @@ class _$InitialImpl implements _Initial {
 
   @override
   String toString() {
-    return 'VehiclesState.initial()';
+    return 'VehiclesRiderState.initial()';
   }
 
   @override
@@ -466,8 +382,7 @@ class _$InitialImpl implements _Initial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(VehiclesResponseModel vehiclesResponseModel)
-        success,
+    required TResult Function(VehiclesRiderResponseModel response) success,
     required TResult Function(String message) error,
   }) {
     return initial();
@@ -478,7 +393,7 @@ class _$InitialImpl implements _Initial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(VehiclesResponseModel vehiclesResponseModel)? success,
+    TResult? Function(VehiclesRiderResponseModel response)? success,
     TResult? Function(String message)? error,
   }) {
     return initial?.call();
@@ -489,7 +404,7 @@ class _$InitialImpl implements _Initial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(VehiclesResponseModel vehiclesResponseModel)? success,
+    TResult Function(VehiclesRiderResponseModel response)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -537,7 +452,7 @@ class _$InitialImpl implements _Initial {
   }
 }
 
-abstract class _Initial implements VehiclesState {
+abstract class _Initial implements VehiclesRiderState {
   const factory _Initial() = _$InitialImpl;
 }
 
@@ -550,13 +465,13 @@ abstract class _$$LoadingImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$LoadingImplCopyWithImpl<$Res>
-    extends _$VehiclesStateCopyWithImpl<$Res, _$LoadingImpl>
+    extends _$VehiclesRiderStateCopyWithImpl<$Res, _$LoadingImpl>
     implements _$$LoadingImplCopyWith<$Res> {
   __$$LoadingImplCopyWithImpl(
       _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of VehiclesState
+  /// Create a copy of VehiclesRiderState
   /// with the given fields replaced by the non-null parameter values.
 }
 
@@ -567,7 +482,7 @@ class _$LoadingImpl implements _Loading {
 
   @override
   String toString() {
-    return 'VehiclesState.loading()';
+    return 'VehiclesRiderState.loading()';
   }
 
   @override
@@ -584,8 +499,7 @@ class _$LoadingImpl implements _Loading {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(VehiclesResponseModel vehiclesResponseModel)
-        success,
+    required TResult Function(VehiclesRiderResponseModel response) success,
     required TResult Function(String message) error,
   }) {
     return loading();
@@ -596,7 +510,7 @@ class _$LoadingImpl implements _Loading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(VehiclesResponseModel vehiclesResponseModel)? success,
+    TResult? Function(VehiclesRiderResponseModel response)? success,
     TResult? Function(String message)? error,
   }) {
     return loading?.call();
@@ -607,7 +521,7 @@ class _$LoadingImpl implements _Loading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(VehiclesResponseModel vehiclesResponseModel)? success,
+    TResult Function(VehiclesRiderResponseModel response)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -655,7 +569,7 @@ class _$LoadingImpl implements _Loading {
   }
 }
 
-abstract class _Loading implements VehiclesState {
+abstract class _Loading implements VehiclesRiderState {
   const factory _Loading() = _$LoadingImpl;
 }
 
@@ -665,29 +579,29 @@ abstract class _$$SuccessImplCopyWith<$Res> {
           _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
       __$$SuccessImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({VehiclesResponseModel vehiclesResponseModel});
+  $Res call({VehiclesRiderResponseModel response});
 }
 
 /// @nodoc
 class __$$SuccessImplCopyWithImpl<$Res>
-    extends _$VehiclesStateCopyWithImpl<$Res, _$SuccessImpl>
+    extends _$VehiclesRiderStateCopyWithImpl<$Res, _$SuccessImpl>
     implements _$$SuccessImplCopyWith<$Res> {
   __$$SuccessImplCopyWithImpl(
       _$SuccessImpl _value, $Res Function(_$SuccessImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of VehiclesState
+  /// Create a copy of VehiclesRiderState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? vehiclesResponseModel = null,
+    Object? response = null,
   }) {
     return _then(_$SuccessImpl(
-      null == vehiclesResponseModel
-          ? _value.vehiclesResponseModel
-          : vehiclesResponseModel // ignore: cast_nullable_to_non_nullable
-              as VehiclesResponseModel,
+      null == response
+          ? _value.response
+          : response // ignore: cast_nullable_to_non_nullable
+              as VehiclesRiderResponseModel,
     ));
   }
 }
@@ -695,14 +609,14 @@ class __$$SuccessImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$SuccessImpl implements _Success {
-  const _$SuccessImpl(this.vehiclesResponseModel);
+  const _$SuccessImpl(this.response);
 
   @override
-  final VehiclesResponseModel vehiclesResponseModel;
+  final VehiclesRiderResponseModel response;
 
   @override
   String toString() {
-    return 'VehiclesState.success(vehiclesResponseModel: $vehiclesResponseModel)';
+    return 'VehiclesRiderState.success(response: $response)';
   }
 
   @override
@@ -710,14 +624,14 @@ class _$SuccessImpl implements _Success {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$SuccessImpl &&
-            (identical(other.vehiclesResponseModel, vehiclesResponseModel) ||
-                other.vehiclesResponseModel == vehiclesResponseModel));
+            (identical(other.response, response) ||
+                other.response == response));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, vehiclesResponseModel);
+  int get hashCode => Object.hash(runtimeType, response);
 
-  /// Create a copy of VehiclesState
+  /// Create a copy of VehiclesRiderState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
@@ -730,11 +644,10 @@ class _$SuccessImpl implements _Success {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(VehiclesResponseModel vehiclesResponseModel)
-        success,
+    required TResult Function(VehiclesRiderResponseModel response) success,
     required TResult Function(String message) error,
   }) {
-    return success(vehiclesResponseModel);
+    return success(response);
   }
 
   @override
@@ -742,10 +655,10 @@ class _$SuccessImpl implements _Success {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(VehiclesResponseModel vehiclesResponseModel)? success,
+    TResult? Function(VehiclesRiderResponseModel response)? success,
     TResult? Function(String message)? error,
   }) {
-    return success?.call(vehiclesResponseModel);
+    return success?.call(response);
   }
 
   @override
@@ -753,12 +666,12 @@ class _$SuccessImpl implements _Success {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(VehiclesResponseModel vehiclesResponseModel)? success,
+    TResult Function(VehiclesRiderResponseModel response)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
     if (success != null) {
-      return success(vehiclesResponseModel);
+      return success(response);
     }
     return orElse();
   }
@@ -801,13 +714,13 @@ class _$SuccessImpl implements _Success {
   }
 }
 
-abstract class _Success implements VehiclesState {
-  const factory _Success(final VehiclesResponseModel vehiclesResponseModel) =
+abstract class _Success implements VehiclesRiderState {
+  const factory _Success(final VehiclesRiderResponseModel response) =
       _$SuccessImpl;
 
-  VehiclesResponseModel get vehiclesResponseModel;
+  VehiclesRiderResponseModel get response;
 
-  /// Create a copy of VehiclesState
+  /// Create a copy of VehiclesRiderState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
@@ -825,13 +738,13 @@ abstract class _$$ErrorImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$ErrorImplCopyWithImpl<$Res>
-    extends _$VehiclesStateCopyWithImpl<$Res, _$ErrorImpl>
+    extends _$VehiclesRiderStateCopyWithImpl<$Res, _$ErrorImpl>
     implements _$$ErrorImplCopyWith<$Res> {
   __$$ErrorImplCopyWithImpl(
       _$ErrorImpl _value, $Res Function(_$ErrorImpl) _then)
       : super(_value, _then);
 
-  /// Create a copy of VehiclesState
+  /// Create a copy of VehiclesRiderState
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -857,7 +770,7 @@ class _$ErrorImpl implements _Error {
 
   @override
   String toString() {
-    return 'VehiclesState.error(message: $message)';
+    return 'VehiclesRiderState.error(message: $message)';
   }
 
   @override
@@ -871,7 +784,7 @@ class _$ErrorImpl implements _Error {
   @override
   int get hashCode => Object.hash(runtimeType, message);
 
-  /// Create a copy of VehiclesState
+  /// Create a copy of VehiclesRiderState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
@@ -884,8 +797,7 @@ class _$ErrorImpl implements _Error {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(VehiclesResponseModel vehiclesResponseModel)
-        success,
+    required TResult Function(VehiclesRiderResponseModel response) success,
     required TResult Function(String message) error,
   }) {
     return error(message);
@@ -896,7 +808,7 @@ class _$ErrorImpl implements _Error {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(VehiclesResponseModel vehiclesResponseModel)? success,
+    TResult? Function(VehiclesRiderResponseModel response)? success,
     TResult? Function(String message)? error,
   }) {
     return error?.call(message);
@@ -907,7 +819,7 @@ class _$ErrorImpl implements _Error {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(VehiclesResponseModel vehiclesResponseModel)? success,
+    TResult Function(VehiclesRiderResponseModel response)? success,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -955,12 +867,12 @@ class _$ErrorImpl implements _Error {
   }
 }
 
-abstract class _Error implements VehiclesState {
+abstract class _Error implements VehiclesRiderState {
   const factory _Error(final String message) = _$ErrorImpl;
 
   String get message;
 
-  /// Create a copy of VehiclesState
+  /// Create a copy of VehiclesRiderState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$ErrorImplCopyWith<_$ErrorImpl> get copyWith =>

@@ -8,7 +8,6 @@ import 'package:shuttle_car/presentation/driver/home/blocs/main_bloc.dart';
 // ignore: unused_import
 import 'package:shuttle_car/presentation/driver/history/screens/history_screen.dart';
 import 'package:shuttle_car/presentation/driver/home/screens/home_screen.dart';
-import 'package:shuttle_car/presentation/driver/map/screens/map_screen.dart';
 import 'package:shuttle_car/presentation/driver/profiles/screens/profile_screen.dart';
 
 import '../../../../data/datastores/auth_local_datastore.dart';
@@ -22,7 +21,7 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  late Timer _logoutTimer;
+  // late Timer _logoutTimer;
 
   @override
   void initState() {
@@ -31,16 +30,16 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   // Fungsi untuk memulai timer pengecekan logout otomatis
-  void _startAutoLogoutTimer() {
-    _logoutTimer =
-        Timer.periodic(const Duration(minutes: 5), (Timer timer) async {
-      bool shouldLogout = await AuthLocalDatastore().hasTimePassed();
-      if (shouldLogout) {
-        _performLogout();
-        timer.cancel(); // Hentikan timer setelah logout
-      }
-    });
-  }
+  // void _startAutoLogoutTimer() {
+  //   _logoutTimer =
+  //       Timer.periodic(const Duration(minutes: 5), (Timer timer) async {
+  //     bool shouldLogout = await AuthLocalDatastore().hasTimePassed();
+  //     if (shouldLogout) {
+  //       _performLogout();
+  //       timer.cancel(); // Hentikan timer setelah logout
+  //     }
+  //   });
+  // }
 
   // Fungsi untuk melakukan logout
   void _performLogout() async {
@@ -52,7 +51,7 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   void dispose() {
-    _logoutTimer.cancel();
+    // _logoutTimer.cancel();
     super.dispose();
   }
 

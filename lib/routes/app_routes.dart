@@ -9,8 +9,6 @@ import 'package:shuttle_car/presentation/onboarding/screens/splash_screen.dart';
 import 'package:shuttle_car/presentation/driver/home/screens/ticket_screen.dart';
 import 'package:shuttle_car/presentation/auth/screens/verifikasi_otp_screen.dart';
 
-import '../presentation/driver/map/screens/map_screen.dart';
-
 class AppRoutes {
   static const splash = '/splash';
   static const login = '/login';

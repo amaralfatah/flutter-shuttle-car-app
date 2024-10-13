@@ -4,7 +4,7 @@ import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/core/constants/text_styles.dart';
 import 'package:shuttle_car/presentation/driver/home/widgets/header_home_widget.dart';
 import 'package:shuttle_car/presentation/driver/home/widgets/schedule_card_widget.dart';
-import 'package:shuttle_car/presentation/driver/map/screens/map_screen.dart';
+import 'package:shuttle_car/presentation/driver/map/screens/map_driver_screen.dart';
 import 'package:shuttle_car/routes/app_routes.dart';
 
 import '../../../auth/bloc/profile/profile_bloc.dart';
@@ -177,30 +177,49 @@ class _HomeScreenState extends State<HomeScreen> {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => MapScreen(
+                                      builder: (context) => MapScreenDrivers(
                                         originLat: trips[index].originLat,
                                         originLong: trips[index].originLong,
                                         destLat: trips[index].destLat,
                                         destLong: trips[index].destLong,
                                         vehiclesLat: trips[index]
-                                            .destinationRider[0]
-                                            .vehiclesRider
-                                            .vehicles
-                                            .latitude,
-                                        vehiclesLong: trips[index]
-                                            .destinationRider[0]
-                                            .vehiclesRider
-                                            .vehicles
-                                            .longitude,
-                                        UuidVehicle: trips[index]
                                                 .destinationRider
                                                 .isNotEmpty
                                             ? trips[index]
                                                 .destinationRider[0]
                                                 .vehiclesRider
                                                 .vehicles
-                                                .uuid // Mengambil uuid kendaraan
-                                            : '',
+                                                .latitude
+                                            : '', // Menangani kendaraan yang mungkin tidak ada
+                                        vehiclesLong: trips[index]
+                                                .destinationRider
+                                                .isNotEmpty
+                                            ? trips[index]
+                                                .destinationRider[0]
+                                                .vehiclesRider
+                                                .vehicles
+                                                .longitude
+                                            : '', // Menangani kendaraan yang mungkin tidak ada
+                                        uuidVehicleRider: trips[index]
+                                                .destinationRider
+                                                .isNotEmpty
+                                            ? trips[index]
+                                                .destinationRider[0]
+                                                .vehiclesRider
+                                                .vehicles
+                                                .uuid
+                                            : '', // Mengambil UUID kendaraan
+                                        pickupPoints: trips[index]
+                                            .pickupPoints, // Membawa list pickup points
+                                        vehicleRider: trips[index]
+                                                .destinationRider
+                                                .isNotEmpty
+                                            ? [
+                                                trips[index]
+                                                    .destinationRider[0]
+                                                    .vehiclesRider
+                                              ] // Mengubah ke List<VehiclesRider>
+                                            : [],
                                       ),
                                     ),
                                   );

@@ -6,7 +6,7 @@ import 'package:shuttle_car/presentation/auth/bloc/register/register_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/trips/trips_bloc.dart';
 import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
 import 'package:shuttle_car/presentation/driver/home/blocs/main_bloc.dart';
-import 'package:shuttle_car/presentation/driver/map/bloc/vehicles/vehicles_bloc.dart';
+import 'package:shuttle_car/presentation/driver/map/bloc/vehicles/vehicles_rider_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'data/datastores/auth_local_datastore.dart';
@@ -42,7 +42,7 @@ class MyApp extends StatelessWidget {
           create: (context) => TripsBloc(),
         ),
         BlocProvider(
-          create: (context) => VehiclesBloc(),
+          create: (context) => VehiclesRiderBloc(),
         ),
         BlocProvider(
           create: (context) => LogoutBloc(),
