@@ -7,11 +7,12 @@ import 'package:shuttle_car/data/models/requests/login_request_model.dart';
 import 'package:shuttle_car/data/models/responses/login_response_model.dart';
 import 'package:shuttle_car/data/models/responses/logout_response_model.dart';
 import 'package:shuttle_car/data/models/responses/profile_reponse_model.dart';
+import 'package:shuttle_car/data/models/responses/trips_response_by_uuid.dart';
 import '../../core/constants/variables.dart';
 import '../models/requests/register_request_model.dart';
 import '../models/requests/update_vehicles_rider_request_model.dart';
 import '../models/responses/register_response_model.dart';
-import '../models/responses/trips_resonse.model.dart';
+import '../models/responses/trips_response.model.dart';
 import '../models/responses/vehicles_rider_response_model.dart';
 
 class AuthRemoteDatastore {
@@ -152,6 +153,49 @@ class AuthRemoteDatastore {
         final responseData = jsonDecode(response.body);
         String errorMessage =
             responseData['message'] ?? 'Failed to retrieve trips data';
+
+        return Left('Message: $errorMessage');
+      }
+    } catch (e) {
+      return Left('An error occurred: $e');
+    }
+  }
+
+  // get trips by uuid
+  Future<Either<String, TripsByUuidResponseModel>> getTripsByUuIdDataStore(
+      String uuId) async {
+    try {
+      // get token from shared preferences
+      final prefs = await SharedPreferences.getInstance();
+      final String? token = prefs.getString('Token');
+
+      if (token == null) {
+        return const Left('Token not found, please log in again.');
+      }
+
+      final response = await http.get(
+        Uri.parse('${Variables.baseUrl}/tripsByUuid/$uuId'),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      print('Request URL: ${Variables.baseUrl}/tripsByUuid/$uuId');
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> jsonResponse = jsonDecode(response.body);
+
+        print('Response Status: ${response.statusCode}');
+        print('Response Body: ${response.body}');
+        return Right(TripsByUuidResponseModel.fromJson(jsonResponse));
+      } else {
+        print('Response Status: ${response.statusCode}');
+        print('Response Body: ${response.body}');
+
+        final responseData = jsonDecode(response.body);
+        String errorMessage =
+            responseData['message'] ?? 'Failed to retrieve tripsByUuId data';
 
         return Left('Message: $errorMessage');
       }

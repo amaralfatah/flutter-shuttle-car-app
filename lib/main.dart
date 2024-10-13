@@ -4,6 +4,7 @@ import 'package:shuttle_car/presentation/auth/bloc/logout/logout_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/profile/profile_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/register/register_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/trips/trips_bloc.dart';
+import 'package:shuttle_car/presentation/auth/bloc/tripsByUuid/trips_by_uuid_bloc.dart';
 import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
 import 'package:shuttle_car/presentation/driver/home/blocs/main_bloc.dart';
 import 'package:shuttle_car/presentation/driver/map/bloc/vehicles/vehicles_rider_bloc.dart';
@@ -13,7 +14,6 @@ import 'data/datastores/auth_local_datastore.dart';
 import 'presentation/driver/home/screens/main_screen.dart' as driverMain;
 import 'presentation/user/home/screens/main_screen.dart' as userMain;
 import 'presentation/onboarding/screens/splash_screen.dart';
-import 'routes/app_routes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -40,6 +40,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => TripsBloc(),
+        ),
+        BlocProvider(
+          create: (context) => TripsByUuidBloc(),
         ),
         BlocProvider(
           create: (context) => VehiclesRiderBloc(),

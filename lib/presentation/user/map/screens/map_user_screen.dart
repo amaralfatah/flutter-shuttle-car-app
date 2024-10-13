@@ -6,7 +6,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 
-import '../../../../data/models/responses/trips_resonse.model.dart';
+import '../../../../data/models/responses/trips_response.model.dart';
 
 class MapScreenUser extends StatefulWidget {
   final String originLat;
