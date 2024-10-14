@@ -24,10 +24,11 @@ class ScheduleCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textColor = isDriverTrip ? AppColors.white : AppColors.black;
+
     return Container(
       decoration: BoxDecoration(
         color: isDriverTrip ? AppColors.primary : AppColors.white,
-        
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
@@ -47,11 +48,11 @@ class ScheduleCardWidget extends StatelessWidget {
               children: [
                 Text(
                   startLocation,
-                  style: AppTextStyles.bodyText.copyWith(fontSize: 14),
+                  style: AppTextStyles.bodyText.copyWith(fontSize: 14, color: textColor),
                 ),
                 Text(
                   endLocation,
-                  style: AppTextStyles.bodyText.copyWith(fontSize: 14),
+                  style: AppTextStyles.bodyText.copyWith(fontSize: 14, color: textColor),
                 ),
               ],
             ),
@@ -63,14 +64,14 @@ class ScheduleCardWidget extends StatelessWidget {
                   children: [
                     Text(
                       timeStart,
-                      style: AppTextStyles.time,
+                      style: AppTextStyles.time.copyWith(color: textColor),
                     ),
                     const SizedBox(width: 8),
                     Container(
                       width: 6,
                       height: 6,
-                      decoration: const BoxDecoration(
-                        color: AppColors.secondary,
+                      decoration: BoxDecoration(
+                        color: textColor,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -79,22 +80,22 @@ class ScheduleCardWidget extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 0.0),
                         child: Container(
                           height: 1,
-                          color: AppColors.secondary,
+                          color: textColor,
                         ),
                       ),
                     ),
                     Container(
                       width: 6,
                       height: 6,
-                      decoration: const BoxDecoration(
-                        color: AppColors.secondary,
+                      decoration: BoxDecoration(
+                        color: textColor,
                         shape: BoxShape.circle,
                       ),
                     ),
                     const SizedBox(width: 8),
                     Text(
                       timeEnd,
-                      style: AppTextStyles.time,
+                      style: AppTextStyles.time.copyWith(color: textColor),
                     ),
                   ],
                 ),
@@ -104,6 +105,7 @@ class ScheduleCardWidget extends StatelessWidget {
                     child: Icon(
                       icon,
                       size: 24,
+                      color: textColor,
                     ),
                   ),
                 ),
