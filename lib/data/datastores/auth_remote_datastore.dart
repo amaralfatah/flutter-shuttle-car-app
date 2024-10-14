@@ -8,11 +8,13 @@ import 'package:shuttle_car/data/models/responses/login_response_model.dart';
 import 'package:shuttle_car/data/models/responses/logout_response_model.dart';
 import 'package:shuttle_car/data/models/responses/profile_reponse_model.dart';
 import 'package:shuttle_car/data/models/responses/trips_response_by_uuid.dart';
+import 'package:shuttle_car/data/models/responses/vehicle_rider_by_uuid_response_model.dart';
+import 'package:shuttle_car/presentation/driver/map/bloc/vehicleRiderByUuId/vehicle_rider_by_uuid_bloc.dart';
 import '../../core/constants/variables.dart';
 import '../models/requests/register_request_model.dart';
 import '../models/requests/update_vehicles_rider_request_model.dart';
 import '../models/responses/register_response_model.dart';
-import '../models/responses/trips_response.model.dart';
+import '../models/responses/trips_response_model.dart';
 import '../models/responses/vehicles_rider_response_model.dart';
 import 'package:logger/logger.dart';
 
@@ -143,9 +145,9 @@ class AuthRemoteDatastore {
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonResponse = jsonDecode(response.body);
 
-        logger.wtf('Request URL: ${Variables.baseUrl}/trips');
-        logger.wtf('Response Status: ${response.statusCode}');
-        logger.wtf('Response Body: ${response.body}');
+        logger.i('Request URL: ${Variables.baseUrl}/trips');
+        logger.i('Response Status: ${response.statusCode}');
+        logger.i('Response Body: ${response.body}');
         return Right(TripsResponseModel.fromJson(jsonResponse));
       } else {
         // logger.i('Request URL: ${Variables.baseUrl}/trips');
@@ -198,6 +200,49 @@ class AuthRemoteDatastore {
         final responseData = jsonDecode(response.body);
         String errorMessage =
             responseData['message'] ?? 'Failed to retrieve tripsByUuId data';
+
+        return Left('Message: $errorMessage');
+      }
+    } catch (e) {
+      return Left('An error occurred: $e');
+    }
+  }
+
+  // get vehicle by uuid user
+  Future<Either<String, VehicleRiderByUuidResponseModel>>
+      getVehicleRiderByUuIdDataStore() async {
+    try {
+      // get token from shared preferences
+      final prefs = await SharedPreferences.getInstance();
+      final String? token = prefs.getString('Token');
+
+      if (token == null) {
+        return const Left('Token not found, please log in again.');
+      }
+
+      final response = await http.get(
+        Uri.parse('${Variables.baseUrl}/vehiclesRiderByUuidUser'),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      print('Request URL: ${Variables.baseUrl}/vehiclesRiderByUuidUser');
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> jsonResponse = jsonDecode(response.body);
+
+        print('Response Status: ${response.statusCode}');
+        print('Response Body: ${response.body}');
+        return Right(VehicleRiderByUuidResponseModel.fromJson(jsonResponse));
+      } else {
+        print('Response Status: ${response.statusCode}');
+        print('Response Body: ${response.body}');
+
+        final responseData = jsonDecode(response.body);
+        String errorMessage = responseData['message'] ??
+            'Failed to retrieve vehiclesRiderByUuidUser data';
 
         return Left('Message: $errorMessage');
       }

@@ -11,6 +11,7 @@ import 'package:shuttle_car/data/models/responses/trips_response_by_uuid.dart';
 import 'package:shuttle_car/presentation/driver/map/bloc/vehicles/vehicles_rider_bloc.dart';
 
 import '../../../auth/bloc/tripsByUuid/trips_by_uuid_bloc.dart';
+import '../bloc/vehicleRiderByUuId/vehicle_rider_by_uuid_bloc.dart';
 
 class MapScreenDrivers extends StatefulWidget {
   final String uuidTrips;
@@ -41,7 +42,10 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
     context
         .read<TripsByUuidBloc>()
         .add(TripsByUuIdEvent.fetchTripsByUuid(widget.uuidTrips));
-    // Memulai proses menentukan posisi
+
+    context
+        .read<VehicleRiderByUuidBloc>()
+        .add(const VehicleRiderByUuidEvent.fetchVehicleRiderByUuid());
 
     _determinePosition();
   }
@@ -57,7 +61,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
       }
     }
 
-    // Mulai timer untuk mengupdate lokasi setiap 15 detik
+    // Mulai timer untuk memperbarui lokasi setiap 15 detik
     _timer = Timer.periodic(const Duration(seconds: 15), (Timer timer) async {
       Position newPosition = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.high);
@@ -65,36 +69,55 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
       setState(() {
         myPoint = LatLng(newPosition.latitude, newPosition.longitude);
         mapController.move(
-            myPoint, zoomLevel); // Memindahkan kamera ke lokasi baru
+            myPoint, zoomLevel); // Pindahkan kamera ke lokasi baru
       });
 
       String formattedLatitude = newPosition.latitude.toStringAsFixed(10);
       String formattedLongitude = newPosition.longitude.toStringAsFixed(10);
 
-      // Update data kendaraan secara real-time
-      final updateData = UpdateVehiclesRiderRequestModel(
-        vehicles: Vehicle(
-          uuid: 'e0512e77-5ab5-45c5-b7d6-df13b29ec402',
-          name: 'hiace bondososo 01',
-          type: 'hiace bondowoso 01',
-          plate: 'P 3031 AG',
-          capacity: 15,
-          latitude: formattedLatitude,
-          longitude: formattedLongitude,
-          lastSeen: DateTime.now(),
-          status: 1,
-        ),
-        users: Users(
-          uuid: 'ca2343cc-578c-4feb-9f02-c4b0b9e7c8ea',
-          role: 3,
-        ),
-      );
+      // Mendengarkan status dari BLoC untuk mendapatkan data kendaraan
+      final vehicleRiderByUuidState =
+          context.read<VehicleRiderByUuidBloc>().state;
 
-      // Mengirim event ke BLoC untuk memperbarui data kendaraan
-      context.read<VehiclesRiderBloc>().add(
-          VehiclesRiderEvent.updateVehiclesRider(
-              data: updateData,
-              vehicleRiderUuId: "83a48aab-b166-4244-808e-38f553d4ced3"));
+      vehicleRiderByUuidState.when(
+        initial: () {},
+        loading: () {},
+        success: (response) {
+          // Cetak data kendaraan hanya jika data berhasil diambil
+          print("Data vehicles Rider: $response");
+
+          // Perbarui data kendaraan secara real-time
+          final updateData = UpdateVehiclesRiderRequestModel(
+            vehicles: Vehicle(
+              uuid: response.data.vehicles.uuid,
+              name: response.data.vehicles.name,
+              type: response.data.vehicles.type,
+              plate: response.data.vehicles.plate,
+              capacity: response.data.vehicles.capacity,
+              latitude: formattedLatitude,
+              longitude: formattedLongitude,
+              lastSeen: DateTime.now(),
+              status: 3,
+            ),
+            users: Users(
+              uuid: response.data.vehicles.users.uuid,
+              role: 3,
+            ),
+          );
+
+          // Kirim event ke BLoC untuk memperbarui data kendaraan
+          context.read<VehiclesRiderBloc>().add(
+                VehiclesRiderEvent.updateVehiclesRider(
+                  data: updateData,
+                  vehicleRiderUuId: response.data.uuid,
+                ),
+              );
+        },
+        error: (message) {
+          // Tangani kesalahan saat mengambil data kendaraan
+          print("Error saat fetch data kendaraan: $message");
+        },
+      );
     });
   }
 
@@ -177,13 +200,6 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
         child: const Icon(Icons.location_on, color: Colors.green, size: 45),
       ),
       Marker(
-        point: myPoint,
-        width: 80,
-        height: 80,
-        child: const Icon(Icons.car_rental_outlined,
-            color: Colors.orange, size: 40),
-      ),
-      Marker(
         point: endLocation!,
         width: 80,
         height: 80,
@@ -191,20 +207,20 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
       ),
     ];
 
-    // // Marker untuk kendaraan lain dan pickup point
-    // for (var vehicleRider
-    //     in trips.response[0].destinationRider[0].vehiclesRider) {
-    //   markers.add(
-    //     Marker(
-    //       point: LatLng(double.parse(vehicleRider.vehicles.latitude),
-    //           double.parse(vehicleRider.vehicles.longitude)),
-    //       width: 80,
-    //       height: 80,
-    //       child: const Icon(Icons.car_rental_outlined,
-    //           color: Colors.orange, size: 40),
-    //     ),
-    //   );
-    // }
+    // Marker untuk kendaraan lain dan pickup point
+    for (var vehicleRider in trips.response[0].destinationRider) {
+      markers.add(
+        Marker(
+          point: LatLng(
+              double.parse(vehicleRider.vehiclesRider.vehicles.latitude),
+              double.parse(vehicleRider.vehiclesRider.vehicles.longitude)),
+          width: 80,
+          height: 80,
+          child: const Icon(Icons.car_rental_outlined,
+              color: Colors.orange, size: 40),
+        ),
+      );
+    }
 
     for (var point in trips.response[0].pickupPoints) {
       markers.add(
