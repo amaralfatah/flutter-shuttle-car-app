@@ -9,7 +9,7 @@ String updateVehiclesRiderRequestModelToJson(
     json.encode(data.toJson());
 
 class UpdateVehiclesRiderRequestModel {
-  final Vehicle vehicles; // Menggunakan Vehicle bukan Vehicles
+  final Vehicle vehicles;
   final Users users;
 
   UpdateVehiclesRiderRequestModel({
