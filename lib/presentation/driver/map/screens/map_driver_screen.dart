@@ -43,131 +43,83 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
         .read<TripsByUuidBloc>()
         .add(TripsByUuIdEvent.fetchTripsByUuid(widget.uuidTrips));
 
+    context
+        .read<VehicleRiderByUuidBloc>()
+        .add(const VehicleRiderByUuidEvent.fetchVehicleRiderByUuid());
+
     _determinePosition();
   }
 
   Future<void> _determinePosition() async {
     LocationPermission permission;
 
-    // Cek izin lokasi
     permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        return Future.error('Lokasi tidak merespon');
+        return Future.error('Lokasi not responding');
       }
     }
 
-    // Dapatkan posisi saat ini
-    Position newPosition = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high);
+    // Mulai timer untuk memperbarui lokasi setiap 15 detik
+    _timer = Timer.periodic(const Duration(seconds: 15), (Timer timer) async {
+      Position newPosition = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high);
 
-    // Update posisi di UI
-    setState(() {
-      myPoint = LatLng(newPosition.latitude, newPosition.longitude);
-      mapController.move(
-          myPoint, zoomLevel); // Memindahkan kamera ke lokasi baru
-    });
+      setState(() {
+        myPoint = LatLng(newPosition.latitude, newPosition.longitude);
+        mapController.move(
+            myPoint, zoomLevel); // Pindahkan kamera ke lokasi baru
+      });
 
-    String formattedLatitude = newPosition.latitude.toStringAsFixed(10);
-    String formattedLongitude = newPosition.longitude.toStringAsFixed(10);
+      String formattedLatitude = newPosition.latitude.toStringAsFixed(10);
+      String formattedLongitude = newPosition.longitude.toStringAsFixed(10);
 
-    // Ambil data kendaraan berdasarkan UUID
-    context
-        .read<VehicleRiderByUuidBloc>()
-        .add(VehicleRiderByUuidEvent.fetchVehicleRiderByUuid());
+      // Mendengarkan status dari BLoC untuk mendapatkan data kendaraan
+      final vehicleRiderByUuidState =
+          context.read<VehicleRiderByUuidBloc>().state;
 
-    // Tunggu sampai state BLoC di-update
-    // ignore: use_build_context_synchronously
-    final state = context.read<VehicleRiderByUuidBloc>().state;
+      vehicleRiderByUuidState.when(
+        initial: () {},
+        loading: () {},
+        success: (response) {
+          // Cetak data kendaraan hanya jika data berhasil diambil
+          print("Data vehicles Rider: $response");
 
-    // Periksa status dari BLoC
-    if (state is _Success) {
-      // Ambil data kendaraan
-      final vehicleData =
-          state.data; // Pastikan 'data' sesuai dengan respons BLoC Anda
+          // Perbarui data kendaraan secara real-time
+          final updateData = UpdateVehiclesRiderRequestModel(
+            vehicles: Vehicle(
+              uuid: response.data.vehicles.uuid,
+              name: response.data.vehicles.name,
+              type: response.data.vehicles.type,
+              plate: response.data.vehicles.plate,
+              capacity: response.data.vehicles.capacity,
+              latitude: formattedLatitude,
+              longitude: formattedLongitude,
+              lastSeen: DateTime.now(),
+              status: 3,
+            ),
+            users: Users(
+              uuid: response.data.vehicles.users.uuid,
+              role: 3,
+            ),
+          );
 
-      // Update data kendaraan secara real-time
-      final updateData = UpdateVehiclesRiderRequestModel(
-        vehicles: Vehicle(
-          uuid: vehicleData.data.vehicles.uuid, // Ambil UUID dari data
-          name: vehicleData.data.vehicles.name, // Ambil nama dari data
-          type: vehicleData.data.vehicles.type, // Ambil tipe dari data
-          plate: vehicleData.data.vehicles.plate, // Ambil plat dari data
-          capacity:
-              vehicleData.data.vehicles.capacity, // Ambil kapasitas dari data
-          latitude: formattedLatitude,
-          longitude: formattedLongitude,
-          lastSeen: DateTime.now(),
-          status: 1,
-        ),
-        users: Users(
-          uuid: vehicleData.data.users.uuid, // Ambil UUID user dari data
-          role: vehicleData.data.users.role, // Ambil role user dari data
-        ),
+          // Kirim event ke BLoC untuk memperbarui data kendaraan
+          context.read<VehiclesRiderBloc>().add(
+                VehiclesRiderEvent.updateVehiclesRider(
+                  data: updateData,
+                  vehicleRiderUuId: response.data.uuid,
+                ),
+              );
+        },
+        error: (message) {
+          // Tangani kesalahan saat mengambil data kendaraan
+          print("Error saat fetch data kendaraan: $message");
+        },
       );
-
-      // Kirim event ke BLoC untuk memperbarui data kendaraan
-      context.read<VehiclesRiderBloc>().add(
-          VehiclesRiderEvent.updateVe hiclesRider(
-              data: updateData, vehicleRiderUuId: vehicleData.data.));
-    } else if (state is _Error) {
-      // Tangani kesalahan saat pengambilan data kendaraan
-      print("Error saat fetch data kendaraan: ${state.error}");
-    }
+    });
   }
-
-  // Future<void> _determinePosition() async {
-  //   LocationPermission permission;
-
-  //   permission = await Geolocator.checkPermission();
-  //   if (permission == LocationPermission.denied) {
-  //     permission = await Geolocator.requestPermission();
-  //     if (permission == LocationPermission.denied) {
-  //       return Future.error('Lokasi not responding');
-  //     }
-  //   }
-
-  //   // Mulai timer untuk mengupdate lokasi setiap 15 detik
-  //   _timer = Timer.periodic(const Duration(seconds: 15), (Timer timer) async {
-  //   Position newPosition = await Geolocator.getCurrentPosition(
-  //       desiredAccuracy: LocationAccuracy.high);
-
-  //   setState(() {
-  //     myPoint = LatLng(newPosition.latitude, newPosition.longitude);
-  //     mapController.move(
-  //         myPoint, zoomLevel); // Memindahkan kamera ke lokasi baru
-  //   });
-
-  //   String formattedLatitude = newPosition.latitude.toStringAsFixed(10);
-  //   String formattedLongitude = newPosition.longitude.toStringAsFixed(10);
-
-  //   // Update data kendaraan secara real-time
-  //   final updateData = UpdateVehiclesRiderRequestModel(
-  //     vehicles: Vehicle(
-  //       uuid: 'e0512e77-5ab5-45c5-b7d6-df13b29ec402',
-  //       name: 'hiace bondososo 01',
-  //       type: 'hiace bondowoso 01',
-  //       plate: 'P 3031 AG',
-  //       capacity: 15,
-  //       latitude: formattedLatitude,
-  //       longitude: formattedLongitude,
-  //       lastSeen: DateTime.now(),
-  //       status: 1,
-  //     ),
-  //     users: Users(
-  //       uuid: 'ca2343cc-578c-4feb-9f02-c4b0b9e7c8ea',
-  //       role: 3,
-  //     ),
-  //   );
-
-  //   // Mengirim event ke BLoC untuk memperbarui data kendaraan
-  //   context.read<VehiclesRiderBloc>().add(
-  //       VehiclesRiderEvent.updateVehiclesRider(
-  //           data: updateData,
-  //           vehicleRiderUuId: "83a48aab-b166-4244-808e-38f553d4ced3"));
-  //   });
-  // }
 
   @override
   Widget build(BuildContext context) {
