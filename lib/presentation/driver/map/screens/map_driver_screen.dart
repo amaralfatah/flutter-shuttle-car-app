@@ -53,8 +53,10 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
   Future<void> _determinePosition() async {
     LocationPermission permission;
 
+    // check permission geolocator
     permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
+      // access geo locator
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
         return Future.error('Lokasi not responding');
@@ -62,19 +64,30 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
     }
 
     // Mulai timer untuk memperbarui lokasi setiap 15 detik
-    _timer = Timer.periodic(const Duration(seconds: 15), (Timer timer) async {
+    _timer = Timer.periodic(const Duration(seconds: 35), (Timer timer) async {
       Position newPosition = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.high);
 
       setState(() {
         myPoint = LatLng(newPosition.latitude, newPosition.longitude);
-        mapController.move(
-            myPoint, zoomLevel); // Pindahkan kamera ke lokasi baru
+        mapController.move(myPoint, zoomLevel); // Pindah kamera ke lokasi baru
       });
 
-      String formattedLatitude = newPosition.latitude.toStringAsFixed(10);
-      String formattedLongitude = newPosition.longitude.toStringAsFixed(10);
+      // setState(() {
+      //   myPoint = LatLng(newPosition.latitude, newPosition.longitude);
+      //   mapController.move(
+      //       myPoint, zoomLevel); // Pindahkan kamera ke lokasi baru
+      // });
 
+      // String formattedLatitude = newPosition.latitude.toStringAsFixed(10);
+      // String formattedLongitude = newPosition.longitude.toStringAsFixed(10);
+
+      double latitudeValue = myPoint.latitude;
+      double longitudeValue = myPoint.longitude;
+
+      // Format dengan 10 angka desimal
+      String formattedLatitude = latitudeValue.toStringAsFixed(10);
+      String formattedLongitude = longitudeValue.toStringAsFixed(10);
       // Mendengarkan status dari BLoC untuk mendapatkan data kendaraan
       final vehicleRiderByUuidState =
           context.read<VehicleRiderByUuidBloc>().state;

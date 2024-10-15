@@ -67,7 +67,8 @@ class Response {
 
   factory Response.fromJson(Map<String, dynamic> json) => Response(
         uuid: json["uuid"]?.toString() ?? 'no uuid',
-        date: DateTime.tryParse(json["date"]?.toString() ?? '') ?? DateTime(1970),
+        date:
+            DateTime.tryParse(json["date"]?.toString() ?? '') ?? DateTime(1970),
         originName: json["origin_name"]?.toString() ?? 'no origin name',
         originLat: json["origin_lat"]?.toString() ?? 'no latitude',
         originLong: json["origin_long"]?.toString() ?? 'no longitude',
@@ -75,8 +76,9 @@ class Response {
         destLat: json["dest_lat"]?.toString() ?? 'no dest latitude',
         destLong: json["dest_long"]?.toString() ?? 'no dest longitude',
         status: json["status"]?.toString() ?? 'no status',
-        destinationRider: List<DestinationRider>.from(
-            json["destination_rider"]?.map((x) => DestinationRider.fromJson(x)) ?? []),
+        destinationRider: List<DestinationRider>.from(json["destination_rider"]
+                ?.map((x) => DestinationRider.fromJson(x)) ??
+            []),
         pickupPoints: List<PickupPoint>.from(
             json["pickup_points"]?.map((x) => PickupPoint.fromJson(x)) ?? []),
       );
@@ -109,7 +111,8 @@ class DestinationRider {
 
   factory DestinationRider.fromJson(Map<String, dynamic> json) =>
       DestinationRider(
-        destinationRiderUuid: json["destination_rider_uuid"]?.toString() ?? 'no destination rider uuid',
+        destinationRiderUuid: json["destination_rider_uuid"]?.toString() ??
+            'no destination rider uuid',
         vehiclesRider: VehiclesRider.fromJson(json["vehicles_rider"] ?? {}),
       );
 
@@ -129,7 +132,8 @@ class VehiclesRider {
   });
 
   factory VehiclesRider.fromJson(Map<String, dynamic> json) => VehiclesRider(
-        vehicleRiderUuid: json["vehicle_rider_uuid"]?.toString() ?? 'no vehicle rider uuid',
+        vehicleRiderUuid:
+            json["vehicle_rider_uuid"]?.toString() ?? 'no vehicle rider uuid',
         vehicles: Vehicles.fromJson(json["vehicles"] ?? {}),
       );
 
@@ -169,7 +173,8 @@ class Vehicles {
         plate: json["plate"]?.toString() ?? 'no plate',
         latitude: json["latitude"]?.toString() ?? 'no latitude',
         longitude: json["longitude"]?.toString() ?? 'no longitude',
-        lastSeen: DateTime.tryParse(json["last_seen"]?.toString() ?? '') ?? DateTime(1970),
+        lastSeen: DateTime.tryParse(json["last_seen"]?.toString() ?? '') ??
+            DateTime(1970),
         status: json["status"]?.toString() ?? 'no status',
         driver: Driver.fromJson(json["driver"] ?? {}),
       );

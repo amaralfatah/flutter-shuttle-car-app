@@ -48,17 +48,20 @@ android {
         versionName flutterVersionName
     }
 
+
     buildTypes {
         release {
             minifyEnabled true  // Enabling code shrinking
             shrinkResources true  // Enabling resource shrinking
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-
             // Signing configuration
             signingConfig signingConfigs.debug
         }
     }
 }
+
+
+
 
 flutter {
     source '../..'
