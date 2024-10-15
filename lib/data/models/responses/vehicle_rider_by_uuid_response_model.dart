@@ -10,25 +10,29 @@ String vehicleRiderByUuidResponseModelToJson(
 
 class VehicleRiderByUuidResponseModel {
   final int status;
-  final String message;
+  final int count;
+  final int totalCount;
   final Data data;
 
   VehicleRiderByUuidResponseModel({
     required this.status,
-    required this.message,
+    required this.count,
+    required this.totalCount,
     required this.data,
   });
 
   factory VehicleRiderByUuidResponseModel.fromJson(Map<String, dynamic> json) =>
       VehicleRiderByUuidResponseModel(
         status: json["status"],
-        message: json["message"],
+        count: json["count"],
+        totalCount: json["totalCount"],
         data: Data.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
         "status": status,
-        "message": message,
+        "count": count,
+        "totalCount": totalCount,
         "data": data.toJson(),
       };
 }
@@ -36,20 +40,24 @@ class VehicleRiderByUuidResponseModel {
 class Data {
   final String uuid;
   final Vehicles vehicles;
+  final Users users;
 
   Data({
     required this.uuid,
     required this.vehicles,
+    required this.users,
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
         uuid: json["uuid"],
         vehicles: Vehicles.fromJson(json["vehicles"]),
+        users: Users.fromJson(json["users"]),
       );
 
   Map<String, dynamic> toJson() => {
         "uuid": uuid,
         "vehicles": vehicles.toJson(),
+        "users": users.toJson(),
       };
 }
 
@@ -63,7 +71,6 @@ class Vehicles {
   final String longitude;
   final DateTime lastSeen;
   final String status;
-  final Users users;
 
   Vehicles({
     required this.uuid,
@@ -75,7 +82,6 @@ class Vehicles {
     required this.longitude,
     required this.lastSeen,
     required this.status,
-    required this.users,
   });
 
   factory Vehicles.fromJson(Map<String, dynamic> json) => Vehicles(
@@ -88,7 +94,6 @@ class Vehicles {
         longitude: json["longitude"],
         lastSeen: DateTime.parse(json["last_seen"]),
         status: json["status"],
-        users: Users.fromJson(json["users"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -101,7 +106,6 @@ class Vehicles {
         "longitude": longitude,
         "last_seen": lastSeen.toIso8601String(),
         "status": status,
-        "users": users.toJson(),
       };
 }
 
@@ -111,7 +115,7 @@ class Users {
   final String email;
   final String phone;
   final String gender;
-  final dynamic photo;
+  final String? photo;
   final String role;
 
   Users({

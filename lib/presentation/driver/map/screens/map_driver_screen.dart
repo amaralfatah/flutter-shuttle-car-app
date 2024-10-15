@@ -64,7 +64,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
     }
 
     // Mulai timer untuk memperbarui lokasi setiap 15 detik
-    _timer = Timer.periodic(const Duration(seconds: 35), (Timer timer) async {
+    _timer = Timer.periodic(const Duration(seconds: 15), (Timer timer) async {
       Position newPosition = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.high);
 
@@ -72,15 +72,6 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
         myPoint = LatLng(newPosition.latitude, newPosition.longitude);
         mapController.move(myPoint, zoomLevel); // Pindah kamera ke lokasi baru
       });
-
-      // setState(() {
-      //   myPoint = LatLng(newPosition.latitude, newPosition.longitude);
-      //   mapController.move(
-      //       myPoint, zoomLevel); // Pindahkan kamera ke lokasi baru
-      // });
-
-      // String formattedLatitude = newPosition.latitude.toStringAsFixed(10);
-      // String formattedLongitude = newPosition.longitude.toStringAsFixed(10);
 
       double latitudeValue = myPoint.latitude;
       double longitudeValue = myPoint.longitude;
@@ -93,44 +84,44 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
           context.read<VehicleRiderByUuidBloc>().state;
 
       vehicleRiderByUuidState.when(
-        initial: () {},
-        loading: () {},
-        success: (response) {
-          // Cetak data kendaraan hanya jika data berhasil diambil
-          print("Data vehicles Rider: $response");
+          initial: () {},
+          loading: () {},
+          success: (response) {
+            // Cetak data kendaraan hanya jika data berhasil diambil
+            print("Data vehicles Rider: $response");
 
-          // Perbarui data kendaraan secara real-time
-          final updateData = UpdateVehiclesRiderRequestModel(
-            vehicles: Vehicle(
-              uuid: response.data.vehicles.uuid,
-              name: response.data.vehicles.name,
-              type: response.data.vehicles.type,
-              plate: response.data.vehicles.plate,
-              capacity: response.data.vehicles.capacity,
-              latitude: formattedLatitude,
-              longitude: formattedLongitude,
-              lastSeen: DateTime.now(),
-              status: 3,
-            ),
-            users: Users(
-              uuid: response.data.vehicles.users.uuid,
-              role: 3,
-            ),
-          );
+            // Perbarui data kendaraan secara real-time
+            final updateData = UpdateVehiclesRiderRequestModel(
+              vehicles: Vehicle(
+                uuid: response.data.vehicles.uuid,
+                name: response.data.vehicles.name,
+                type: response.data.vehicles.type,
+                plate: response.data.vehicles.plate,
+                capacity: response.data.vehicles.capacity,
+                latitude: formattedLatitude,
+                longitude: formattedLongitude,
+                lastSeen: DateTime.now(),
+                status: 3,
+              ),
+              users: Users(
+                uuid: response.data.users.uuid,
+                role: 3,
+              ),
+            );
 
-          // Kirim event ke BLoC untuk memperbarui data kendaraan
-          context.read<VehiclesRiderBloc>().add(
-                VehiclesRiderEvent.updateVehiclesRider(
-                  data: updateData,
-                  vehicleRiderUuId: response.data.uuid,
-                ),
-              );
-        },
-        error: (message) {
-          // Tangani kesalahan saat mengambil data kendaraan
-          print("Error saat fetch data kendaraan: $message");
-        },
-      );
+            // Kirim event ke BLoC untuk memperbarui data kendaraan
+            print("update data behicles tider timer 15 second");
+            context.read<VehiclesRiderBloc>().add(
+                  VehiclesRiderEvent.updateVehiclesRider(
+                    data: updateData,
+                    vehicleRiderUuId: response.data.uuid,
+                  ),
+                );
+          },
+          error: (message) {
+            // Tangani kesalahan saat mengambil data kendaraan
+            print("Error saat fetch data kendaraan: $message");
+          });
     });
   }
 
