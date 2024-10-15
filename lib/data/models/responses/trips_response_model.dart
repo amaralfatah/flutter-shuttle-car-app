@@ -1,11 +1,9 @@
 import 'package:meta/meta.dart';
 import 'dart:convert';
 
-// Fungsi untuk mem-parsing data JSON
 TripsResponseModel tripsResponseModelFromJson(String str) =>
     TripsResponseModel.fromJson(json.decode(str));
 
-// Fungsi untuk mengubah model ke JSON
 String tripsResponseModelToJson(TripsResponseModel data) =>
     json.encode(data.toJson());
 
@@ -24,11 +22,11 @@ class TripsResponseModel {
 
   factory TripsResponseModel.fromJson(Map<String, dynamic> json) =>
       TripsResponseModel(
-        status: json["status"],
-        count: json["count"],
-        totalCount: json["totalCount"],
+        status: json["status"] ?? 0,
+        count: json["count"] ?? 0,
+        totalCount: json["totalCount"] ?? 0,
         response: List<Response>.from(
-            json["response"].map((x) => Response.fromJson(x))),
+            json["response"]?.map((x) => Response.fromJson(x)) ?? []),
       );
 
   Map<String, dynamic> toJson() => {
@@ -62,33 +60,25 @@ class Response {
     required this.destLat,
     required this.destLong,
     required this.status,
-    List<DestinationRider>? destinationRider, // Menjadikan ini opsional
-    List<PickupPoint>? pickupPoints, // Menjadikan ini opsional
-  })  : destinationRider = destinationRider ??
-            [], // Inisialisasi dengan array kosong jika null
-        pickupPoints =
-            pickupPoints ?? []; // Inisialisasi dengan array kosong jika null
+    List<DestinationRider>? destinationRider,
+    List<PickupPoint>? pickupPoints,
+  })  : destinationRider = destinationRider ?? [],
+        pickupPoints = pickupPoints ?? [];
 
   factory Response.fromJson(Map<String, dynamic> json) => Response(
-        uuid: json["uuid"],
-        date: DateTime.parse(json["date"]),
-        originName: json["origin_name"],
-        originLat: json["origin_lat"],
-        originLong: json["origin_long"],
-        destName: json["dest_name"],
-        destLat: json["dest_lat"],
-        destLong: json["dest_long"],
-        status: json["status"],
+        uuid: json["uuid"]?.toString() ?? 'no uuid',
+        date: DateTime.tryParse(json["date"]?.toString() ?? '') ?? DateTime(1970),
+        originName: json["origin_name"]?.toString() ?? 'no origin name',
+        originLat: json["origin_lat"]?.toString() ?? 'no latitude',
+        originLong: json["origin_long"]?.toString() ?? 'no longitude',
+        destName: json["dest_name"]?.toString() ?? 'no destination name',
+        destLat: json["dest_lat"]?.toString() ?? 'no dest latitude',
+        destLong: json["dest_long"]?.toString() ?? 'no dest longitude',
+        status: json["status"]?.toString() ?? 'no status',
         destinationRider: List<DestinationRider>.from(
-            (json["destination_rider"] as List<dynamic>?)
-                    ?.map((x) => DestinationRider.fromJson(x)) ??
-                [] // Menangani nilai null
-            ),
+            json["destination_rider"]?.map((x) => DestinationRider.fromJson(x)) ?? []),
         pickupPoints: List<PickupPoint>.from(
-            (json["pickup_points"] as List<dynamic>?)
-                    ?.map((x) => PickupPoint.fromJson(x)) ??
-                [] // Menangani nilai null
-            ),
+            json["pickup_points"]?.map((x) => PickupPoint.fromJson(x)) ?? []),
       );
 
   Map<String, dynamic> toJson() => {
@@ -119,8 +109,8 @@ class DestinationRider {
 
   factory DestinationRider.fromJson(Map<String, dynamic> json) =>
       DestinationRider(
-        destinationRiderUuid: json["destination_rider_uuid"],
-        vehiclesRider: VehiclesRider.fromJson(json["vehicles_rider"]),
+        destinationRiderUuid: json["destination_rider_uuid"]?.toString() ?? 'no destination rider uuid',
+        vehiclesRider: VehiclesRider.fromJson(json["vehicles_rider"] ?? {}),
       );
 
   Map<String, dynamic> toJson() => {
@@ -139,8 +129,8 @@ class VehiclesRider {
   });
 
   factory VehiclesRider.fromJson(Map<String, dynamic> json) => VehiclesRider(
-        vehicleRiderUuid: json["vehicle_rider_uuid"],
-        vehicles: Vehicles.fromJson(json["vehicles"]),
+        vehicleRiderUuid: json["vehicle_rider_uuid"]?.toString() ?? 'no vehicle rider uuid',
+        vehicles: Vehicles.fromJson(json["vehicles"] ?? {}),
       );
 
   Map<String, dynamic> toJson() => {
@@ -173,15 +163,15 @@ class Vehicles {
   });
 
   factory Vehicles.fromJson(Map<String, dynamic> json) => Vehicles(
-        uuid: json["uuid"],
-        name: json["name"],
-        type: json["type"],
-        plate: json["plate"],
-        latitude: json["latitude"],
-        longitude: json["longitude"],
-        lastSeen: DateTime.parse(json["last_seen"]),
-        status: json["status"],
-        driver: Driver.fromJson(json["driver"]),
+        uuid: json["uuid"]?.toString() ?? 'no vehicle uuid',
+        name: json["name"]?.toString() ?? 'no name',
+        type: json["type"]?.toString() ?? 'no type',
+        plate: json["plate"]?.toString() ?? 'no plate',
+        latitude: json["latitude"]?.toString() ?? 'no latitude',
+        longitude: json["longitude"]?.toString() ?? 'no longitude',
+        lastSeen: DateTime.tryParse(json["last_seen"]?.toString() ?? '') ?? DateTime(1970),
+        status: json["status"]?.toString() ?? 'no status',
+        driver: Driver.fromJson(json["driver"] ?? {}),
       );
 
   Map<String, dynamic> toJson() => {
@@ -202,9 +192,9 @@ class Driver {
   final String nik;
   final String name;
   final String email;
-  final String? birthDate; // Menjadikan ini opsional
+  final String? birthDate;
   final String role;
-  final String? photo; // Menjadikan ini opsional
+  final String? photo;
 
   Driver({
     required this.uuid,
@@ -217,13 +207,13 @@ class Driver {
   });
 
   factory Driver.fromJson(Map<String, dynamic> json) => Driver(
-        uuid: json["uuid"],
-        nik: json["nik"],
-        name: json["name"],
-        email: json["email"],
-        birthDate: json["birth_date"],
-        role: json["role"],
-        photo: json["photo"],
+        uuid: json["uuid"]?.toString() ?? 'no uuid',
+        nik: json["nik"]?.toString() ?? 'no nik',
+        name: json["name"]?.toString() ?? 'no name',
+        email: json["email"]?.toString() ?? 'no email',
+        birthDate: json["birth_date"]?.toString(),
+        role: json["role"]?.toString() ?? 'no role',
+        photo: json["photo"]?.toString(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -251,10 +241,10 @@ class PickupPoint {
   });
 
   factory PickupPoint.fromJson(Map<String, dynamic> json) => PickupPoint(
-        uuid: json["uuid"],
-        nameLocation: json["name_location"],
-        latitude: json["latitude"],
-        longitude: json["longitude"],
+        uuid: json["uuid"]?.toString() ?? 'no uuid',
+        nameLocation: json["name_location"]?.toString() ?? 'no name location',
+        latitude: json["latitude"]?.toString() ?? 'no latitude',
+        longitude: json["longitude"]?.toString() ?? 'no longitude',
       );
 
   Map<String, dynamic> toJson() => {
