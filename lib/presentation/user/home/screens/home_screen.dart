@@ -178,48 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) => MapScreenUser(
-                                        originLat: trips[index].originLat,
-                                        originLong: trips[index].originLong,
-                                        destLat: trips[index].destLat,
-                                        destLong: trips[index].destLong,
-                                        vehiclesLat: trips[index]
-                                                .destinationRider
-                                                .isNotEmpty
-                                            ? trips[index]
-                                                .destinationRider[0]
-                                                .vehiclesRider
-                                                .vehicles
-                                                .latitude
-                                            : '', // Menangani kendaraan yang mungkin tidak ada
-                                        vehiclesLong: trips[index]
-                                                .destinationRider
-                                                .isNotEmpty
-                                            ? trips[index]
-                                                .destinationRider[0]
-                                                .vehiclesRider
-                                                .vehicles
-                                                .longitude
-                                            : '', // Menangani kendaraan yang mungkin tidak ada
-                                        uuidVehicle: trips[index]
-                                                .destinationRider
-                                                .isNotEmpty
-                                            ? trips[index]
-                                                .destinationRider[0]
-                                                .vehiclesRider
-                                                .vehicles
-                                                .uuid
-                                            : '', // Mengambil UUID kendaraan
-                                        pickupPoints: trips[index]
-                                            .pickupPoints, // Membawa list pickup points
-                                        vehicleRider: trips[index]
-                                                .destinationRider
-                                                .isNotEmpty
-                                            ? [
-                                                trips[index]
-                                                    .destinationRider[0]
-                                                    .vehiclesRider
-                                              ] // Mengubah ke List<VehiclesRider>
-                                            : [],
+                                        uuidTrips: trips[index].uuid,
                                       ),
                                     ),
                                   );

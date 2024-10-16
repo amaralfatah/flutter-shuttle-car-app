@@ -64,7 +64,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
     }
 
     // Mulai timer untuk memperbarui lokasi setiap 15 detik
-    _timer = Timer.periodic(const Duration(seconds: 15), (Timer timer) async {
+    _timer = Timer.periodic(const Duration(seconds: 5), (Timer timer) async {
       Position newPosition = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.high);
 
@@ -109,7 +109,6 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
               ),
             );
 
-            // Kirim event ke BLoC untuk memperbarui data kendaraan
             print("update data behicles tider timer 15 second");
             context.read<VehiclesRiderBloc>().add(
                   VehiclesRiderEvent.updateVehiclesRider(
