@@ -20,14 +20,14 @@ import 'package:logger/logger.dart';
 class AuthRemoteDatastore {
   final logger = Logger();
 
-  AuthRemoteDatastore() {
-    _initialize();
-  }
+  // AuthRemoteDatastore() {
+  //   _initialize();
+  // }
 
-  // Method untuk memuat baseUrl
-  Future<void> _initialize() async {
-    await Variables.loadBaseUrl();
-  }
+  // // Method untuk memuat baseUrl
+  // Future<void> _initialize() async {
+  //   await Variables.loadBaseUrl();
+  // }
 
   // register
   Future<Either<String, RegisterResponseModel>> register(

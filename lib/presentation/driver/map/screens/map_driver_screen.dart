@@ -70,7 +70,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
 
       setState(() {
         myPoint = LatLng(newPosition.latitude, newPosition.longitude);
-        mapController.move(myPoint, zoomLevel); // Pindah kamera ke lokasi baru
+        // mapController.move(myPoint, zoomLevel); // Pindah kamera ke lokasi baru
       });
 
       double latitudeValue = myPoint.latitude;
@@ -200,17 +200,50 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
         point: startLocation!,
         width: 80,
         height: 80,
-        child: const Icon(Icons.location_on, color: Colors.green, size: 45),
+        child: Container(
+          alignment: Alignment.bottomCenter, // Mengatur posisi di bawah
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.location_on, color: Colors.green, size: 45),
+              const SizedBox(height: 0),
+              Container(
+                width: 10,
+                height: 10,
+                decoration: const BoxDecoration(
+                  color: Colors.orange,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
       Marker(
         point: endLocation!,
         width: 80,
         height: 80,
-        child: const Icon(Icons.location_on, color: Colors.red, size: 45),
+        child: Container(
+          alignment: Alignment.bottomCenter, // Mengatur posisi di bawah
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.location_on, color: Colors.red, size: 43),
+              const SizedBox(height: 0),
+              Container(
+                width: 10,
+                height: 10,
+                decoration: const BoxDecoration(
+                  color: Colors.orange,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     ];
 
-    // Marker untuk kendaraan lain dan pickup point
     for (var vehicleRider in trips.response[0].destinationRider) {
       markers.add(
         Marker(
@@ -219,8 +252,22 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
               double.parse(vehicleRider.vehiclesRider.vehicles.longitude)),
           width: 80,
           height: 80,
-          child: const Icon(Icons.car_rental_outlined,
-              color: Colors.orange, size: 40),
+          child: Container(
+            alignment: Alignment.bottomCenter,
+            child: Container(
+              alignment: Alignment.bottomCenter,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset(
+                    'assets/images/bus.png',
+                    width: 40,
+                    height: 40,
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       );
     }
@@ -232,8 +279,22 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
               double.parse(point.latitude), double.parse(point.longitude)),
           width: 80,
           height: 80,
-          child: const Icon(Icons.local_parking_sharp,
-              color: Colors.yellowAccent, size: 40),
+          child: Container(
+            alignment: Alignment.bottomCenter, // Mengatur posisi di bawah
+            child: Container(
+              alignment: Alignment.bottomCenter, // Mengatur posisi di bawah
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset(
+                    'assets/images/pickUpPoint.png',
+                    width: 40,
+                    height: 40,
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       );
     }
@@ -259,10 +320,10 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
         points.addAll(
             coordinates.map((coord) => LatLng(coord[1], coord[0])).toList());
 
-        if (points.isNotEmpty) {
-          LatLngBounds bounds = LatLngBounds.fromPoints(points);
-          mapController.move(bounds.center, zoomLevel);
-        }
+        // if (points.isNotEmpty) {
+        //   LatLngBounds bounds = LatLngBounds.fromPoints(points);
+        //   mapController.move(bounds.center, zoomLevel);
+        // }
       });
     } else {
       throw Exception('Failed to load route');
