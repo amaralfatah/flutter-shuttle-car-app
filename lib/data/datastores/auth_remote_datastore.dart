@@ -9,7 +9,6 @@ import 'package:shuttle_car/data/models/responses/logout_response_model.dart';
 import 'package:shuttle_car/data/models/responses/profile_reponse_model.dart';
 import 'package:shuttle_car/data/models/responses/trips_response_by_uuid.dart';
 import 'package:shuttle_car/data/models/responses/vehicle_rider_by_uuid_response_model.dart';
-import 'package:shuttle_car/presentation/driver/map/bloc/vehicleRiderByUuId/vehicle_rider_by_uuid_bloc.dart';
 import '../../core/constants/variables.dart';
 import '../models/requests/register_request_model.dart';
 import '../models/requests/update_vehicles_rider_request_model.dart';
@@ -20,6 +19,16 @@ import 'package:logger/logger.dart';
 
 class AuthRemoteDatastore {
   final logger = Logger();
+
+  AuthRemoteDatastore() {
+    _initialize();
+  }
+
+  // Method untuk memuat baseUrl
+  Future<void> _initialize() async {
+    await Variables.loadBaseUrl();
+  }
+
   // register
   Future<Either<String, RegisterResponseModel>> register(
       RegisterRequestModel registerRequestModel) async {

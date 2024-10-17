@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/core/constants/text_styles.dart';
@@ -48,11 +46,13 @@ class ScheduleCardWidget extends StatelessWidget {
               children: [
                 Text(
                   startLocation,
-                  style: AppTextStyles.bodyText.copyWith(fontSize: 14, color: textColor),
+                  style: AppTextStyles.bodyText
+                      .copyWith(fontSize: 14, color: textColor),
                 ),
                 Text(
                   endLocation,
-                  style: AppTextStyles.bodyText.copyWith(fontSize: 14, color: textColor),
+                  style: AppTextStyles.bodyText
+                      .copyWith(fontSize: 14, color: textColor),
                 ),
               ],
             ),

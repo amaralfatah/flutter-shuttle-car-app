@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
 import 'package:shuttle_car/data/datastores/auth_local_datastore.dart';
 import 'package:shuttle_car/data/models/requests/login_request_model.dart';
+import 'package:shuttle_car/input_base_url.dart';
 import 'package:shuttle_car/presentation/auth/bloc/login/login_bloc.dart';
 import 'package:shuttle_car/presentation/auth/widgets/all_ready_account_check.dart';
 import 'package:shuttle_car/core/components/primary_button.dart';
@@ -226,6 +227,25 @@ class _LoginScreenState extends State<LoginScreen> {
                           },
                         ));
                       },
+                    ),
+                  ),
+
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const InputBaseUrl()));
+                      },
+                      child: const Text(
+                        'input base url',
+                        style: TextStyle(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 25),
+                      ),
                     ),
                   ),
                 ],

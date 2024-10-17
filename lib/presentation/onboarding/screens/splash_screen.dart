@@ -3,7 +3,6 @@ import 'package:shuttle_car/core/constants/colors.dart';
 import 'dart:async';
 import 'package:shuttle_car/data/datastores/onboarding_local_datastore.dart'; // Import untuk menyimpan status onboarding
 import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
-import 'package:shuttle_car/presentation/driver/map/screens/map_driver_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
