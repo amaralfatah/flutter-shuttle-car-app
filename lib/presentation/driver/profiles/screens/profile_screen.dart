@@ -11,6 +11,7 @@ import 'package:shuttle_car/presentation/driver/profiles/widgets/header_style01.
 import 'package:shuttle_car/routes/app_routes.dart';
 
 import '../../../auth/screens/login_screen.dart';
+import 'edit_profile_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -106,34 +107,46 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 ],
                               ),
                               const SizedBox(height: 18),
-                              Container(
-                                decoration: BoxDecoration(
-                                  border: Border.all(
-                                    color: AppColors.secondary,
-                                    width: 1,
+                              GestureDetector(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const EditProfileScreen(),
+                                    ),
+                                  );
+                                },
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: AppColors.secondary,
+                                      width: 1,
+                                    ),
+                                    borderRadius: BorderRadius.circular(12),
                                   ),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: const Padding(
-                                  padding: EdgeInsets.symmetric(vertical: 12),
-                                  child: Center(
-                                      child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Icon(
-                                        Icons.person_2,
-                                        color: AppColors.secondary,
-                                      ),
-                                      SizedBox(width: 5),
-                                      Text(
-                                        'Lihat Profile',
-                                        style: TextStyle(
-                                            color: AppColors.secondary),
-                                      ),
-                                    ],
-                                  )),
+                                  child: const Padding(
+                                    padding: EdgeInsets.symmetric(vertical: 12),
+                                    child: Center(
+                                        child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Icon(
+                                          Icons.person_2,
+                                          color: AppColors.secondary,
+                                        ),
+                                        SizedBox(width: 5),
+                                        Text(
+                                          'Lihat Profile',
+                                          style: TextStyle(
+                                              color: AppColors.secondary),
+                                        ),
+                                      ],
+                                    )),
+                                  ),
                                 ),
                               ),
                             ],
