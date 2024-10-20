@@ -19,6 +19,7 @@ import 'data/models/requests/update_profile_request_model.dart';
 import 'presentation/driver/home/screens/main_screen.dart' as driverMain;
 import 'presentation/user/home/screens/main_screen.dart' as userMain;
 import 'presentation/onboarding/screens/splash_screen.dart';
+import 'presentation/user/profiles/bloc/bloc/update_profile_user_bloc.dart';
 
 void main() {
   runApp(const MyApp());
@@ -60,6 +61,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => UpdateProfileBloc(ProfileRemoteDataStore()),
+        ),
+        BlocProvider(
+          create: (context) => UpdateProfileUserBloc(ProfileRemoteDataStore()),
         ),
       ],
       child: MaterialApp(
