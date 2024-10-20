@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -9,7 +10,6 @@ import 'package:http/http.dart' as http;
 import 'package:shuttle_car/data/models/requests/update_vehicles_rider_request_model.dart';
 import 'package:shuttle_car/data/models/responses/trips_response_by_uuid.dart';
 import 'package:shuttle_car/presentation/driver/map/bloc/vehicles/vehicles_rider_bloc.dart';
-
 import '../../../auth/bloc/tripsByUuid/trips_by_uuid_bloc.dart';
 import '../bloc/vehicleRiderByUuId/vehicle_rider_by_uuid_bloc.dart';
 
@@ -23,19 +23,22 @@ class MapScreenDrivers extends StatefulWidget {
 }
 
 class _MapScreenDriversState extends State<MapScreenDrivers> {
-  LatLng myPoint = LatLng(0, 0);
+  LatLng myPoint = const LatLng(-8.1758491, 113.7020385);
   LatLng? startLocation;
   LatLng? endLocation;
   List<LatLng> points = [];
   List<Marker> markers = [];
   final MapController mapController = MapController();
   double zoomLevel = 10;
-  Timer? _timer;
   double? bearing = 0.0;
+  StreamSubscription<Position>? positionStream; // Stream posisi real-time
 
   @override
   void initState() {
     super.initState();
+
+    // Mulai stream posisi
+    _startPositionStream();
 
     // Mengambil data perjalanan berdasarkan UUID dan memantau data kendaraan driver lain
     context
@@ -46,80 +49,66 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
         .add(const VehicleRiderByUuidEvent.fetchVehicleRiderByUuid());
   }
 
-  Future<void> _determinePosition(TripsByUuidResponseModel trips) async {
-    LocationPermission permission;
+  void _startPositionStream() {
+    // Mendapatkan stream posisi dengan LocationSettings untuk mengatur filter jarak dan akurasi
+    positionStream = Geolocator.getPositionStream(
+      locationSettings: LocationSettings(
+        accuracy: LocationAccuracy.high, // Set akurasi lokasi ke tingkat tinggi
+        distanceFilter:
+            10, // Hanya memperbarui jika bergerak lebih dari 10 meter
+      ),
+    ).listen((Position position) {
+      setState(() {
+        myPoint = LatLng(position.latitude, position.longitude);
+        bearing = position.heading;
+      });
+      _sendLocationUpdate(); // Mengirim lokasi baru ke server
+    });
+  }
 
-    permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        return Future.error('Lokasi tidak tersedia');
-      }
-    }
+  Future<void> _sendLocationUpdate() async {
+    double latitudeValue = myPoint.latitude;
+    double longitudeValue = myPoint.longitude;
 
-    _timer = Timer.periodic(const Duration(seconds: 10), (Timer timer) async {
-      try {
-        Position newPosition = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high,
+    String formattedLatitude = latitudeValue.toStringAsFixed(10);
+    String formattedLongitude = longitudeValue.toStringAsFixed(10);
+
+    final vehicleRiderByUuidState =
+        context.read<VehicleRiderByUuidBloc>().state;
+
+    vehicleRiderByUuidState.when(
+      initial: () {},
+      loading: () {},
+      success: (response) {
+        final updateData = UpdateVehiclesRiderRequestModel(
+          vehicles: Vehicle(
+            uuid: response.data.vehicles.uuid,
+            name: response.data.vehicles.name,
+            type: response.data.vehicles.type,
+            plate: response.data.vehicles.plate,
+            capacity: response.data.vehicles.capacity,
+            latitude: formattedLatitude,
+            longitude: formattedLongitude,
+            lastSeen: DateTime.now(),
+            status: 3,
+          ),
+          users: Users(
+            uuid: response.data.users.uuid,
+            role: 3,
+          ),
         );
 
-        double heading = newPosition.heading;
-
-        if (mounted) {
-          setState(() {
-            myPoint = LatLng(newPosition.latitude, newPosition.longitude);
-            bearing = heading;
-            markers = _setMarkers(trips);
-          });
-
-          // Mengirimkan posisi terbaru ke server
-          double latitudeValue = myPoint.latitude;
-          double longitudeValue = myPoint.longitude;
-
-          String formattedLatitude = latitudeValue.toStringAsFixed(10);
-          String formattedLongitude = longitudeValue.toStringAsFixed(10);
-
-          final vehicleRiderByUuidState =
-              context.read<VehicleRiderByUuidBloc>().state;
-
-          vehicleRiderByUuidState.when(
-            initial: () {},
-            loading: () {},
-            success: (response) {
-              final updateData = UpdateVehiclesRiderRequestModel(
-                vehicles: Vehicle(
-                  uuid: response.data.vehicles.uuid,
-                  name: response.data.vehicles.name,
-                  type: response.data.vehicles.type,
-                  plate: response.data.vehicles.plate,
-                  capacity: response.data.vehicles.capacity,
-                  latitude: formattedLatitude,
-                  longitude: formattedLongitude,
-                  lastSeen: DateTime.now(),
-                  status: 3,
-                ),
-                users: Users(
-                  uuid: response.data.users.uuid,
-                  role: 3,
-                ),
-              );
-
-              context.read<VehiclesRiderBloc>().add(
-                    VehiclesRiderEvent.updateVehiclesRider(
-                      data: updateData,
-                      vehicleRiderUuId: response.data.uuid,
-                    ),
-                  );
-            },
-            error: (message) {
-              print("Error saat fetch data kendaraan: $message");
-            },
-          );
-        }
-      } catch (e) {
-        print("Error mendapatkan lokasi: $e");
-      }
-    });
+        context.read<VehiclesRiderBloc>().add(
+              VehiclesRiderEvent.updateVehiclesRider(
+                data: updateData,
+                vehicleRiderUuId: response.data.uuid,
+              ),
+            );
+      },
+      error: (message) {
+        print("Error saat fetch data kendaraan: $message");
+      },
+    );
   }
 
   @override
@@ -142,42 +131,44 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
 
               markers = _setMarkers(
                   trips); // Set marker berdasarkan trips dan lokasi driver lain
+
+              // Cache route data
               if (startLocation != null &&
                   endLocation != null &&
                   points.isEmpty) {
                 _fetchRoute(startLocation!, endLocation!);
               }
 
-              _determinePosition(
-                  trips); // Panggil _determinePosition untuk memperbarui posisi secara real-time
-
               return Stack(
                 children: [
-                  FlutterMap(
-                    mapController: mapController,
-                    options: MapOptions(
-                      initialCenter:
-                          myPoint, // Mengubah peta agar mengikuti posisi terkini
-                      minZoom: zoomLevel,
+                  RepaintBoundary(
+                    // Mencegah render ulang yang tidak perlu
+                    child: FlutterMap(
+                      mapController: mapController,
+                      options: MapOptions(
+                        initialCenter:
+                            myPoint, // Mengubah peta agar mengikuti posisi terkini
+                        minZoom: zoomLevel,
+                      ),
+                      children: [
+                        TileLayer(
+                          urlTemplate:
+                              "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                          userAgentPackageName:
+                              'dev.fleaflet.flutter_map.example',
+                        ),
+                        PolylineLayer(
+                          polylines: [
+                            Polyline(
+                              points: points,
+                              color: Colors.blue,
+                              strokeWidth: 5,
+                            ),
+                          ],
+                        ),
+                        MarkerLayer(markers: markers),
+                      ],
                     ),
-                    children: [
-                      TileLayer(
-                        urlTemplate:
-                            "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-                        userAgentPackageName:
-                            'dev.fleaflet.flutter_map.example',
-                      ),
-                      PolylineLayer(
-                        polylines: [
-                          Polyline(
-                            points: points,
-                            color: Colors.blue,
-                            strokeWidth: 5,
-                          ),
-                        ],
-                      ),
-                      MarkerLayer(markers: markers),
-                    ],
                   ),
                 ],
               );
@@ -190,7 +181,6 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
     );
   }
 
-  // Menambahkan driver lain di sekitar perjalanan
   List<Marker> _setMarkers(TripsByUuidResponseModel trips) {
     List<Marker> markers = [];
 
@@ -198,14 +188,14 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
     markers.add(
       Marker(
         point: myPoint,
-        width: (20 * zoomLevel).clamp(15, 50),
-        height: (20 * zoomLevel).clamp(15, 50),
+        width: 40, // Ukuran tetap untuk menghindari perubahan kalkulasi ukuran
+        height: 40,
         child: Transform.rotate(
           angle: (bearing ?? 0) * (3.14159 / 180),
           child: Image.asset(
             'assets/images/bus.png',
-            width: (20 * zoomLevel).clamp(15, 50),
-            height: (20 * zoomLevel).clamp(15, 50),
+            width: 40,
+            height: 40,
           ),
         ),
       ),
@@ -243,14 +233,14 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
             double.parse(vehicleRiders.vehiclesRider.vehicles.latitude),
             double.parse(vehicleRiders.vehiclesRider.vehicles.longitude),
           ),
-          width: (20 * zoomLevel).clamp(15, 50),
-          height: (20 * zoomLevel).clamp(15, 50),
+          width: 40,
+          height: 40,
           child: Transform.rotate(
             angle: (bearing ?? 0) * (3.14159 / 180),
             child: Image.asset(
               'assets/images/bus.png',
-              width: (20 * zoomLevel).clamp(15, 50),
-              height: (20 * zoomLevel).clamp(15, 50),
+              width: 40,
+              height: 40,
             ),
           ),
         ),
@@ -268,19 +258,19 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
-
-      if (data is Map<String, dynamic> && data['routes'] is List) {
-        final List<dynamic> coordinates =
-            data['routes'][0]['geometry']['coordinates'];
-
-        setState(() {
-          points =
-              coordinates.map((coord) => LatLng(coord[1], coord[0])).toList();
-        });
-      }
+      points = await compute<Map<String, dynamic>, List<LatLng>>(
+          _parseRoute, data); // Pindahkan parsing ke isolate
+      setState(() {});
     } else {
       throw Exception('Failed to load route');
     }
+  }
+
+  // Fungsi untuk memproses data rute di isolate
+  static List<LatLng> _parseRoute(Map<String, dynamic> data) {
+    final List<dynamic> coordinates =
+        data['routes'][0]['geometry']['coordinates'];
+    return coordinates.map((coord) => LatLng(coord[1], coord[0])).toList();
   }
 
   Widget _buildZoomButtons() {
@@ -322,7 +312,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
 
   @override
   void dispose() {
-    _timer?.cancel();
+    positionStream?.cancel(); // Cancel stream saat dispose
     super.dispose();
   }
 }
