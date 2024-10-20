@@ -8,7 +8,7 @@ String changePasswordRequestModelToJson(ChangePasswordRequestModel data) =>
 
 class ChangePasswordRequestModel {
   final String password;
-  final int otp;
+  final String otp;
 
   ChangePasswordRequestModel({
     required this.password,

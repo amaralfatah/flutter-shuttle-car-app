@@ -78,32 +78,33 @@ class MyApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: 'Shuttle Car',
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-            fontFamily: 'Poppins',
-            useMaterial3: true,
-          ),
-          home: const ChangePasswordScreen()
-          //     FutureBuilder<Map<String, String>?>(
-          //   future: AuthLocalDatastore().getTokenAndRoleIfValid(),
-          //   builder: (context, snapshot) {
-          //     if (snapshot.connectionState == ConnectionState.waiting) {
-          //       return const SplashScreen();
-          //     }
-          //     if (snapshot.hasData && snapshot.data != null) {
-          //       final role = snapshot.data!['role'];
-          //       if (role == 'user') {
-          //         return const userMain.MainScreen();
-          //       } else if (role == 'driver') {
-          //         return const driverMain.MainScreen();
-          //       }
-          //     }
-          //     return const LoginScreen();
-          //   },
-          // ),
-          ),
+        debugShowCheckedModeBanner: false,
+        title: 'Shuttle Car',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          fontFamily: 'Poppins',
+          useMaterial3: true,
+        ),
+        home:
+            //  const ChangePasswordScreen()
+            FutureBuilder<Map<String, String>?>(
+          future: AuthLocalDatastore().getTokenAndRoleIfValid(),
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const SplashScreen();
+            }
+            if (snapshot.hasData && snapshot.data != null) {
+              final role = snapshot.data!['role'];
+              if (role == 'user') {
+                return const userMain.MainScreen();
+              } else if (role == 'driver') {
+                return const driverMain.MainScreen();
+              }
+            }
+            return const LoginScreen();
+          },
+        ),
+      ),
     );
   }
 }
