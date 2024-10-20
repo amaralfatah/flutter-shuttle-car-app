@@ -33,7 +33,6 @@ class _MapScreenUserState extends State<MapScreenUser> {
   @override
   void initState() {
     super.initState();
-
     context
         .read<TripsByUuidBloc>()
         .add(TripsByUuIdEvent.fetchTripsByUuid(widget.uuidTrips));
@@ -66,26 +65,33 @@ class _MapScreenUserState extends State<MapScreenUser> {
 
               return Stack(
                 children: [
-                  FlutterMap(
-                    mapController: mapController,
-                    children: [
-                      TileLayer(
-                        urlTemplate:
-                            "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-                        userAgentPackageName:
-                            'dev.fleaflet.flutter_map.example',
+                  RepaintBoundary(
+                    // Mencegah render ulang yang tidak perlu
+                    child: FlutterMap(
+                      mapController: mapController,
+                      options: MapOptions(
+                        initialCenter: startLocation ?? LatLng(0, 0),
+                        minZoom: zoomLevel,
                       ),
-                      MarkerLayer(markers: markers),
-                      PolylineLayer(
-                        polylines: [
-                          Polyline(
-                            points: points,
-                            color: Colors.blue,
-                            strokeWidth: 5,
-                          ),
-                        ],
-                      ),
-                    ],
+                      children: [
+                        TileLayer(
+                          urlTemplate:
+                              "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                          userAgentPackageName:
+                              'dev.fleaflet.flutter_map.example',
+                        ),
+                        MarkerLayer(markers: markers),
+                        PolylineLayer(
+                          polylines: [
+                            Polyline(
+                              points: points,
+                              color: Colors.blue,
+                              strokeWidth: 5,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               );
@@ -99,39 +105,56 @@ class _MapScreenUserState extends State<MapScreenUser> {
   }
 
   List<Marker> _setMarkers(TripsByUuidResponseModel trips) {
-    List<Marker> markers = [
-      Marker(
-        point: startLocation!,
-        width: 80,
-        height: 80,
-        child: const Icon(Icons.location_on, color: Colors.green, size: 45),
-      ),
-      Marker(
-        point: endLocation!,
-        width: 80,
-        height: 80,
-        child: const Icon(Icons.location_on, color: Colors.red, size: 45),
-      ),
-    ];
+    List<Marker> markers = [];
 
-    // Marker untuk kendaraan yang sesuai di trisp(rute) tertentu
-    for (var vehicleRiders in trips.response[0].destinationRider) {
-      print(
-          'Latitude: ${vehicleRiders.vehiclesRider.vehicles.latitude}, Longitude: ${vehicleRiders.vehiclesRider.vehicles.longitude}');
-
+    // Marker untuk lokasi awal
+    if (startLocation != null) {
       markers.add(
         Marker(
-          point: LatLng(
-              double.parse(vehicleRiders.vehiclesRider.vehicles.latitude),
-              double.parse(vehicleRiders.vehiclesRider.vehicles.longitude)),
+          point: startLocation!,
           width: 80,
           height: 80,
-          child: const Icon(Icons.car_rental_outlined,
-              color: Colors.orange, size: 40),
+          child: const Icon(Icons.location_on, color: Colors.green, size: 45),
         ),
       );
     }
 
+    // Marker untuk lokasi tujuan
+    if (endLocation != null) {
+      markers.add(
+        Marker(
+          point: endLocation!,
+          width: 80,
+          height: 80,
+          child: const Icon(Icons.location_on, color: Colors.red, size: 45),
+        ),
+      );
+    }
+
+    // Marker untuk kendaraan yang sesuai di rute tertentu
+    for (var vehicleRiders in trips.response[0].destinationRider) {
+      markers.add(
+        Marker(
+          point: LatLng(
+            double.parse(vehicleRiders.vehiclesRider.vehicles.latitude),
+            double.parse(vehicleRiders.vehiclesRider.vehicles.longitude),
+          ),
+          width:
+              (20 * zoomLevel).clamp(15, 50), // Ukuran berdasarkan zoom level
+          height: (20 * zoomLevel).clamp(15, 50),
+          child: Transform.rotate(
+            angle: (0) * (3.14159 / 180), // Tidak ada rotasi di sini
+            child: Image.asset(
+              'assets/images/bus.png',
+              width: (20 * zoomLevel).clamp(15, 50),
+              height: (20 * zoomLevel).clamp(15, 50),
+            ),
+          ),
+        ),
+      );
+    }
+
+    // Marker untuk pickup points
     for (var point in trips.response[0].pickupPoints) {
       markers.add(
         Marker(
@@ -148,9 +171,9 @@ class _MapScreenUserState extends State<MapScreenUser> {
     return markers;
   }
 
-  Future<void> _fetchRoute(LatLng? start, LatLng? end) async {
+  Future<void> _fetchRoute(LatLng start, LatLng end) async {
     final String url =
-        'http://router.project-osrm.org/route/v1/driving/${start?.longitude},${start?.latitude};${end?.longitude},${end?.latitude}?steps=true&annotations=true&geometries=geojson&overview=full';
+        'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?steps=true&annotations=true&geometries=geojson&overview=full';
 
     final response = await http.get(Uri.parse(url));
 
