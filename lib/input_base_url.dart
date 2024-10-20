@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shuttle_car/core/components/custom_text_field.dart';
 import 'package:shuttle_car/core/components/primary_button.dart';
 import 'package:shuttle_car/core/constants/colors.dart';
@@ -98,10 +97,10 @@ class _InputBaseUrlState extends State<InputBaseUrl> {
                         onPress: () async {
                           String newBaseUrl = baseUrlController.text;
 
-                          // await Variables.saveBaseUrl(newBaseUrl);
-                          // // Setelah disimpan, muat baseUrl terbaru
-                          // await Variables.loadBaseUrl();
-                          // print("Base URL saved: ${Variables.baseUrl}");
+                          await Variables.saveBaseUrl(newBaseUrl);
+                          // Setelah disimpan, muat baseUrl terbaru
+                          await Variables.loadBaseUrl();
+                          print("Base URL saved: ${Variables.baseUrl}");
 
                           // Tampilkan pesan atau lakukan sesuatu setelah penyimpanan berhasil
                           print("base url berhasil disimpan: $newBaseUrl");

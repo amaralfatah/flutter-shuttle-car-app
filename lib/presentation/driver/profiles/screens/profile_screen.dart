@@ -8,7 +8,6 @@ import 'package:shuttle_car/data/models/responses/profile_reponse_model.dart';
 import 'package:shuttle_car/presentation/auth/bloc/logout/logout_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/profile/profile_bloc.dart';
 import 'package:shuttle_car/presentation/driver/profiles/widgets/header_style01.dart';
-import 'package:shuttle_car/routes/app_routes.dart';
 
 import '../../../auth/screens/login_screen.dart';
 import 'edit_profile_screen.dart';
