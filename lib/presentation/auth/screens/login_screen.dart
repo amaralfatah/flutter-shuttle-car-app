@@ -104,7 +104,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     icon: Icons.lock_outline,
                     isPassword: true,
                   ),
-
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(

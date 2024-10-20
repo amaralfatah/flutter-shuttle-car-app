@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:dartz/dartz.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shuttle_car/data/models/requests/chek_email_reqeust_model.dart';
 import 'package:shuttle_car/data/models/requests/login_request_model.dart';
+import 'package:shuttle_car/data/models/responses/chek_response_email_model.dart';
 import 'package:shuttle_car/data/models/responses/login_response_model.dart';
 import 'package:shuttle_car/data/models/responses/logout_response_model.dart';
 import 'package:shuttle_car/data/models/responses/profile_reponse_model.dart';
@@ -28,6 +30,37 @@ class AuthRemoteDatastore {
   // Future<void> _initialize() async {
   //   await Variables.loadBaseUrl();
   // }
+
+  // login
+  Future<Either<String, ChekEmailResponseModel>> chekEmailDataStore(
+      ChekEmailRequestseModel chekEmailRequestModel) async {
+    try {
+      final response = await http.post(
+        Uri.parse('${Variables.baseUrl}/chekEmail'),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+        },
+        body: chekEmailRequestModel.toJson(),
+      );
+
+      print('Request Payload: ${chekEmailRequestModel.toJson()}');
+
+      if (response.statusCode == 200) {
+        return Right(ChekEmailResponseModel.fromJson(response.body));
+      } else {
+        print('Response Status: ${response.statusCode}');
+        print('Response Body: ${response.body}');
+
+        final responseData = jsonDecode(response.body);
+        String errorMessage = responseData['message'] ?? 'chek email gagal';
+
+        // Mengembalikan error dalam format yang lebih informatif
+        return Left('Message: $errorMessage');
+      }
+    } catch (e) {
+      return Left('An error occurred: $e');
+    }
+  }
 
   // register
   Future<Either<String, RegisterResponseModel>> register(
@@ -260,7 +293,7 @@ class AuthRemoteDatastore {
     }
   }
 
-// Update Vehicles
+  // Update Vehicles
   Future<Either<String, VehiclesRiderResponseModel>>
       updateVehicleRiderDataStore(
           UpdateVehiclesRiderRequestModel updateVehiclesRiderRequestModel,

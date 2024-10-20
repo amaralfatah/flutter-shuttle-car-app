@@ -3,14 +3,14 @@ import 'dart:convert';
 class LogInResponseModel {
   final int status;
   final String message;
-  final String? role; // Opsional
-  final String? token; // Opsional
+  final String? role;
+  final String? token;
 
   LogInResponseModel({
     required this.status,
     required this.message,
-    this.role, // Opsional
-    this.token, // Opsional
+    this.role,
+    this.token,
   });
 
   factory LogInResponseModel.fromJson(String str) =>

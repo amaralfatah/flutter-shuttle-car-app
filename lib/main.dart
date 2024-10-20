@@ -7,7 +7,10 @@ import 'package:shuttle_car/presentation/auth/bloc/profile/profile_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/register/register_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/trips/trips_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/tripsByUuid/trips_by_uuid_bloc.dart';
+import 'package:shuttle_car/presentation/auth/screens/change_password_screen.dart';
+import 'package:shuttle_car/presentation/auth/screens/forgot_password_screen.dart';
 import 'package:shuttle_car/presentation/auth/screens/login_screen.dart';
+import 'package:shuttle_car/presentation/auth/screens/verifikasi_otp_screen.dart';
 import 'package:shuttle_car/presentation/driver/home/blocs/main_bloc.dart';
 import 'package:shuttle_car/presentation/driver/map/bloc/vehicleRiderByUuId/vehicle_rider_by_uuid_bloc.dart';
 import 'package:shuttle_car/presentation/driver/map/bloc/vehicles/vehicles_rider_bloc.dart';
@@ -75,7 +78,7 @@ class MyApp extends StatelessWidget {
           useMaterial3: true,
         ),
         home:
-            // LoginScreen()
+            // LoginScreen();
             FutureBuilder<Map<String, String>?>(
           future: AuthLocalDatastore().getTokenAndRoleIfValid(),
           builder: (context, snapshot) {

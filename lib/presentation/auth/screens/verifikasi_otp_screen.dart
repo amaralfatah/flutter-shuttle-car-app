@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:shuttle_car/core/components/primary_button.dart';
+import 'package:shuttle_car/core/constants/colors.dart';
 
 import '../../../routes/app_routes.dart';
 
@@ -26,36 +26,61 @@ class _VerifikasiOtpScreenState extends State<VerifikasiOtpScreen> {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.0),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Column(
             children: [
               const SizedBox(height: 20),
               const Text(
-                'Kode OTP',
+                'Masukan kode OTP yang sudah kamu terima untuk verifikasi',
                 style: TextStyle(
-                  fontSize: 30.0,
+                  fontSize: 26.0,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 2.0),
-              const Text(
-                'Masukan kode OTP yang telah dikirim ke email anda',
-                style: TextStyle(fontSize: 14.0),
+              const SizedBox(height: 30.0),
+              const Center(
+                child: Text(
+                  'Tidak mendapatkan code?',
+                  style: TextStyle(
+                    color: AppColors.darkGrey,
+                    fontSize: 14.0,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              const SizedBox(
+                height: 8,
+              ),
+              const Center(
+                child: Text(
+                  'Kirim ulang kode?',
+                  style: TextStyle(
+                    color: Colors.blue,
+                    fontSize: 14.0,
+                    fontWeight: FontWeight.w600,
+                    decoration: TextDecoration.underline,
+                    decorationColor: Colors.blue,
+                  ),
+                ),
               ),
               const SizedBox(
                 height: 24,
               ),
               OtpTextField(
-                numberOfFields: 6,
+                numberOfFields: 4,
                 borderColor: Colors.blue,
+                focusedBorderColor: Colors.blue,
                 showFieldAsBox: true,
+                textStyle: const TextStyle(
+                  color: Colors.black, // Warna teks di dalam field
+                ),
                 onCodeChanged: (String code) {},
                 onSubmit: (String verificationCode) {
                   showDialog(
                       context: context,
                       builder: (context) {
                         return AlertDialog(
-                          title: Text("Verification Code"),
+                          title: const Text("Verification Code"),
                           content: Text('Code entered is $verificationCode'),
                         );
                       });

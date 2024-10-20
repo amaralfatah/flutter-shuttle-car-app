@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shuttle_car/core/components/primary_button.dart';
+import 'package:shuttle_car/presentation/auth/widgets/showMessageAlertDialog.dart';
 import '../../../core/components/custom_text_field.dart';
-import '../../../routes/app_routes.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
@@ -33,7 +33,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Ubah Kata Sandi',
+                'Ubah Kata Password Baru',
                 style: TextStyle(
                   fontSize: 28.0,
                   fontWeight: FontWeight.w600,
@@ -51,12 +51,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 icon: Icons.lock_outline,
                 isPassword: true,
               ),
-              CustomTextField(
-                controller: newPasswordController,
-                hintText: 'Kata Sandi Baru',
-                icon: Icons.lock_outline,
-                isPassword: true,
-              ),
+              // CustomTextField(
+              //   controller: newPasswordController,
+              //   hintText: 'Kata Sandi Baru',
+              //   icon: Icons.lock_outline,
+              //   isPassword: true,
+              // ),
               CustomTextField(
                 controller: confirmNewPasswordController,
                 hintText: 'Konfirmasi Kata Sandi Baru',
@@ -67,10 +67,11 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
               PrimaryButton(
                 text: 'Ubah Password',
                 onPress: () {
-                  Navigator.pushReplacementNamed(
-                    context,
-                    AppRoutes.login,
-                  );
+                  showAlertDialogMessage(context, 'Password Berhasil Diubah!');
+                  // Navigator.pushReplacementNamed(
+                  //   context,
+                  //   AppRoutes.login,
+                  // );
                 },
               ),
             ],

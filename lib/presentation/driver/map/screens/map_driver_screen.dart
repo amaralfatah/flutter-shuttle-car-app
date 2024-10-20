@@ -161,7 +161,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
                   FlutterMap(
                     mapController: mapController,
                     options: MapOptions(
-                      initialCenter: myPoint,
+                      initialCenter: startLocation!,
                       initialZoom: zoomLevel,
                     ),
                     children: [
@@ -342,7 +342,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
             setState(() {
               if (zoomLevel < 20) {
                 zoomLevel++;
-                mapController.move(myPoint, zoomLevel);
+                mapController.move(startLocation!, zoomLevel);
               }
             });
           },
@@ -359,7 +359,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
             setState(() {
               if (zoomLevel > 1) {
                 zoomLevel--;
-                mapController.move(myPoint, zoomLevel);
+                mapController.move(startLocation!, zoomLevel);
               }
             });
           },
