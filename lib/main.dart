@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shuttle_car/data/datastores/profile_remote_datastore.dart';
+import 'package:shuttle_car/data/models/requests/update_profile_request_model.dart';
 import 'package:shuttle_car/presentation/auth/bloc/login/login_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/logout/logout_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/profile/profile_bloc.dart';
@@ -10,8 +12,10 @@ import 'package:shuttle_car/presentation/driver/home/blocs/main_bloc.dart';
 import 'package:shuttle_car/presentation/driver/map/bloc/vehicleRiderByUuId/vehicle_rider_by_uuid_bloc.dart';
 import 'package:shuttle_car/presentation/driver/map/bloc/vehicles/vehicles_rider_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shuttle_car/presentation/driver/profiles/bloc/update_profile/update_profile_bloc_bloc.dart';
 
 import 'data/datastores/auth_local_datastore.dart';
+import 'data/models/requests/update_profile_request_model.dart';
 import 'presentation/driver/home/screens/main_screen.dart' as driverMain;
 import 'presentation/user/home/screens/main_screen.dart' as userMain;
 import 'presentation/onboarding/screens/splash_screen.dart';
@@ -53,6 +57,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => LogoutBloc(),
+        ),
+        BlocProvider(
+          create: (context) => UpdateProfileBloc(ProfileRemoteDataStore()),
         ),
       ],
       child: MaterialApp(
