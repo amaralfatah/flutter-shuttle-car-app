@@ -14,16 +14,14 @@ class ChekEmailResponseModel {
   ChekEmailResponseModel({
     required this.status,
     required this.message,
-    this.otp, // Nullable field
+    this.otp,
   });
 
   factory ChekEmailResponseModel.fromJson(Map<String, dynamic> json) =>
       ChekEmailResponseModel(
         status: json["status"],
         message: json["message"],
-        otp: json.containsKey("OTP")
-            ? json["OTP"]
-            : null, // Only parse OTP if exists
+        otp: json.containsKey("OTP") ? json["OTP"] : null,
       );
 
   Map<String, dynamic> toJson() => {

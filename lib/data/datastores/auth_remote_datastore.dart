@@ -12,8 +12,10 @@ import 'package:shuttle_car/data/models/responses/profile_reponse_model.dart';
 import 'package:shuttle_car/data/models/responses/trips_response_by_uuid.dart';
 import 'package:shuttle_car/data/models/responses/vehicle_rider_by_uuid_response_model.dart';
 import '../../core/constants/variables.dart';
+import '../models/requests/change_password_request_model.dart';
 import '../models/requests/register_request_model.dart';
 import '../models/requests/update_vehicles_rider_request_model.dart';
+import '../models/responses/change_password_response_model.dart';
 import '../models/responses/register_response_model.dart';
 import '../models/responses/trips_response_model.dart';
 import '../models/responses/vehicles_rider_response_model.dart';
@@ -31,22 +33,23 @@ class AuthRemoteDatastore {
   //   await Variables.loadBaseUrl();
   // }
 
-  // login
+  // chek email
   Future<Either<String, ChekEmailResponseModel>> chekEmailDataStore(
-      ChekEmailRequestseModel chekEmailRequestModel) async {
+      ChekEmailRequestModel chekEmailRequestModel) async {
     try {
       final response = await http.post(
         Uri.parse('${Variables.baseUrl}/chekEmail'),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
         },
-        body: chekEmailRequestModel.toJson(),
+        body: jsonEncode(chekEmailRequestModel.toJson()),
       );
 
       print('Request Payload: ${chekEmailRequestModel.toJson()}');
 
       if (response.statusCode == 200) {
-        return Right(ChekEmailResponseModel.fromJson(response.body));
+        return Right(
+            ChekEmailResponseModel.fromJson(jsonDecode(response.body)));
       } else {
         print('Response Status: ${response.statusCode}');
         print('Response Body: ${response.body}');
@@ -54,7 +57,37 @@ class AuthRemoteDatastore {
         final responseData = jsonDecode(response.body);
         String errorMessage = responseData['message'] ?? 'chek email gagal';
 
-        // Mengembalikan error dalam format yang lebih informatif
+        return Left('Message: $errorMessage');
+      }
+    } catch (e) {
+      return Left('An error occurred: $e');
+    }
+  }
+
+  // change password
+  Future<Either<String, ChangePasswordResponseModel>> changePasswordDataStore(
+      ChangePasswordRequestModel chekEmailRequestModel) async {
+    try {
+      final response = await http.put(
+        Uri.parse('${Variables.baseUrl}/changePassword'),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+        },
+        body: jsonEncode(chekEmailRequestModel.toJson()),
+      );
+
+      print('Request Payload: ${chekEmailRequestModel.toJson()}');
+
+      if (response.statusCode == 200) {
+        return Right(
+            ChangePasswordResponseModel.fromJson(jsonDecode(response.body)));
+      } else {
+        print('Response Status: ${response.statusCode}');
+        print('Response Body: ${response.body}');
+
+        final responseData = jsonDecode(response.body);
+        String errorMessage = responseData['message'] ?? '';
+
         return Left('Message: $errorMessage');
       }
     } catch (e) {

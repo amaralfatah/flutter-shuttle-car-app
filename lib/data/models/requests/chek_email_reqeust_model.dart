@@ -1,20 +1,20 @@
 import 'dart:convert';
 
-ChekEmailRequestseModel chekEmailRequestseModelFromJson(String str) =>
-    ChekEmailRequestseModel.fromJson(json.decode(str));
+ChekEmailRequestModel ChekEmailRequestModelFromJson(String str) =>
+    ChekEmailRequestModel.fromJson(json.decode(str));
 
-String chekEmailRequestseModelToJson(ChekEmailRequestseModel data) =>
+String ChekEmailRequestModelToJson(ChekEmailRequestModel data) =>
     json.encode(data.toJson());
 
-class ChekEmailRequestseModel {
+class ChekEmailRequestModel {
   final String email;
 
-  ChekEmailRequestseModel({
+  ChekEmailRequestModel({
     required this.email,
   });
 
-  factory ChekEmailRequestseModel.fromJson(Map<String, dynamic> json) =>
-      ChekEmailRequestseModel(
+  factory ChekEmailRequestModel.fromJson(Map<String, dynamic> json) =>
+      ChekEmailRequestModel(
         email: json["email"],
       );
 

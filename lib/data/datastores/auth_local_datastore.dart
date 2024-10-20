@@ -1,6 +1,11 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthLocalDatastore {
+  Future<void> setOtp(String otp) async {
+    final pref = await SharedPreferences.getInstance();
+    await pref.setString('Otp', otp); // Simpan role
+  }
+
   Future<void> setTokenAndRole(String token, String role) async {
     final pref = await SharedPreferences.getInstance();
     await pref.setString('Token', token);
@@ -13,6 +18,11 @@ class AuthLocalDatastore {
     await pref.remove('Token');
     await pref.remove('Role'); // Hapus role saat logout
     await pref.remove('LoginTime');
+  }
+
+  Future<String?> getOtp() async {
+    final pref = await SharedPreferences.getInstance();
+    return pref.getString('Otp');
   }
 
   Future<Map<String, String>?> getTokenAndRoleIfValid() async {

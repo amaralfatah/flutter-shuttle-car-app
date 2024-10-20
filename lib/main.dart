@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shuttle_car/data/datastores/profile_remote_datastore.dart';
 import 'package:shuttle_car/data/models/requests/update_profile_request_model.dart';
+import 'package:shuttle_car/presentation/auth/bloc/forgotPassword/changePassword/change_password_bloc.dart';
+import 'package:shuttle_car/presentation/auth/bloc/forgotPassword/chekEmail/chek_email_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/login/login_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/logout/logout_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/profile/profile_bloc.dart';
@@ -60,6 +62,12 @@ class MyApp extends StatelessWidget {
           create: (context) => VehicleRiderByUuidBloc(),
         ),
         BlocProvider(
+          create: (context) => ChekEmailBloc(),
+        ),
+        BlocProvider(
+          create: (context) => ChangePasswordBloc(),
+        ),
+        BlocProvider(
           create: (context) => LogoutBloc(),
         ),
         BlocProvider(
@@ -70,33 +78,32 @@ class MyApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'Shuttle Car',
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-          fontFamily: 'Poppins',
-          useMaterial3: true,
-        ),
-        home:
-            // LoginScreen();
-            FutureBuilder<Map<String, String>?>(
-          future: AuthLocalDatastore().getTokenAndRoleIfValid(),
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return const SplashScreen();
-            }
-            if (snapshot.hasData && snapshot.data != null) {
-              final role = snapshot.data!['role'];
-              if (role == 'user') {
-                return const userMain.MainScreen();
-              } else if (role == 'driver') {
-                return const driverMain.MainScreen();
-              }
-            }
-            return const LoginScreen();
-          },
-        ),
-      ),
+          debugShowCheckedModeBanner: false,
+          title: 'Shuttle Car',
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+            fontFamily: 'Poppins',
+            useMaterial3: true,
+          ),
+          home: const ChangePasswordScreen()
+          //     FutureBuilder<Map<String, String>?>(
+          //   future: AuthLocalDatastore().getTokenAndRoleIfValid(),
+          //   builder: (context, snapshot) {
+          //     if (snapshot.connectionState == ConnectionState.waiting) {
+          //       return const SplashScreen();
+          //     }
+          //     if (snapshot.hasData && snapshot.data != null) {
+          //       final role = snapshot.data!['role'];
+          //       if (role == 'user') {
+          //         return const userMain.MainScreen();
+          //       } else if (role == 'driver') {
+          //         return const driverMain.MainScreen();
+          //       }
+          //     }
+          //     return const LoginScreen();
+          //   },
+          // ),
+          ),
     );
   }
 }
