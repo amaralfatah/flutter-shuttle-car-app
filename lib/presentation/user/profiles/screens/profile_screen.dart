@@ -48,242 +48,216 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget buildProfileUI(ProfileResponseModel profile) {
-    return Column(
+    return Stack(
       children: [
-        Stack(
+        const HeaderStyle01(),
+        Column(
           children: [
-            const HeaderStyle01(),
-            Column(
-              children: [
-                const SizedBox(height: 80),
-                Positioned(
-                  left: (MediaQuery.of(context).size.width / 2) - 100,
-                  top: 150,
+            const SizedBox(height: 80),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Card(
+                elevation: 5,
+                shadowColor: Colors.black,
+                color: Colors.white,
+                child: SizedBox(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Card(
-                      elevation: 5,
-                      shadowColor: Colors.black,
-                      color: Colors.white,
-                      child: SizedBox(
-                        child: Padding(
-                          padding: const EdgeInsets.all(20.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  CircleAvatar(
-                                    radius: 31.5,
-                                    backgroundImage: profile.photo != null
-                                        ? NetworkImage(
-                                            '${Variables.baseUrl}${profile.photo}')
-                                        : const AssetImage(
-                                                'assets/images/profile.jpeg')
-                                            as ImageProvider,
-                                  ),
-                                  const SizedBox(width: 17),
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        profile.name,
-                                        style: const TextStyle(
-                                            fontSize: 17.0,
-                                            fontWeight: FontWeight.bold),
-                                      ),
-                                      const SizedBox(height: 2),
-                                      Text(
-                                        profile.phone,
-                                        style: const TextStyle(
-                                            fontSize: 16.0,
-                                            fontWeight: FontWeight.normal),
-                                      ),
-                                    ],
-                                  ),
-                                ],
+                    padding: const EdgeInsets.all(20.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            CircleAvatar(
+                              radius: 31.5,
+                              backgroundImage: profile.photo != null
+                                  ? NetworkImage(
+                                      '${Variables.baseUrl}${profile.photo}')
+                                  : const AssetImage(
+                                          'assets/images/profile.jpeg')
+                                      as ImageProvider,
+                            ),
+                            const SizedBox(width: 17),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  profile.name,
+                                  style: const TextStyle(
+                                      fontSize: 17.0,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  profile.phone,
+                                  style: const TextStyle(
+                                      fontSize: 16.0,
+                                      fontWeight: FontWeight.normal),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 18),
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const EditProfileScreen(),
                               ),
-                              const SizedBox(height: 18),
-                              GestureDetector(
-                                onTap: () {
-                                  Navigator.push(
-                                      context, MaterialPageRoute(builder: (context) => const EditProfileScreen()));
-                                },
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
+                            );
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: AppColors.secondary,
+                                width: 1,
+                              ),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 12),
+                              child: Center(
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      Icons.person_2,
                                       color: AppColors.secondary,
-                                      width: 1,
                                     ),
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: const Padding(
-                                    padding: EdgeInsets.symmetric(vertical: 12),
-                                    child: Center(
-                                        child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Icon(
-                                          Icons.person_2,
-                                          color: AppColors.secondary,
-                                        ),
-                                        SizedBox(width: 5),
-                                        Text(
-                                          'Lihat Profile',
-                                          style: TextStyle(
-                                              color: AppColors.secondary),
-                                        ),
-                                      ],
-                                    )),
-                                  ),
+                                    SizedBox(width: 5),
+                                    Text(
+                                      'Lihat Profile',
+                                      style:
+                                          TextStyle(color: AppColors.secondary),
+                                    ),
+                                  ],
                                 ),
                               ),
-                            ],
+                            ),
                           ),
                         ),
-                      ),
+                      ],
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
-                CustomMenuItem(
-                  onPress: () {},
-                  text: 'Ganti Kata Sandi',
-                  icon: Icons.password,
-                ),
-                CustomMenuItem(
-                  onPress: () {},
-                  text: 'info apl',
-                  icon: Icons.info,
-                ),
-                BlocConsumer<LogoutBloc, LogOutState>(
-                  builder: (context, state) {
-                    return state.maybeWhen(
-                      loading: () =>
-                          const Center(child: CircularProgressIndicator()),
-                      orElse: () {
-                        return Column(
-                          children: [
-                            CustomMenuItem(
-                              onPress: () async {
-                                // Memicu logout
-                                final prefs =
-                                    await SharedPreferences.getInstance();
-                                final String? token = prefs.getString('Token');
-                                // final int? loginTime =
-                                //     prefs.getInt('LoginTime');
+              ),
+            ),
+            const SizedBox(height: 20),
+            CustomMenuItem(
+              onPress: () {},
+              text: 'Ganti Kata Sandi',
+              icon: Icons.password,
+            ),
+            CustomMenuItem(
+              onPress: () {},
+              text: 'Info Apl',
+              icon: Icons.info,
+            ),
+            BlocConsumer<LogoutBloc, LogOutState>(
+              builder: (context, state) {
+                return state.maybeWhen(
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
+                  orElse: () {
+                    return CustomMenuItem(
+                      onPress: () async {
+                        // Memicu logout
+                        final prefs = await SharedPreferences.getInstance();
+                        final String? token = prefs.getString('Token');
 
-                                if (token == null) {
-                                  showDialog(
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return AlertDialog(
-                                        title: const Text("Error"),
-                                        content: const Text(
-                                            'Token not found, please log in again.'),
-                                        actions: [
-                                          TextButton(
-                                            onPressed: () {
-                                              Navigator.of(context).pop();
-                                            },
-                                            child: const Text("Tutup"),
-                                          ),
-                                        ],
-                                      );
+                        if (token == null) {
+                          showDialog(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return AlertDialog(
+                                title: const Text("Error"),
+                                content: const Text(
+                                    'Token not found, please log in again.'),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.of(context).pop();
                                     },
-                                  );
-                                } else {
-                                  // Jika token ada, memicu logout
+                                    child: const Text("Tutup"),
+                                  ),
+                                ],
+                              );
+                            },
+                          );
+                        } else {
+                          // Jika token ada, memicu logout
+                          context
+                              .read<LogoutBloc>()
+                              .add(LogOutEvent.logout(token));
+                        }
+                      },
+                      text: 'Keluar',
+                      icon: Icons.logout,
+                    );
+                  },
+                );
+              },
+              listener: (context, state) {
+                state.maybeWhen(
+                  success: (response) {
+                    SharedPreferences.getInstance().then((prefs) {
+                      prefs.remove('Token');
+                      prefs.remove('Role');
+                      prefs.remove('LoginTime');
+                    });
 
-                                  context
-                                      .read<LogoutBloc>()
-                                      .add(LogOutEvent.logout(token));
-                                }
+                    // Tampilkan dialog sukses dan navigasikan langsung ke LoginScreen
+                    showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return AlertDialog(
+                          title: const Text("Berhasil"),
+                          content: Text(response.message),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const LoginScreen(),
+                                  ),
+                                );
                               },
-                              text: 'Keluar',
-                              icon: Icons.logout,
+                              child: const Text("Tutup"),
                             ),
                           ],
                         );
                       },
                     );
                   },
-                  listener: (context, state) {
-                    state.maybeWhen(
-                      success: (response) {
-                        // Menghapus token dari SharedPreferences
-                        SharedPreferences.getInstance().then((prefs) {
-                          prefs.remove('Token');
-                          prefs.remove('Role');
-                          prefs.remove('LoginTime');
-                        });
-
-                        // Menampilkan dialog sukses
-                        showDialog(
-                          context: context,
-                          builder: (BuildContext context) {
-                            return AlertDialog(
-                              title: const Text("Berhasil"),
-                              content: Text(
-                                  response.message), // Pesan sukses dari bloc
-                              actions: [
-                                TextButton(
-                                  onPressed: () {
-                                    Navigator.of(context).pop();
-                                    Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            const LoginScreen(),
-                                      ),
-                                    );
-                                  },
-                                  child: const Text("Tutup"),
-                                ),
-                              ],
-                            );
-                          },
+                  error: (message) {
+                    showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return AlertDialog(
+                          title: const Text("Error"),
+                          content: Text(message),
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: const Text("Tutup"),
+                            ),
+                          ],
                         );
-                        Future.delayed(const Duration(seconds: 2), () {
-                          Navigator.pushReplacementNamed(
-                              context, AppRoutes.login);
-                        });
                       },
-                      error: (message) {
-                        // Menampilkan dialog error
-                        showDialog(
-                          context: context,
-                          builder: (BuildContext context) {
-                            return AlertDialog(
-                              title: const Text("Error"),
-                              content: Text(message), // Pesan error dari bloc
-                              actions: [
-                                TextButton(
-                                  onPressed: () {
-                                    Navigator.of(context).pop();
-                                  },
-                                  child: const Text("Tutup"),
-                                ),
-                              ],
-                            );
-                          },
-                        );
-                        Future.delayed(const Duration(seconds: 3), () {
-                          if (Navigator.of(context).canPop()) {
-                            Navigator.of(context).pop();
-                          }
-                        });
-                      },
-                      orElse: () {},
                     );
                   },
-                ),
-              ],
+                  orElse: () {},
+                );
+              },
             ),
           ],
         ),

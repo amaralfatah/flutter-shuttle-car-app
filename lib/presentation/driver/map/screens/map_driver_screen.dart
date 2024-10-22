@@ -129,8 +129,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
                 double.parse(trips.response[0].destLong),
               );
 
-              markers = _setMarkers(
-                  trips); // Set marker berdasarkan trips dan lokasi driver lain
+              markers = _setMarkers(trips);
 
               // Cache route data
               if (startLocation != null &&
@@ -250,9 +249,12 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
     return markers;
   }
 
-  Future<void> _fetchRoute(LatLng start, LatLng end) async {
+  Future<void> _fetchRoute(LatLng? start, LatLng? end) async {
+    // final String url =
+    //     'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?steps=true&annotations=true&geometries=geojson&overview=full';
+
     final String url =
-        'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?steps=true&annotations=true&geometries=geojson&overview=full';
+        'http://router.project-osrm.org/route/v1/driving/${start?.longitude},${start?.latitude};${end?.longitude},${end?.latitude}?steps=true&annotations=true&geometries=geojson&overview=full';
 
     final response = await http.get(Uri.parse(url));
 
