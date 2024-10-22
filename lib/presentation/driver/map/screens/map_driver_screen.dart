@@ -23,7 +23,7 @@ class MapScreenDrivers extends StatefulWidget {
 }
 
 class _MapScreenDriversState extends State<MapScreenDrivers> {
-  LatLng myPoint = const LatLng(-8.1758491, 113.7020385);
+  LatLng? myPoint;
   LatLng? startLocation;
   LatLng? endLocation;
   List<LatLng> points = [];
@@ -52,7 +52,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
   void _startPositionStream() {
     // Mendapatkan stream posisi dengan LocationSettings untuk mengatur filter jarak dan akurasi
     positionStream = Geolocator.getPositionStream(
-      locationSettings: LocationSettings(
+      locationSettings: const LocationSettings(
         accuracy: LocationAccuracy.high, // Set akurasi lokasi ke tingkat tinggi
         distanceFilter:
             10, // Hanya memperbarui jika bergerak lebih dari 10 meter
@@ -67,8 +67,8 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
   }
 
   Future<void> _sendLocationUpdate() async {
-    double latitudeValue = myPoint.latitude;
-    double longitudeValue = myPoint.longitude;
+    double latitudeValue = myPoint!.latitude;
+    double longitudeValue = myPoint!.longitude;
 
     String formattedLatitude = latitudeValue.toStringAsFixed(10);
     String formattedLongitude = longitudeValue.toStringAsFixed(10);
@@ -146,7 +146,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
                       mapController: mapController,
                       options: MapOptions(
                         initialCenter:
-                            myPoint, // Mengubah peta agar mengikuti posisi terkini
+                            myPoint!, // Mengubah peta agar mengikuti posisi terkini
                         minZoom: zoomLevel,
                       ),
                       children: [
@@ -183,31 +183,52 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
   List<Marker> _setMarkers(TripsByUuidResponseModel trips) {
     List<Marker> markers = [];
 
-    // Marker lokasi saya
-    markers.add(
-      Marker(
-        point: myPoint,
-        width: 40, // Ukuran tetap untuk menghindari perubahan kalkulasi ukuran
-        height: 40,
-        child: Transform.rotate(
-          angle: (bearing ?? 0) * (3.14159 / 180),
-          child: Image.asset(
-            'assets/images/bus.png',
-            width: 40,
-            height: 40,
-          ),
-        ),
-      ),
-    );
+    // // Marker lokasi saya
+    // markers.add(
+    //   Marker(
+    //     point: myPoint!,
+    //     width: 40,
+    //     height: 40,
+    //     child: Transform.rotate(
+    //       angle: (bearing ?? 0) * (3.14159 / 180),
+    //       child: Image.asset(
+    //         'assets/images/bus.png',
+    //         width: 40,
+    //         height: 40,
+    //       ),
+    //     ),
+    //   ),
+    // );
 
     // Marker untuk lokasi awal
     if (startLocation != null) {
       markers.add(
         Marker(
           point: startLocation!,
-          width: 80,
-          height: 80,
-          child: const Icon(Icons.location_on, color: Colors.green, size: 45),
+          width: 150,
+          height: 150,
+          child: Container(
+            alignment: Alignment.bottomCenter,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.location_on,
+                  color: Colors.green,
+                  size: 45,
+                ),
+                Container(
+                  width: 13,
+                  height: 14,
+                  decoration: BoxDecoration(
+                    color: Colors.amber,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                const SizedBox(height: 70),
+              ],
+            ),
+          ),
         ),
       );
     }
@@ -217,9 +238,31 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
       markers.add(
         Marker(
           point: endLocation!,
-          width: 80,
-          height: 80,
-          child: const Icon(Icons.location_on, color: Colors.red, size: 45),
+          width: 150,
+          height: 150,
+          // Mengatur posisi anchor di bagian atas
+          child: Container(
+            alignment: Alignment.bottomCenter,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.location_on,
+                  color: Colors.red,
+                  size: 45,
+                ),
+                Container(
+                  width: 13,
+                  height: 14,
+                  decoration: BoxDecoration(
+                    color: Colors.amber,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                const SizedBox(height: 70),
+              ],
+            ),
+          ),
         ),
       );
     }
@@ -246,13 +289,46 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
       );
     }
 
+    //pick up point
+    for (var pickUpPoint in trips.response[0].pickupPoints) {
+      markers.add(
+        Marker(
+          point: LatLng(
+            double.parse(pickUpPoint.latitude),
+            double.parse(pickUpPoint.longitude),
+          ),
+          width: 150,
+          height: 150,
+          child: Container(
+            alignment: Alignment.bottomCenter,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset(
+                  'assets/images/pickUpPoint.png',
+                  width: 40,
+                  height: 40,
+                ),
+                Container(
+                  width: 10,
+                  height: 12,
+                  decoration: BoxDecoration(
+                    color: Colors.amber,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                const SizedBox(height: 70),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
     return markers;
   }
 
   Future<void> _fetchRoute(LatLng? start, LatLng? end) async {
-    // final String url =
-    //     'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?steps=true&annotations=true&geometries=geojson&overview=full';
-
     final String url =
         'http://router.project-osrm.org/route/v1/driving/${start?.longitude},${start?.latitude};${end?.longitude},${end?.latitude}?steps=true&annotations=true&geometries=geojson&overview=full';
 
@@ -284,9 +360,9 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
           backgroundColor: Colors.black,
           onPressed: () {
             setState(() {
-              if (zoomLevel < 20) {
+              if (zoomLevel < 30) {
                 zoomLevel++;
-                mapController.move(myPoint,
+                mapController.move(myPoint!,
                     zoomLevel); // Memperbesar dan mengikuti posisi saya
               }
             });
@@ -301,7 +377,7 @@ class _MapScreenDriversState extends State<MapScreenDrivers> {
             setState(() {
               if (zoomLevel > 1) {
                 zoomLevel--;
-                mapController.move(myPoint,
+                mapController.move(myPoint!,
                     zoomLevel); // Memperkecil dan mengikuti posisi saya
               }
             });

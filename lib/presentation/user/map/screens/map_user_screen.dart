@@ -1,42 +1,109 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
-
-import '../../../../data/models/responses/trips_response_by_uuid.dart';
+import 'package:shuttle_car/data/models/responses/trips_response_by_uuid.dart';
 import '../../../auth/bloc/tripsByUuid/trips_by_uuid_bloc.dart';
 
 class MapScreenUser extends StatefulWidget {
   final String uuidTrips;
 
-  const MapScreenUser({
-    Key? key,
-    required this.uuidTrips,
-  }) : super(key: key);
+  const MapScreenUser({super.key, required this.uuidTrips});
 
   @override
   State<MapScreenUser> createState() => _MapScreenUserState();
 }
 
 class _MapScreenUserState extends State<MapScreenUser> {
+  // LatLng? myPoint;
   LatLng? startLocation;
   LatLng? endLocation;
   List<LatLng> points = [];
   List<Marker> markers = [];
   final MapController mapController = MapController();
   double zoomLevel = 10;
-  Timer? _timer;
+  double? bearing = 0.0;
+  StreamSubscription<Position>? positionStream; // Stream posisi real-time
 
   @override
   void initState() {
     super.initState();
+
+    // Mulai stream posisi
+    // _startPositionStream();
+
+    // Mengambil data perjalanan berdasarkan UUID dan memantau data kendaraan driver lain
     context
         .read<TripsByUuidBloc>()
         .add(TripsByUuIdEvent.fetchTripsByUuid(widget.uuidTrips));
   }
+
+  // void _startPositionStream() {
+  //   // Mendapatkan stream posisi dengan LocationSettings untuk mengatur filter jarak dan akurasi
+  //   positionStream = Geolocator.getPositionStream(
+  //     locationSettings: const LocationSettings(
+  //       accuracy: LocationAccuracy.high, // Set akurasi lokasi ke tingkat tinggi
+  //       distanceFilter:
+  //           10, // Hanya memperbarui jika bergerak lebih dari 10 meter
+  //     ),
+  //   ).listen((Position position) {
+  //     setState(() {
+  //       myPoint = LatLng(position.latitude, position.longitude);
+  //       bearing = position.heading;
+  //     });
+  //     // _sendLocationUpdate(); // Mengirim lokasi baru ke server
+  //   });
+  // }
+
+  // Future<void> _sendLocationUpdate() async {
+  //   double latitudeValue = myPoint!.latitude;
+  //   double longitudeValue = myPoint!.longitude;
+
+  //   String formattedLatitude = latitudeValue.toStringAsFixed(10);
+  //   String formattedLongitude = longitudeValue.toStringAsFixed(10);
+
+  //   final vehicleRiderByUuidState =
+  //       context.read<VehicleRiderByUuidBloc>().state;
+
+  //   vehicleRiderByUuidState.when(
+  //     initial: () {},
+  //     loading: () {},
+  //     success: (response) {
+  //       final updateData = UpdateVehiclesRiderRequestModel(
+  //         vehicles: Vehicle(
+  //           uuid: response.data.vehicles.uuid,
+  //           name: response.data.vehicles.name,
+  //           type: response.data.vehicles.type,
+  //           plate: response.data.vehicles.plate,
+  //           capacity: response.data.vehicles.capacity,
+  //           latitude: formattedLatitude,
+  //           longitude: formattedLongitude,
+  //           lastSeen: DateTime.now(),
+  //           status: 3,
+  //         ),
+  //         users: Users(
+  //           uuid: response.data.users.uuid,
+  //           role: 3,
+  //         ),
+  //       );
+
+  //       context.read<VehiclesRiderBloc>().add(
+  //             VehiclesRiderEvent.updateVehiclesRider(
+  //               data: updateData,
+  //               vehicleRiderUuId: response.data.uuid,
+  //             ),
+  //           );
+  //     },
+  //     error: (message) {
+  //       print("Error saat fetch data kendaraan: $message");
+  //     },
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +123,9 @@ class _MapScreenUserState extends State<MapScreenUser> {
                 double.parse(trips.response[0].destLong),
               );
 
-              markers = _setMarkers(trips); // Set marker berdasarkan trips
+              markers = _setMarkers(trips);
+
+              // Cache route data
               if (startLocation != null &&
                   endLocation != null &&
                   points.isEmpty) {
@@ -70,7 +139,8 @@ class _MapScreenUserState extends State<MapScreenUser> {
                     child: FlutterMap(
                       mapController: mapController,
                       options: MapOptions(
-                        initialCenter: startLocation ?? LatLng(0, 0),
+                        initialCenter: startLocation!,
+                        // Mengubah peta agar mengikuti posisi terkini
                         minZoom: zoomLevel,
                       ),
                       children: [
@@ -80,7 +150,6 @@ class _MapScreenUserState extends State<MapScreenUser> {
                           userAgentPackageName:
                               'dev.fleaflet.flutter_map.example',
                         ),
-                        MarkerLayer(markers: markers),
                         PolylineLayer(
                           polylines: [
                             Polyline(
@@ -90,6 +159,7 @@ class _MapScreenUserState extends State<MapScreenUser> {
                             ),
                           ],
                         ),
+                        MarkerLayer(markers: markers),
                       ],
                     ),
                   ),
@@ -107,14 +177,52 @@ class _MapScreenUserState extends State<MapScreenUser> {
   List<Marker> _setMarkers(TripsByUuidResponseModel trips) {
     List<Marker> markers = [];
 
+    // // Marker lokasi saya
+    // markers.add(
+    //   Marker(
+    //     point: myPoint!,
+    //     width: 40, // Ukuran tetap untuk menghindari perubahan kalkulasi ukuran
+    //     height: 40,
+    //     child: Transform.rotate(
+    //       angle: (bearing ?? 0) * (3.14159 / 180),
+    //       child: Image.asset(
+    //         'assets/images/bus.png',
+    //         width: 40,
+    //         height: 40,
+    //       ),
+    //     ),
+    //   ),
+    // );
+
     // Marker untuk lokasi awal
     if (startLocation != null) {
       markers.add(
         Marker(
           point: startLocation!,
-          width: 80,
-          height: 80,
-          child: const Icon(Icons.location_on, color: Colors.green, size: 45),
+          width: 150,
+          height: 150,
+          child: Container(
+            alignment: Alignment.bottomCenter,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.location_on,
+                  color: Colors.green,
+                  size: 45,
+                ),
+                Container(
+                  width: 13,
+                  height: 14,
+                  decoration: BoxDecoration(
+                    color: Colors.amber,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                const SizedBox(height: 70),
+              ],
+            ),
+          ),
         ),
       );
     }
@@ -124,14 +232,35 @@ class _MapScreenUserState extends State<MapScreenUser> {
       markers.add(
         Marker(
           point: endLocation!,
-          width: 80,
-          height: 80,
-          child: const Icon(Icons.location_on, color: Colors.red, size: 45),
+          width: 150,
+          height: 150,
+          child: Container(
+            alignment: Alignment.bottomCenter,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.location_on,
+                  color: Colors.red,
+                  size: 45,
+                ),
+                Container(
+                  width: 13,
+                  height: 14,
+                  decoration: BoxDecoration(
+                    color: Colors.amber,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                const SizedBox(height: 70),
+              ],
+            ),
+          ),
         ),
       );
     }
 
-    // Marker untuk kendaraan yang sesuai di rute tertentu
+    // Menambahkan marker driver lain
     for (var vehicleRiders in trips.response[0].destinationRider) {
       markers.add(
         Marker(
@@ -139,31 +268,52 @@ class _MapScreenUserState extends State<MapScreenUser> {
             double.parse(vehicleRiders.vehiclesRider.vehicles.latitude),
             double.parse(vehicleRiders.vehiclesRider.vehicles.longitude),
           ),
-          width:
-              (20 * zoomLevel).clamp(15, 50), // Ukuran berdasarkan zoom level
-          height: (20 * zoomLevel).clamp(15, 50),
+          width: 40,
+          height: 40,
           child: Transform.rotate(
-            angle: (0) * (3.14159 / 180), // Tidak ada rotasi di sini
+            angle: (bearing ?? 0) * (3.14159 / 180),
             child: Image.asset(
               'assets/images/bus.png',
-              width: (20 * zoomLevel).clamp(15, 50),
-              height: (20 * zoomLevel).clamp(15, 50),
+              width: 40,
+              height: 40,
             ),
           ),
         ),
       );
     }
 
-    // Marker untuk pickup points
-    for (var point in trips.response[0].pickupPoints) {
+    //pick up point
+    for (var pickUpPoint in trips.response[0].pickupPoints) {
       markers.add(
         Marker(
           point: LatLng(
-              double.parse(point.latitude), double.parse(point.longitude)),
-          width: 80,
-          height: 80,
-          child: const Icon(Icons.local_parking_sharp,
-              color: Colors.yellowAccent, size: 40),
+            double.parse(pickUpPoint.latitude),
+            double.parse(pickUpPoint.longitude),
+          ),
+          width: 150,
+          height: 150,
+          child: Container(
+            alignment: Alignment.bottomCenter,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset(
+                  'assets/images/pickUpPoint.png',
+                  width: 40,
+                  height: 40,
+                ),
+                Container(
+                  width: 10,
+                  height: 12,
+                  decoration: BoxDecoration(
+                    color: Colors.amber,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                const SizedBox(height: 70),
+              ],
+            ),
+          ),
         ),
       );
     }
@@ -171,54 +321,46 @@ class _MapScreenUserState extends State<MapScreenUser> {
     return markers;
   }
 
-  Future<void> _fetchRoute(LatLng start, LatLng end) async {
+  Future<void> _fetchRoute(LatLng? start, LatLng? end) async {
     final String url =
-        'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?steps=true&annotations=true&geometries=geojson&overview=full';
+        'http://router.project-osrm.org/route/v1/driving/${start?.longitude},${start?.latitude};${end?.longitude},${end?.latitude}?steps=true&annotations=true&geometries=geojson&overview=full';
 
     final response = await http.get(Uri.parse(url));
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
-
-      final List<dynamic> coordinates = data['routes'].isNotEmpty
-          ? data['routes'][0]['geometry']['coordinates']
-          : [];
-
-      setState(() {
-        points.clear();
-        points.addAll(
-            coordinates.map((coord) => LatLng(coord[1], coord[0])).toList());
-
-        if (points.isNotEmpty) {
-          LatLngBounds bounds = LatLngBounds.fromPoints(points);
-          mapController.move(bounds.center, zoomLevel);
-        }
-      });
+      points = await compute<Map<String, dynamic>, List<LatLng>>(
+          _parseRoute, data); // Pindahkan parsing ke isolate
+      setState(() {});
     } else {
       throw Exception('Failed to load route');
     }
+  }
+
+  // Fungsi untuk memproses data rute di isolate
+  static List<LatLng> _parseRoute(Map<String, dynamic> data) {
+    final List<dynamic> coordinates =
+        data['routes'][0]['geometry']['coordinates'];
+    return coordinates.map((coord) => LatLng(coord[1], coord[0])).toList();
   }
 
   Widget _buildZoomButtons() {
     return Column(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        const SizedBox(height: 10),
         FloatingActionButton(
           heroTag: 'zoomIn',
           backgroundColor: Colors.black,
           onPressed: () {
             setState(() {
-              if (zoomLevel < 20) {
+              if (zoomLevel < 30) {
                 zoomLevel++;
-                mapController.move(startLocation!, zoomLevel);
+                mapController.move(startLocation!,
+                    zoomLevel); // Memperbesar dan mengikuti posisi saya
               }
             });
           },
-          child: const Icon(
-            Icons.add,
-            color: Colors.white,
-          ),
+          child: const Icon(Icons.add, color: Colors.white),
         ),
         const SizedBox(height: 10),
         FloatingActionButton(
@@ -228,14 +370,12 @@ class _MapScreenUserState extends State<MapScreenUser> {
             setState(() {
               if (zoomLevel > 1) {
                 zoomLevel--;
-                mapController.move(endLocation!, zoomLevel);
+                mapController.move(startLocation!,
+                    zoomLevel); // Memperkecil dan mengikuti posisi saya
               }
             });
           },
-          child: const Icon(
-            Icons.remove,
-            color: Colors.white,
-          ),
+          child: const Icon(Icons.remove, color: Colors.white),
         ),
       ],
     );
@@ -243,7 +383,7 @@ class _MapScreenUserState extends State<MapScreenUser> {
 
   @override
   void dispose() {
-    _timer?.cancel();
+    positionStream?.cancel(); // Cancel stream saat dispose
     super.dispose();
   }
 }
