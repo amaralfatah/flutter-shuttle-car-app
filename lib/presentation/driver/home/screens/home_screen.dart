@@ -206,7 +206,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => MapScreenDrivers(
+                          builder: (context) => MapDriverScreen(
                             uuidTrips: trip.uuid,
                           ),
                         ),

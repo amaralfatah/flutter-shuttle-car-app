@@ -32,7 +32,7 @@ class AppRoutes {
       forgotPassword: (context) => const ForgotPasswordScreen(),
       verifikasiOtp: (context) => const VerifikasiOtpScreen(),
       changePassword: (context) => const ChangePasswordScreen(),
-      map: (context) => const MapScreenDrivers(
+      map: (context) => const MapDriverScreen(
             uuidTrips: '',
           ),
       home: (context) => const HomeScreen(),

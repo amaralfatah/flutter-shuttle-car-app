@@ -13,16 +13,16 @@ import 'package:shuttle_car/presentation/driver/map/bloc/vehicles/vehicles_rider
 import '../../../auth/bloc/tripsByUuid/trips_by_uuid_bloc.dart';
 import '../bloc/vehicleRiderByUuId/vehicle_rider_by_uuid_bloc.dart';
 
-class MapScreenDrivers extends StatefulWidget {
+class MapDriverScreen extends StatefulWidget {
   final String uuidTrips;
 
-  const MapScreenDrivers({super.key, required this.uuidTrips});
+  const MapDriverScreen({super.key, required this.uuidTrips});
 
   @override
-  State<MapScreenDrivers> createState() => _MapScreenDriversState();
+  State<MapDriverScreen> createState() => _MapDriverScreenState();
 }
 
-class _MapScreenDriversState extends State<MapScreenDrivers> {
+class _MapDriverScreenState extends State<MapDriverScreen> {
   LatLng? myPoint;
   LatLng? startLocation;
   LatLng? endLocation;
