@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:shuttle_car/data/datastores/profile_remote_datastore.dart';
-import 'package:shuttle_car/data/models/requests/update_profile_request_model.dart';
 import 'package:shuttle_car/presentation/auth/bloc/forgotPassword/changePassword/change_password_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/forgotPassword/chekEmail/chek_email_bloc.dart';
 import 'package:shuttle_car/presentation/auth/bloc/login/login_bloc.dart';

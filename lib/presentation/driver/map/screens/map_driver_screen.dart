@@ -1,15 +1,22 @@
+// map_driver_screen.dart
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
-import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
+import 'package:latlong2/latlong.dart';
 import 'package:shuttle_car/data/models/requests/update_vehicles_rider_request_model.dart';
 import 'package:shuttle_car/data/models/responses/trips_response_by_uuid.dart';
 import 'package:shuttle_car/presentation/driver/map/bloc/vehicles/vehicles_rider_bloc.dart';
+import 'package:shuttle_car/presentation/driver/map/widgets/error_overlay.dart';
+import 'package:shuttle_car/presentation/driver/map/widgets/loading_overlay.dart';
+import 'package:shuttle_car/presentation/driver/map/widgets/map_controls.dart';
+import 'package:shuttle_car/presentation/driver/map/widgets/map_layer.dart';
+import 'package:shuttle_car/presentation/driver/map/widgets/route_info_panel.dart';
+
 import '../../../auth/bloc/tripsByUuid/trips_by_uuid_bloc.dart';
 import '../bloc/vehicleRiderByUuId/vehicle_rider_by_uuid_bloc.dart';
 
@@ -23,88 +30,65 @@ class MapDriverScreen extends StatefulWidget {
 }
 
 class _MapDriverScreenState extends State<MapDriverScreen> {
+  final MapController mapController = MapController();
+  Timer? locationTimer;
+  StreamSubscription<Position>? positionStream;
+
+  // State variables
   LatLng? myPoint;
   LatLng? startLocation;
   LatLng? endLocation;
-  List<LatLng> points = [];
-  List<Marker> markers = [];
-  final MapController mapController = MapController();
-  double zoomLevel = 10;
+  List<LatLng> routePoints = [];
+  double zoomLevel = 15;
   double? bearing = 0.0;
-  StreamSubscription<Position>? positionStream;
+  bool isLoading = true;
+  String? errorMessage;
 
   @override
   void initState() {
     super.initState();
-    // Initialize myPoint with a default location
-    myPoint = const LatLng(-6.2088, 106.8456); // Default to Jakarta coordinates
-    _startPositionStream();
+    _initializeMap();
+  }
 
+  Future<void> _initializeMap() async {
+    try {
+      await _setupLocationTracking();
+      await _fetchInitialData();
+    } catch (e) {
+      setState(() {
+        errorMessage = 'Failed to initialize map: $e';
+        isLoading = false;
+      });
+    }
+  }
+
+  Future<void> _fetchInitialData() async {
     context
         .read<TripsByUuidBloc>()
         .add(TripsByUuIdEvent.fetchTripsByUuid(widget.uuidTrips));
+
     context
         .read<VehicleRiderByUuidBloc>()
         .add(const VehicleRiderByUuidEvent.fetchVehicleRiderByUuid());
+
+    setState(() {
+      isLoading = false;
+    });
   }
 
-  void _startPositionStream() async {
-    // Request location permission first
-    LocationPermission permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) {
-        // Handle when permission is denied
-        return;
-      }
-    }
-
-    // Get initial position
-    try {
-      Position position = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high);
-      setState(() {
-        myPoint = LatLng(position.latitude, position.longitude);
-        bearing = position.heading;
-        // Rebuild markers when position updates
-        final tripState = context.read<TripsByUuidBloc>().state;
-        tripState.whenOrNull(
-          success: (trips) {
-            markers = _setMarkers(trips);
-          },
-        );
-      });
-    } catch (e) {
-      print("Error getting initial position: $e");
-    }
-
-    // Start position stream
-    positionStream = Geolocator.getPositionStream(
-      locationSettings: const LocationSettings(
-        accuracy: LocationAccuracy.high,
-        distanceFilter: 10,
-      ),
-    ).listen((Position position) {
-      setState(() {
-        myPoint = LatLng(position.latitude, position.longitude);
-        bearing = position.heading;
-        // Rebuild markers when position updates
-        final tripState = context.read<TripsByUuidBloc>().state;
-        tripState.whenOrNull(
-          success: (trips) {
-            markers = _setMarkers(trips);
-          },
-        );
-      });
-      _sendLocationUpdate();
+  void _onPositionUpdate(Position position) {
+    setState(() {
+      myPoint = LatLng(position.latitude, position.longitude);
+      bearing = position.heading;
     });
+    _sendLocationUpdate();
   }
 
   Future<void> _sendLocationUpdate() async {
     if (myPoint == null) return;
 
-    double latitudeValue = myPoint!.latitude;
-    double longitudeValue = myPoint!.longitude;
+    final latitudeValue = myPoint!.latitude;
+    final longitudeValue = myPoint!.longitude;
 
     String formattedLatitude = latitudeValue.toStringAsFixed(10);
     String formattedLongitude = longitudeValue.toStringAsFixed(10);
@@ -116,9 +100,8 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
       initial: () {},
       loading: () {},
       success: (response) {
-        // Make sure there's data in the list
         if (response.data.isNotEmpty) {
-          final vehicleData = response.data[0]; // Get first vehicle data
+          final vehicleData = response.data[0];
 
           final updateData = UpdateVehiclesRiderRequestModel(
             vehicles: Vehicle(
@@ -147,306 +130,239 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
         }
       },
       error: (message) {
-        print("Error saat fetch data kendaraan: $message");
+        debugPrint('Error fetching vehicle data: $message');
       },
     );
   }
 
-  Future<void> _fetchRoute(LatLng? start, LatLng? end) async {
-    final String url =
-        'http://router.project-osrm.org/route/v1/driving/${start?.longitude},${start?.latitude};${end?.longitude},${end?.latitude}?steps=true&annotations=true&geometries=geojson&overview=full';
+  Future<void> _fetchRoute(LatLng start, LatLng end) async {
+    final url = 'http://router.project-osrm.org/route/v1/driving/'
+        '${start.longitude},${start.latitude};'
+        '${end.longitude},${end.latitude}'
+        '?steps=true&annotations=true&geometries=geojson&overview=full';
 
-    final response = await http.get(Uri.parse(url));
-
-    if (response.statusCode == 200) {
-      final data = json.decode(response.body);
-      points = await compute<Map<String, dynamic>, List<LatLng>>(
-          _parseRoute, data); // Pindahkan parsing ke isolate
-      setState(() {});
-    } else {
-      throw Exception('Failed to load route');
+    try {
+      final response = await http.get(Uri.parse(url));
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        setState(() {
+          routePoints = _parseRoutePoints(data);
+        });
+      }
+    } catch (e) {
+      debugPrint('Error fetching route: $e');
     }
   }
 
-  static List<LatLng> _parseRoute(Map<String, dynamic> data) {
-    final List<dynamic> coordinates =
-        data['routes'][0]['geometry']['coordinates'];
-    return coordinates.map((coord) => LatLng(coord[1], coord[0])).toList();
+  List<LatLng> _parseRoutePoints(Map<String, dynamic> data) {
+    final coordinates = data['routes'][0]['geometry']['coordinates'] as List;
+    return coordinates
+        .map((coord) => LatLng(coord[1] as double, coord[0] as double))
+        .toList();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocBuilder<TripsByUuidBloc, TripsByUuIdState>(
-        builder: (context, state) {
-          return state.when(
-            initial: () => const Center(child: Text('Initial state')),
-            loading: () => const Center(child: CircularProgressIndicator()),
+      body: BlocConsumer<TripsByUuidBloc, TripsByUuIdState>(
+        listener: (context, state) {
+          state.maybeWhen(
             success: (trips) {
-              // Safely parse coordinates with null checking
-              try {
-                startLocation = LatLng(
-                  double.parse(trips.response[0].originLat),
-                  double.parse(trips.response[0].originLong),
-                );
-                endLocation = LatLng(
-                  double.parse(trips.response[0].destLat),
-                  double.parse(trips.response[0].destLong),
-                );
-              } catch (e) {
-                print("Error parsing coordinates: $e");
+              if (trips.response.isNotEmpty) {
+                _processTripsData(trips.response[0]);
               }
-
-              markers = _setMarkers(trips);
-
-              if (startLocation != null &&
-                  endLocation != null &&
-                  points.isEmpty) {
-                _fetchRoute(startLocation!, endLocation!);
-              }
-
-              return Stack(
-                children: [
-                  if (myPoint != null) // Add null check here
-                    RepaintBoundary(
-                      child: FlutterMap(
-                        mapController: mapController,
-                        options: MapOptions(
-                          initialCenter: myPoint!,
-                          minZoom: zoomLevel,
-                        ),
-                        children: [
-                          TileLayer(
-                            urlTemplate:
-                                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-                            userAgentPackageName:
-                                'dev.fleaflet.flutter_map.example',
-                          ),
-                          PolylineLayer(
-                            polylines: [
-                              Polyline(
-                                points: points,
-                                color: Colors.blue,
-                                strokeWidth: 5,
-                              ),
-                            ],
-                          ),
-                          MarkerLayer(markers: markers),
-                        ],
-                      ),
-                    )
-                  else
-                    const Center(child: CircularProgressIndicator()),
-                ],
-              );
             },
-            error: (message) => Center(child: Text('Error: $message')),
+            orElse: () {},
+          );
+        },
+        builder: (context, state) {
+          return Stack(
+            children: [
+              MapLayer(
+                mapController: mapController,
+                myPoint: myPoint,
+                startLocation: startLocation,
+                endLocation: endLocation,
+                routePoints: routePoints,
+                pickupPoints: state.maybeWhen(
+                  success: (trips) => trips.response[0].pickupPoints,
+                  orElse: () => [],
+                ),
+                otherDrivers: state.maybeWhen(
+                  success: (trips) => trips.response[0].destinationRider,
+                  orElse: () => [],
+                ),
+                zoomLevel: zoomLevel,
+                bearing: bearing,
+              ),
+              if (state.maybeWhen(
+                success: (_) => true,
+                orElse: () => false,
+              ))
+                RouteInfoPanel(
+                  tripData: state.maybeWhen(
+                    success: (trips) => trips.response[0],
+                    orElse: () => null,
+                  ),
+                  routePoints: routePoints,
+                ),
+              Positioned(
+                right: 16,
+                bottom: MediaQuery.of(context).size.height * 0.05,
+                child: MapControls(
+                  mapController: mapController,
+                  myPoint: myPoint,
+                  onZoomIn: () => _updateZoom(1),
+                  onZoomOut: () => _updateZoom(-1),
+                  onCenterPosition: _centerOnCurrentPosition,
+                ),
+              ),
+              if (isLoading) const LoadingOverlay(),
+              if (errorMessage != null)
+                ErrorOverlay(
+                  message: errorMessage!,
+                  onRetry: _initializeMap,
+                ),
+            ],
           );
         },
       ),
-      floatingActionButton: myPoint != null ? _buildZoomButtons() : null,
     );
   }
 
-  List<Marker> _setMarkers(TripsByUuidResponseModel trips) {
-    List<Marker> markers = [];
+  void _processTripsData(Response tripData) {
+    try {
+      // Parse koordinat start dan end
+      final startLat = double.parse(tripData.originLat);
+      final startLng = double.parse(tripData.originLong);
+      final endLat = double.parse(tripData.destLat);
+      final endLng = double.parse(tripData.destLong);
 
-    // Add current location marker (menggunakan icon bus)
-    if (myPoint != null) {
-      markers.add(
-        Marker(
-          point: myPoint!,
-          width: 40,
-          height: 40,
-          child: Transform.rotate(
-            angle: (bearing ?? 0) * (3.14159 / 180),
-            child: Image.asset(
-              'assets/images/bus.png',
-              width: 40,
-              height: 40,
-            ),
-          ),
-        ),
+      setState(() {
+        startLocation = LatLng(startLat, startLng);
+        endLocation = LatLng(endLat, endLng);
+      });
+
+      // Fetch route
+      _fetchRouteAndCreatePolyline(
+        LatLng(startLat, startLng),
+        LatLng(endLat, endLng),
       );
+    } catch (e) {
+      debugPrint('Error processing trip data: $e');
     }
-
-    // Add markers for start location
-    if (startLocation != null) {
-      markers.add(
-        Marker(
-          point: startLocation!,
-          width: 150,
-          height: 150,
-          child: Container(
-            alignment: Alignment.bottomCenter,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  Icons.location_on,
-                  color: Colors.green,
-                  size: 45,
-                ),
-                Container(
-                  width: 13,
-                  height: 14,
-                  decoration: BoxDecoration(
-                    color: Colors.amber,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-                const SizedBox(height: 70),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    // Add markers for end location
-    if (endLocation != null) {
-      markers.add(
-        Marker(
-          point: endLocation!,
-          width: 150,
-          height: 150,
-          child: Container(
-            alignment: Alignment.bottomCenter,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  Icons.location_on,
-                  color: Colors.red,
-                  size: 45,
-                ),
-                Container(
-                  width: 13,
-                  height: 14,
-                  decoration: BoxDecoration(
-                    color: Colors.amber,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-                const SizedBox(height: 70),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    // Add markers for other drivers
-    for (var vehicleRiders in trips.response[0].destinationRider) {
-      try {
-        final latitude = double.parse(vehicleRiders.vehiclesRider.vehicles.latitude);
-        final longitude = double.parse(vehicleRiders.vehiclesRider.vehicles.longitude);
-
-        markers.add(
-          Marker(
-            point: LatLng(latitude, longitude),
-            width: 40,
-            height: 40,
-            child: Transform.rotate(
-              angle: (bearing ?? 0) * (3.14159 / 180),
-              child: Image.asset(
-                'assets/images/bus.png',
-                width: 40,
-                height: 40,
-              ),
-            ),
-          ),
-        );
-      } catch (e) {
-        print("Error adding vehicle marker: $e");
-      }
-    }
-
-    // Add markers for pickup points
-    for (var pickUpPoint in trips.response[0].pickupPoints) {
-      try {
-        final latitude = double.parse(pickUpPoint.latitude);
-        final longitude = double.parse(pickUpPoint.longitude);
-
-        markers.add(
-          Marker(
-            point: LatLng(latitude, longitude),
-            width: 150,
-            height: 150,
-            child: Container(
-              alignment: Alignment.bottomCenter,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset(
-                    'assets/images/pickUpPoint.png',
-                    width: 40,
-                    height: 40,
-                  ),
-                  Container(
-                    width: 10,
-                    height: 12,
-                    decoration: BoxDecoration(
-                      color: Colors.amber,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  const SizedBox(height: 70),
-                ],
-              ),
-            ),
-          ),
-        );
-      } catch (e) {
-        print("Error adding pickup point marker: $e");
-      }
-    }
-
-    return markers;
   }
 
-  Widget _buildZoomButtons() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        FloatingActionButton(
-          heroTag: 'zoomIn',
-          backgroundColor: Colors.black,
-          onPressed: () {
-            if (myPoint != null) {
-              setState(() {
-                if (zoomLevel < 30) {
-                  zoomLevel++;
-                  mapController.move(myPoint!, zoomLevel);
-                }
-              });
-            }
-          },
-          child: const Icon(Icons.add, color: Colors.white),
+  Future<void> _fetchRouteAndCreatePolyline(LatLng start, LatLng end) async {
+    try {
+      final url = Uri.parse('http://router.project-osrm.org/route/v1/driving/'
+          '${start.longitude},${start.latitude};'
+          '${end.longitude},${end.latitude}'
+          '?steps=true&geometries=polyline&overview=full');
+
+      final response = await http.get(url);
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+
+        if (data['routes'] != null && (data['routes'] as List).isNotEmpty) {
+          final route = data['routes'][0];
+          final geometry = route['geometry'] as String;
+
+          setState(() {
+            routePoints = _decodePolyline(geometry);
+          });
+        }
+      }
+    } catch (e) {
+      debugPrint('Error fetching route: $e');
+    }
+  }
+
+  List<LatLng> _decodePolyline(String encoded) {
+    List<LatLng> points = [];
+    int index = 0, len = encoded.length;
+    int lat = 0, lng = 0;
+
+    while (index < len) {
+      int b, shift = 0, result = 0;
+      do {
+        b = encoded.codeUnitAt(index++) - 63;
+        result |= (b & 0x1f) << shift;
+        shift += 5;
+      } while (b >= 0x20);
+      int dlat = ((result & 1) != 0 ? ~(result >> 1) : (result >> 1));
+      lat += dlat;
+
+      shift = 0;
+      result = 0;
+      do {
+        b = encoded.codeUnitAt(index++) - 63;
+        result |= (b & 0x1f) << shift;
+        shift += 5;
+      } while (b >= 0x20);
+      int dlng = ((result & 1) != 0 ? ~(result >> 1) : (result >> 1));
+      lng += dlng;
+
+      points.add(LatLng(lat / 1e5, lng / 1e5));
+    }
+
+    return points;
+  }
+
+// Update Geolocator deprecated method
+  Future<void> _setupLocationTracking() async {
+  final permission = await Geolocator.checkPermission();
+  if (permission == LocationPermission.denied) {
+    final newPermission = await Geolocator.requestPermission();
+    if (newPermission == LocationPermission.denied) {
+      throw Exception('Location permission denied');
+    }
+  }
+
+  // Get initial position
+  final position = await Geolocator.getCurrentPosition(
+    locationSettings: const LocationSettings(
+      accuracy: LocationAccuracy.high,
+    ),
+  );
+
+  setState(() {
+    myPoint = LatLng(position.latitude, position.longitude);
+    bearing = position.heading;
+  });
+
+  // Buat timer untuk update setiap 15 detik
+  Timer.periodic(const Duration(seconds: 5), (_) async {
+    try {
+      final newPosition = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
         ),
-        const SizedBox(height: 10),
-        FloatingActionButton(
-          heroTag: 'zoomOut',
-          backgroundColor: Colors.black,
-          onPressed: () {
-            if (myPoint != null) {
-              setState(() {
-                if (zoomLevel > 1) {
-                  zoomLevel--;
-                  mapController.move(myPoint!, zoomLevel);
-                }
-              });
-            }
-          },
-          child: const Icon(Icons.remove, color: Colors.white),
-        ),
-      ],
-    );
+      );
+      _onPositionUpdate(newPosition);
+    } catch (e) {
+      debugPrint('Error getting position: $e');
+    }
+  });
+}
+
+  void _updateZoom(int direction) {
+    if (myPoint == null) return;
+
+    setState(() {
+      zoomLevel = (zoomLevel + direction).clamp(5.0, 18.0);
+      mapController.move(myPoint!, zoomLevel);
+    });
+  }
+
+  void _centerOnCurrentPosition() {
+    if (myPoint == null) return;
+    mapController.move(myPoint!, zoomLevel);
   }
 
   @override
   void dispose() {
-    positionStream?.cancel();
+    locationTimer?.cancel();
     super.dispose();
   }
 }
