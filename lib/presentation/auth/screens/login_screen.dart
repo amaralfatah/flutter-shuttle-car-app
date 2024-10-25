@@ -152,6 +152,16 @@ class _LoginScreenState extends State<LoginScreen> {
                                   final requestData = LogInRequestModel(
                                       email: email, password: password);
 
+                                  // Simpan email ke SharedPreferences
+                                  AuthLocalDatastore()
+                                      .setEmail(requestData.email)
+                                      .then((_) {
+                                    print(
+                                        'Email berhasil disimpan: ${requestData.email}');
+                                  }).catchError((error) {
+                                    print('Gagal menyimpan email: $error');
+                                  });
+
                                   context
                                       .read<LogInBloc>()
                                       .add(LogInEvent.login(requestData));

@@ -1,20 +1,20 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Variables {
-  static String? baseUrl;
+  // static String? baseUrl;
+  //
+  // static Future<void> saveBaseUrl(String url) async {
+  //   final prefs = await SharedPreferences.getInstance();
+  //   await prefs.setString('BaseUrl', url);
+  // }
+  //
+  // // Method to load baseUrl from SharedPreferences
+  // static Future<void> loadBaseUrl() async {
+  //   final prefs = await SharedPreferences.getInstance();
+  //   baseUrl = prefs.getString('BaseUrl');
+  // }
 
-  static Future<void> saveBaseUrl(String url) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('BaseUrl', url);
-  }
-
-  // Method to load baseUrl from SharedPreferences
-  static Future<void> loadBaseUrl() async {
-    final prefs = await SharedPreferences.getInstance();
-    baseUrl = prefs.getString('BaseUrl');
-  }
-
-  // static const String baseUrl = 'http://10.0.2.2:8000/api'; // android emulator
+  static const String baseUrl = 'http://10.0.2.2:8000/api'; // android emulator
   // static const String baseUrl = 'http://127.0.0.1:8000/api'; // ios emulator
   // static const String baseUrl = 'http://127.0.0.1:7070/api'; //chrome linux
   // static const String baseUrl = 'https://3918-114-5-221-211.ngrok-free.app/api';

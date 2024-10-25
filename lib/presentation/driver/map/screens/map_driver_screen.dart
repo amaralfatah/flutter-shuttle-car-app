@@ -8,6 +8,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
+import 'package:shuttle_car/data/datastores/auth_local_datastore.dart';
 import 'package:shuttle_car/data/models/requests/update_vehicles_rider_request_model.dart';
 import 'package:shuttle_car/data/models/responses/trips_response_by_uuid.dart';
 import 'package:shuttle_car/presentation/driver/map/bloc/vehicles/vehicles_rider_bloc.dart';
@@ -43,11 +44,20 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
   double? bearing = 0.0;
   bool isLoading = true;
   String? errorMessage;
+  String? emailDriver;
 
   @override
   void initState() {
     super.initState();
+    _loadEmail();
     _initializeMap();
+  }
+
+  Future<void> _loadEmail() async {
+    final email = await AuthLocalDatastore().getEmail();
+    setState(() {
+      emailDriver = email;
+    });
   }
 
   Future<void> _initializeMap() async {
@@ -84,11 +94,47 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
     _sendLocationUpdate();
   }
 
-  Future<void> _sendLocationUpdate() async {
-    if (myPoint == null) return;
+  // Update Geolocator deprecated method
+  Future<void> _setupLocationTracking() async {
+    final permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      final newPermission = await Geolocator.requestPermission();
+      if (newPermission == LocationPermission.denied) {
+        throw Exception('Location permission denied');
+      }
+    }
+    final position = await Geolocator.getCurrentPosition(
+      locationSettings: const LocationSettings(
+        accuracy: LocationAccuracy.high,
+      ),
+    );
+    setState(() {
+      myPoint = LatLng(position.latitude, position.longitude);
+      bearing = position.heading;
+    });
 
-    final latitudeValue = myPoint!.latitude;
-    final longitudeValue = myPoint!.longitude;
+    locationTimer = Timer.periodic(const Duration(seconds: 5), (_) async {
+      if (!mounted) {
+        locationTimer?.cancel();
+        return;
+      }
+      try {
+        final newPosition = await Geolocator.getCurrentPosition(
+          locationSettings:
+              const LocationSettings(accuracy: LocationAccuracy.high),
+        );
+        if (mounted) {
+          setState(() => _onPositionUpdate(newPosition));
+        }
+      } catch (e) {
+        debugPrint('Error getting position: $e');
+      }
+    });
+  }
+
+  Future<void> _sendLocationUpdate() async {
+    double latitudeValue = myPoint!.latitude;
+    double longitudeValue = myPoint!.longitude;
 
     String formattedLatitude = latitudeValue.toStringAsFixed(10);
     String formattedLongitude = longitudeValue.toStringAsFixed(10);
@@ -100,65 +146,35 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
       initial: () {},
       loading: () {},
       success: (response) {
-        if (response.data.isNotEmpty) {
-          final vehicleData = response.data[0];
+        final updateData = UpdateVehiclesRiderRequestModel(
+          vehicles: Vehicle(
+            uuid: response.data.vehicles.uuid,
+            name: response.data.vehicles.name,
+            type: response.data.vehicles.type,
+            plate: response.data.vehicles.plate,
+            capacity: response.data.vehicles.capacity,
+            latitude: formattedLatitude,
+            longitude: formattedLongitude,
+            lastSeen: DateTime.now(),
+            status: 3,
+          ),
+          users: Users(
+            uuid: response.data.users.uuid,
+            role: 3,
+          ),
+        );
 
-          final updateData = UpdateVehiclesRiderRequestModel(
-            vehicles: Vehicle(
-              uuid: vehicleData.vehicles.uuid,
-              name: vehicleData.vehicles.name,
-              type: vehicleData.vehicles.type,
-              plate: vehicleData.vehicles.plate,
-              capacity: vehicleData.vehicles.capacity,
-              latitude: formattedLatitude,
-              longitude: formattedLongitude,
-              lastSeen: DateTime.now(),
-              status: 3,
-            ),
-            users: Users(
-              uuid: vehicleData.vehicles.users.uuid,
-              role: 3,
-            ),
-          );
-
-          context.read<VehiclesRiderBloc>().add(
-                VehiclesRiderEvent.updateVehiclesRider(
-                  data: updateData,
-                  vehicleRiderUuId: vehicleData.uuid,
-                ),
-              );
-        }
+        context.read<VehiclesRiderBloc>().add(
+              VehiclesRiderEvent.updateVehiclesRider(
+                data: updateData,
+                vehicleRiderUuId: response.data.uuid,
+              ),
+            );
       },
       error: (message) {
-        debugPrint('Error fetching vehicle data: $message');
+        print("Error saat fetch data kendaraan: $message");
       },
     );
-  }
-
-  Future<void> _fetchRoute(LatLng start, LatLng end) async {
-    final url = 'http://router.project-osrm.org/route/v1/driving/'
-        '${start.longitude},${start.latitude};'
-        '${end.longitude},${end.latitude}'
-        '?steps=true&annotations=true&geometries=geojson&overview=full';
-
-    try {
-      final response = await http.get(Uri.parse(url));
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        setState(() {
-          routePoints = _parseRoutePoints(data);
-        });
-      }
-    } catch (e) {
-      debugPrint('Error fetching route: $e');
-    }
-  }
-
-  List<LatLng> _parseRoutePoints(Map<String, dynamic> data) {
-    final coordinates = data['routes'][0]['geometry']['coordinates'] as List;
-    return coordinates
-        .map((coord) => LatLng(coord[1] as double, coord[0] as double))
-        .toList();
   }
 
   @override
@@ -171,6 +187,9 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
               if (trips.response.isNotEmpty) {
                 _processTripsData(trips.response[0]);
               }
+              setState(() {
+                isLoading = false;
+              });
             },
             orElse: () {},
           );
@@ -180,6 +199,7 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
             children: [
               MapLayer(
                 mapController: mapController,
+                emailDriver: emailDriver,
                 myPoint: myPoint,
                 startLocation: startLocation,
                 endLocation: endLocation,
@@ -195,6 +215,7 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
                 zoomLevel: zoomLevel,
                 bearing: bearing,
               ),
+              if (myPoint == null) const LoadingOverlay(),
               if (state.maybeWhen(
                 success: (_) => true,
                 orElse: () => false,
@@ -309,43 +330,6 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
     return points;
   }
 
-// Update Geolocator deprecated method
-  Future<void> _setupLocationTracking() async {
-  final permission = await Geolocator.checkPermission();
-  if (permission == LocationPermission.denied) {
-    final newPermission = await Geolocator.requestPermission();
-    if (newPermission == LocationPermission.denied) {
-      throw Exception('Location permission denied');
-    }
-  }
-
-  // Get initial position
-  final position = await Geolocator.getCurrentPosition(
-    locationSettings: const LocationSettings(
-      accuracy: LocationAccuracy.high,
-    ),
-  );
-
-  setState(() {
-    myPoint = LatLng(position.latitude, position.longitude);
-    bearing = position.heading;
-  });
-
-  // Buat timer untuk update setiap 15 detik
-  Timer.periodic(const Duration(seconds: 5), (_) async {
-    try {
-      final newPosition = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-        ),
-      );
-      _onPositionUpdate(newPosition);
-    } catch (e) {
-      debugPrint('Error getting position: $e');
-    }
-  });
-}
-
   void _updateZoom(int direction) {
     if (myPoint == null) return;
 
@@ -356,13 +340,19 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
   }
 
   void _centerOnCurrentPosition() {
-    if (myPoint == null) return;
-    mapController.move(myPoint!, zoomLevel);
+    const double zoomLevelForVehicle = 110.0;
+    print('Called _centerOnCurrentPosition');
+    if (myPoint == null) {
+      print('myPoint is null');
+      return;
+    }
+    mapController.move(myPoint!, zoomLevelForVehicle);
   }
 
   @override
   void dispose() {
     locationTimer?.cancel();
+    positionStream?.cancel();
     super.dispose();
   }
 }

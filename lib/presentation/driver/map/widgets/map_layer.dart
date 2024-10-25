@@ -7,6 +7,7 @@ import 'package:shuttle_car/data/models/responses/trips_response_by_uuid.dart';
 // widgets/map_layer.dart
 class MapLayer extends StatelessWidget {
   final MapController mapController;
+  final String? emailDriver;
   final LatLng? myPoint;
   final LatLng? startLocation;
   final LatLng? endLocation;
@@ -19,6 +20,7 @@ class MapLayer extends StatelessWidget {
   const MapLayer({
     super.key,
     required this.mapController,
+    required this.emailDriver,
     required this.myPoint,
     required this.startLocation,
     required this.endLocation,
@@ -61,32 +63,46 @@ class MapLayer extends StatelessWidget {
         //   PolylineLayer(
         //     polylines: _buildPickupConnections(),
         //   ),
+
+        //new
+
+        //   old
         MarkerLayer(
           markers: [
             // Main driver marker
             if (myPoint != null)
-              _buildDriverMarker(
-                myPoint!,
-                bearing ?? 0,
-                isMainDriver: true,
-              ),
-            // Other drivers markers
-            ...otherDrivers.map((driver) {
-              try {
-                final lat =
-                    double.parse(driver.vehiclesRider.vehicles.latitude);
-                final lng =
-                    double.parse(driver.vehiclesRider.vehicles.longitude);
-                return _buildDriverMarker(
-                  LatLng(lat, lng),
-                  0,
-                  isMainDriver: false,
-                );
-              } catch (e) {
-                debugPrint('Error creating driver marker: $e');
-                return null;
-              }
-            }).whereType<Marker>(),
+              // _buildDriverMarker(
+              //   myPoint!,
+              //   bearing ?? 0,
+              //   isMainDriver: true,
+              // ),
+              // Other drivers markers
+              ...otherDrivers.map((driver) {
+                try {
+                  final lat =
+                      double.parse(driver.vehiclesRider.vehicles.latitude);
+                  final long =
+                      double.parse(driver.vehiclesRider.vehicles.longitude);
+
+                  // Logic for setting the marker color based on the logged-in driver
+                  Color markerColor =
+                      (driver.vehiclesRider.vehicles.driver.email ==
+                              emailDriver)
+                          ? Colors.blue
+                          : Colors.grey;
+
+                  return _buildDriverMarker(
+                    LatLng(lat, long),
+                    0,
+                    isMainDriver: false,
+                    markerColor:
+                        markerColor, // Pass the color to your marker builder
+                  );
+                } catch (e) {
+                  debugPrint('Error creating driver marker: $e');
+                  return null;
+                }
+              }).whereType<Marker>(),
             // Start location
             if (startLocation != null)
               _buildLocationMarker(startLocation!, Colors.green, 'Start'),
@@ -96,12 +112,12 @@ class MapLayer extends StatelessWidget {
             // Pickup points
             ...pickupPoints.map((point) {
               try {
-                // final lat = double.parse(point.latitude);
-                // final lng = double.parse(point.longitude);
-                // return _buildPickupMarker(
-                //   LatLng(lat, lng),
-                //   point.nameLocation,
-                // );
+                final lat = double.parse(point.latitude);
+                final lng = double.parse(point.longitude);
+                return _buildPickupMarker(
+                  LatLng(lat, lng),
+                  point.nameLocation,
+                );
               } catch (e) {
                 debugPrint('Error creating pickup marker: $e');
                 return null;
@@ -114,7 +130,7 @@ class MapLayer extends StatelessWidget {
   }
 
   Marker _buildDriverMarker(LatLng position, double rotation,
-      {required bool isMainDriver}) {
+      {required bool isMainDriver, Color? markerColor}) {
     return Marker(
       point: position,
       width: 40,
@@ -123,7 +139,7 @@ class MapLayer extends StatelessWidget {
         angle: rotation * (pi / 180),
         child: Container(
           decoration: BoxDecoration(
-            color: isMainDriver ? Colors.blue : Colors.grey,
+            color: isMainDriver ? Colors.blue : (markerColor ?? Colors.grey),
             shape: BoxShape.circle,
             border: Border.all(color: Colors.white, width: 2),
             boxShadow: [
@@ -175,36 +191,36 @@ class MapLayer extends StatelessWidget {
     return Marker(
       point: position,
       width: 120,
-      height: 70,
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(4),
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
+      height: 90,
+      child: Container(
+        alignment: Alignment.bottomCenter,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              'assets/images/pickUpPoint.png',
+              width: 40,
+              height: 40,
             ),
-            child: const Icon(Icons.flag, color: Colors.orange, size: 24),
-          ),
-          Container(
-            margin: const EdgeInsets.only(top: 4),
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: Colors.orange.withOpacity(0.8),
-              borderRadius: BorderRadius.circular(12),
+            Container(
+              width: 10,
+              height: 12,
+              decoration: BoxDecoration(
+                color: Colors.amber,
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
-            child: Text(
+            const SizedBox(height: 5), // Adjusted to 5 for better spacing
+            Text(
               name,
               style: const TextStyle(
-                color: Colors.white,
+                color: Colors.black,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
