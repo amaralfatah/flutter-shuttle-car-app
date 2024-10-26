@@ -113,7 +113,7 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
       bearing = position.heading;
     });
 
-    locationTimer = Timer.periodic(const Duration(seconds: 5), (_) async {
+    locationTimer = Timer.periodic(const Duration(seconds: 10), (_) async {
       if (!mounted) {
         locationTimer?.cancel();
         return;

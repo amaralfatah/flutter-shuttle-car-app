@@ -58,25 +58,11 @@ class MapLayer extends StatelessWidget {
               ),
             ],
           ),
-        // Pickup point connections
-        // if (pickupPoints.isNotEmpty)
-        //   PolylineLayer(
-        //     polylines: _buildPickupConnections(),
-        //   ),
-
-        //new
-
         //   old
         MarkerLayer(
           markers: [
             // Main driver marker
             if (myPoint != null)
-              // _buildDriverMarker(
-              //   myPoint!,
-              //   bearing ?? 0,
-              //   isMainDriver: true,
-              // ),
-              // Other drivers markers
               ...otherDrivers.map((driver) {
                 try {
                   final lat =
@@ -91,7 +77,7 @@ class MapLayer extends StatelessWidget {
                           ? Colors.blue
                           : Colors.grey;
 
-                  return _buildDriverMarker(
+                  return _buildVehicleRiderMarker(
                     LatLng(lat, long),
                     0,
                     isMainDriver: false,
@@ -129,7 +115,7 @@ class MapLayer extends StatelessWidget {
     );
   }
 
-  Marker _buildDriverMarker(LatLng position, double rotation,
+  Marker _buildVehicleRiderMarker(LatLng position, double rotation,
       {required bool isMainDriver, Color? markerColor}) {
     return Marker(
       point: position,
@@ -223,27 +209,5 @@ class MapLayer extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  List<Polyline> _buildPickupConnections() {
-    final polylines = <Polyline>[];
-    if (startLocation != null) {
-      for (var point in pickupPoints) {
-        try {
-          final lat = double.parse(point.latitude);
-          final lng = double.parse(point.longitude);
-          polylines.add(
-            Polyline(
-              points: [startLocation!, LatLng(lat, lng)],
-              color: Colors.orange.withOpacity(0.5),
-              strokeWidth: 2,
-            ),
-          );
-        } catch (e) {
-          debugPrint('Error creating pickup connection: $e');
-        }
-      }
-    }
-    return polylines;
   }
 }
