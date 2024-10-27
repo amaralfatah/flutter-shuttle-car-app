@@ -79,7 +79,7 @@ class MapLayer extends StatelessWidget {
 
                   return _buildVehicleRiderMarker(
                     LatLng(lat, long),
-                    0,
+                    bearing ?? 0,
                     isMainDriver: false,
                     markerColor:
                         markerColor, // Pass the color to your marker builder
