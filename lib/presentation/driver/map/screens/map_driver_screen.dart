@@ -32,7 +32,7 @@ class MapDriverScreen extends StatefulWidget {
 
 class _MapDriverScreenState extends State<MapDriverScreen> {
   final MapController mapController = MapController();
-  Timer? locationTimer;
+  Timer? locationTimer, timerGetVehicles;
   StreamSubscription<Position>? positionStream;
 
   // State variables
@@ -73,9 +73,14 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
   }
 
   Future<void> _fetchInitialData() async {
-    context
-        .read<TripsByUuidBloc>()
-        .add(TripsByUuIdEvent.fetchTripsByUuid(widget.uuidTrips));
+    // context
+    //     .read<TripsByUuidBloc>()
+    //     .add(TripsByUuIdEvent.fetchTripsByUuid(widget.uuidTrips));
+    timerGetVehicles = Timer.periodic(Duration(seconds: 15), (timer) {
+      context
+          .read<TripsByUuidBloc>()
+          .add(TripsByUuIdEvent.fetchTripsByUuid(widget.uuidTrips));
+    });
 
     context
         .read<VehicleRiderByUuidBloc>()
@@ -113,7 +118,7 @@ class _MapDriverScreenState extends State<MapDriverScreen> {
       bearing = position.heading;
     });
 
-    locationTimer = Timer.periodic(const Duration(seconds: 10), (_) async {
+    locationTimer = Timer.periodic(const Duration(seconds: 12), (_) async {
       if (!mounted) {
         locationTimer?.cancel();
         return;

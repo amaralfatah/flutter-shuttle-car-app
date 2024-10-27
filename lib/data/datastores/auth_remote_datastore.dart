@@ -201,19 +201,10 @@ class AuthRemoteDatastore {
   // get trips
   Future<Either<String, TripsResponseModel>> getTripsDataStore() async {
     try {
-      // get token from shared preferences
-      final prefs = await SharedPreferences.getInstance();
-      final String? token = prefs.getString('Token');
-
-      if (token == null) {
-        return const Left('Token not found, please log in again.');
-      }
-
       final response = await http.get(
         Uri.parse('${Variables.baseUrl}/trips'),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
-          'Authorization': 'Bearer $token',
         },
       );
 
@@ -244,19 +235,10 @@ class AuthRemoteDatastore {
   Future<Either<String, TripsByUuidResponseModel>> getTripsByUuIdDataStore(
       String uuId) async {
     try {
-      // get token from shared preferences
-      final prefs = await SharedPreferences.getInstance();
-      final String? token = prefs.getString('Token');
-
-      if (token == null) {
-        return const Left('Token not found, please log in again.');
-      }
-
       final response = await http.get(
         Uri.parse('${Variables.baseUrl}/tripsByUuid/$uuId'),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
-          'Authorization': 'Bearer $token',
         },
       );
 
